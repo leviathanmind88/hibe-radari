@@ -1,0 +1,32 @@
+{
+ "lastRun": "2026-12-07T11:00:14Z",
+ "stats": {
+  "eu_topic_raw": 1039,
+  "eu_cascade_raw": 173,
+  "eu_new": 506,
+  "eu_updated": 42,
+  "eu_excluded_individual": 3,
+  "eu_open": 506,
+  "abilan_new": 42,
+  "abilan_skipped": 0,
+  "abilan_open": 35
+ },
+ "errors": {},
+ "runs": [
+  {
+   "at": "2026-12-07T11:00:14Z",
+   "stats": {
+    "eu_topic_raw": 1039,
+    "eu_cascade_raw": 173,
+    "eu_new": 506,
+    "eu_updated": 42,
+    "eu_excluded_individual": 3,
+    "eu_open": 506,
+    "abilan_new": 42,
+    "abilan_skipped": 0,
+    "abilan_open": 35
+   },
+   "errors": {}
+  }
+ ]
+}
