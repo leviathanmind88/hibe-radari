@@ -35,7 +35,7 @@ jobs:
           git add docs/data state
           if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
           git commit -m "Veri güncellemesi $(date -u +%Y-%m-%d)"
-          git pull --rebase --autostash origin main
+          git pull --rebase -X theirs origin main
           git push origin HEAD:main
 
   deploy:
