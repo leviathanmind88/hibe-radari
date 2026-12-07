@@ -239,11 +239,31 @@ def eu(item: dict, text: str) -> tuple[list[str], dict]:
 
 
 # ---------------------------------------------------------------- ab-ilan (Türkçe ilanlar)
+SOURCES = [("tubitak.gov.tr", "TÜBİTAK"), ("kosgeb.gov.tr", "KOSGEB"), ("ua.gov.tr", "Türkiye Ulusal Ajansı"),
+           ("eit.europa.eu", "EIT"), ("youth.europa.eu", "Avrupa Komisyonu"), ("erasmus-plus.ec.europa.eu", "Avrupa Komisyonu"),
+           ("ec.europa.eu", "Avrupa Komisyonu"), ("iksv.org", "İKSV"), ("emb-japan.go.jp", "Japonya Büyükelçiliği"),
+           ("govtech.istanbul", "GovTech İstanbul (İSTKA)"), ("cfcu.gov.tr", "CFCU"), ("ab.gov.tr", "AB Başkanlığı"),
+           ("avrupa.info.tr", "AB Türkiye Delegasyonu"), ("undp.org", "UNDP"), ("culture-civic", "CultureCIVIC"),
+           ("womentecheurope", "Women TechEU (EIC)"), ("enhancerpro", "ENHANCER PRO projesi"), ("typeform.com", "")]
+
+
+def source_name(item: dict) -> str:
+    if item.get("org"):
+        return item["org"]
+    url = (item.get("official") or "").lower()
+    for dom, name in SOURCES:
+        if dom in url:
+            return name
+    m = re.match(r"https?://(www\.)?([^/]+)", url)
+    return m.group(2) if m else ""
+
+
 def ab(item: dict, text: str) -> tuple[list[str], dict]:
     full = (item.get("title", "") + " " + (text or ""))
     th, th_muni = themes(full, "tr")
     who = [t for t in (item.get("tags") or []) if t != "Tarih belirsiz"]
-    brief = [f"Ne: {item.get('org') or item.get('programme') or 'Destek'} tarafından ilan edilen destek programı."]
+    src = source_name(item)
+    brief = [f"Ne: {src} tarafından ilan edilen destek programı." if src else "Ne: ab-ilan.com'da duyurulan destek programı (ilan eden kurum için resmi kaynağa bakın)."]
     if who:
         brief.append("Kimler başvurabilir: " + ", ".join(who) + ".")
     brief.append("Konu: " + (", ".join(th[:4]) + "." if th else "ilan metninden çıkarılamadı."))

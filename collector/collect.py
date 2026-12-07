@@ -434,6 +434,8 @@ def collect_abilan(store: dict, stats: dict) -> None:
                 "region": prof["region"], "regionOk": prof["regionOk"], "org": prof["org"],
                 "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
             }
+            ab[key]["tr"] = "kontrol" if 29 in cats and 35 not in cats else "evet"
+            ab[key]["source"] = editor.source_name(ab[key])
             ab[key]["brief"], ab[key]["verdict"] = editor.ab(ab[key], text)
             new += 1
         if len(posts) < 100:
@@ -505,7 +507,7 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 9  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 10  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -593,6 +595,8 @@ def refresh_abilan_profiles(ab: dict) -> int:
             it.update(prof)
             it["tags"] = prof["tags"] + ([] if it.get("deadline") else ["Tarih belirsiz"])
             it["profVer"] = PROF_VER
+            it["tr"] = "kontrol" if it.get("programme") == "AB (ab-ilan)" else "evet"
+            it["source"] = editor.source_name(it)
             it["brief"], it["verdict"] = editor.ab(it, text)
             done += 1
     return done
@@ -625,7 +629,18 @@ def main() -> int:
             say(f"abilan: {n} eski kayıt yeniden etiketlendi")
     except Exception as e:  # noqa: BLE001
         errors["abilan_profile"] = str(e)[:200]
-    items = list(store.get("eu", {}).values()) + list(store.get("abilan", {}).values())
+    # ab-ilan: aynı resmi bağlantıyı paylaşan ilanlardan yalnızca en yenisi
+    seen_off: dict[str, dict] = {}
+    for it in sorted(store.get("abilan", {}).values(), key=lambda x: x.get("start") or "", reverse=True):
+        off = (it.get("official") or "").rstrip("/")
+        if off and off in seen_off:
+            it["dupOf"] = seen_off[off]["id"]
+        else:
+            it.pop("dupOf", None)
+            if off:
+                seen_off[off] = it
+    abil = [it for it in store.get("abilan", {}).values() if not it.get("dupOf")]
+    items = list(store.get("eu", {}).values()) + abil
     try:
         t = time.time()
         ps = partners.update(store, items, OUT_PARTNERS, lambda u: http(u, tries=2), say, TODAY_S)

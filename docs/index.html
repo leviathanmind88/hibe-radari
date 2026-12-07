@@ -350,7 +350,7 @@ const VERD={aday:{t:'Başvuru sahibi olun',latin:'CANDIDATUS ESSE DEBET',c:'v-ad
 function verdictOf(it){
   const v=it.verdict;if(!v)return{v:'ortak',why:['Canlı taramada bulundu; editör değerlendirmesi sabahki taramayla gelecek.'],role:'',score:0,live:true};
   const n=days(it.deadline);
-  if(v.v==='aday'&&n!=null&&n<21)return{...v,v:'ortak',why:[...v.why,`Son tarihe ${n} gün var: koordinatörlük hazırlığı için süre kısa, ortaklık daha gerçekçi.`],role:v.role||'Uygulayıcı / pilot alan ortağı'};
+  if(v.v==='aday'&&n!=null&&n<21)return{...v,v:'ortak',why:[...v.why.filter(w=>!w.startsWith('Sonuç')),`Sonuç: puan başvuru sahipliği için yeterli (${v.score>0?'+':''}${v.score}) ama son tarihe ${n} gün var; koordinatörlük hazırlığına süre yetmez → ortak olarak girin.`],role:v.role||'Uygulayıcı / pilot alan ortağı'};
   return v;
 }
 const VRANK={aday:0,ortak:1,hayir:2};
@@ -378,7 +378,7 @@ function visibleItems(){
     if(!soon&&it.status==='forthcoming')return false;
     const vv=verdictOf(it).v;
     if(lead&&vv!=='aday')return false;
-    if(!showNo&&vv==='hayir'&&$('#fProf').value==='ibb')return false;
+    if(!showNo&&vv==='hayir'&&$('#fProf').value==='ibb'&&!(nontr&&it.tr==='hayir')&&!(prize&&it.prize)&&!(cas&&it.kind==='cascade'))return false;
     if(S.rev[it.id])return false;
     if(q){const h=[it.title,it.code,it.call,it.callTitle,it.programme,it.org,it.region,(it.tags||[]).join(' '),it.summary].join(' ').toLocaleLowerCase('tr');if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
     return true});
@@ -397,7 +397,7 @@ function buildRows(items){
     if(r.type==='g'&&its.length===1){r.type='i';r.id=its[0].id}
     const a=its[0];
     r.title=r.type==='g'?(a.callTitle||a.call):a.title;
-    r.sub=r.type==='g'?`${a.programme} · ${a.call} · ${its.length} konu`:[a.org||a.programme,a.code||a.region].filter(Boolean).join(' · ');
+    r.sub=r.type==='g'?`${a.programme} · ${a.call} · ${its.length} konu`:[a.org||a.source||a.programme,a.code||a.region].filter(Boolean).join(' · ');
     r.start=its.map(i=>i.start).filter(Boolean).sort()[0]||null;
     r.deadline=its.map(i=>i.deadline).filter(Boolean).sort()[0]||null;
     r.soon=its.every(i=>i.status==='forthcoming');
@@ -479,7 +479,7 @@ function renderDetail(){
     <button data-act="rev" class="${allRev?'on':''}">${allRev?'✓ İncelendi':'İncelendi say'}</button>
     <button data-act="hid">${allHid?'Gizlemeyi kaldır':'Gizle'}</button>
     <button data-act="blk" title="${esc(bk)}">${S.blk[bk]?'Bu kaynağı tekrar göster':'Bu kaynağı hiç gösterme'}</button></div></div>
-    <div class="pills"><span class="pill ${fit[1]}">${fit[0]}</span><span class="pill">${esc(a.org||a.programme)}</span>${single&&a.code?`<span class="pill">${esc(a.code)}</span>`:''}${!single?`<span class="pill">${esc(a.call)}</span><span class="pill">${its.length} konu</span>`:''}
+    <div class="pills"><span class="pill ${fit[1]}">${fit[0]}</span><span class="pill">${esc(a.org||a.source||a.programme)}</span>${single&&a.code?`<span class="pill">${esc(a.code)}</span>`:''}${!single?`<span class="pill">${esc(a.call)}</span><span class="pill">${its.length} konu</span>`:''}
     ${a.region?`<span class="pill ${a.regionOk===false?'no':''}">Bölge: ${esc(a.region)}</span>`:''}
     <span class="pill ${a.tr==='hayir'?'no':a.tr==='evet'?'':'warn'}">${esc(TRL[a.tr]||'')}</span>${r.soon?'<span class="pill">Henüz açılmadı</span>':''}${tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}${a.live?'<span class="pill warn">Canlı tarama – ayrıntı sabah gelir</span>':''}</div>
     ${single&&a.fitWhy?`<p class="fitwhy">${esc(a.fitWhy)}</p>`:''}
