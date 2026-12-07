@@ -79,7 +79,7 @@ DEADLINE_KW = re.compile(r"son\s+başvuru(\s+tarihi)?|başvuru(lar)?\s+için\s+s
 
 APPLICANT_TAGS = [
     ("Belediye", r"belediye|yerel yönetim|mahalli idare|il özel idare"),
-    ("Kamu kurumu", r"kamu kurum|kamu idare|kamu kuruluş|valilik|kaymakamlık|bakanlık|müdürlü"),
+    ("Kamu kurumu", r"kamu kurum|kamu idare|kamu kuruluş|valilik|kaymakamlık|mahalli idare birlik"),
     ("Üniversite", r"üniversite|yükseköğretim"),
     ("STK", r"dernek|vakıf|vakıflar|sivil toplum|\bstk"),
     ("Kooperatif / birlik", r"kooperatif|meslek odası|odalar|borsa|birlikler"),
@@ -329,6 +329,13 @@ def find_deadline(text: str) -> str | None:
             d = parse_date(m)
             if d:
                 found.append(d)
+    for kw in re.finditer(r"tarihleri arasında|tarihine kadar|tarihinde sona|tarihine dek", text, re.I):
+        window = text[max(0, kw.start() - 60): kw.start()]
+        ms = list(DATE_RE.finditer(window))
+        if ms:
+            d = parse_date(ms[-1])
+            if d:
+                found.append(d)
     future = sorted(d for d in found if d >= TODAY_S)
     if future:
         return future[0]
@@ -397,7 +404,7 @@ def collect_abilan(store: dict, stats: dict) -> None:
                 "tags": tags + ([] if deadline else ["Tarih belirsiz"]), "summary": "",
                 "budget": " / ".join(dict.fromkeys(money)), "partnerSearch": False, "firstSeen": TODAY_S,
                 "region": prof["region"], "regionOk": prof["regionOk"], "org": prof["org"],
-                "fit": prof["fit"], "fitWhy": prof["fitWhy"],
+                "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
             }
             new += 1
         if len(posts) < 100:
@@ -469,12 +476,13 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
+PROF_VER = 2  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
-def applicant_tags(text: str) -> list[str]:
+def applicant_tags(text: str) -> tuple[list[str], bool, str]:
     m = APPLICANT_SECTION.search(text)
     part = text[m.start(): m.start() + 700] if m else text
-    return [name for name, rx in APPLICANT_TAGS if re.search(rx, part, re.I)]
+    return [name for name, rx in APPLICANT_TAGS if re.search(rx, part, re.I)], bool(m), part
 
 
 def abilan_profile(title: str, text: str, cats: set) -> dict:
@@ -495,15 +503,19 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
             region, region_ok = ", ".join(dict.fromkeys(provs)), False
         elif re.search(r"türkiye genel|81 il|tüm iller|ülke genel", text, re.I):
             region = "Türkiye geneli"
-    tags = applicant_tags(text)
+    tags, has_section, part = applicant_tags(text)
     if tags and PUBLIC_TAGS & set(tags):
         fit, why = "evet", "Başvuru sahipleri arasında belediye veya kamu kurumu var"
-    elif PARTNER_RE.search(text) and re.search(r"belediye|kamu|yerel yönetim", text, re.I):
+    elif PARTNER_RE.search(text) and re.search(r"belediye|kamu kurum|yerel yönetim", text, re.I):
         fit, why = "ortak", "Kamu kurumları ortak olarak yer alabiliyor"
-    elif tags:
+    elif re.search(r"tüzel kişi", part, re.I):
+        fit, why = "kontrol", "Tüzel kişilere açık; kamu kurumlarının uygunluğunu rehberden kontrol edin"
+    elif tags and has_section:
         fit, why = "hayir", "Yalnızca " + ", ".join(tags) + " başvurabiliyor"
     else:
-        fit, why = "kontrol", "Başvuru sahipleri metinden çıkarılamadı"
+        fit, why = "kontrol", "İlanda başvuru sahipleri belirtilmemiş; resmi rehberi kontrol edin"
+    if org.startswith("İzmir KA") and fit == "hayir":
+        fit, why = "kontrol", "İZKA çağrısı: " + why.lower() + " — rehberden kontrol edin"
     return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why}
 
 
@@ -529,7 +541,7 @@ def eu_fit(it: dict) -> tuple[str, str]:
 
 def refresh_abilan_profiles(ab: dict) -> int:
     """Uygunluk alanı olmayan eski ab-ilan kayıtlarını bir kez yeniden işler."""
-    todo = [k.split(":")[1] for k, v in ab.items() if "fit" not in v]
+    todo = [k.split(":")[1] for k, v in ab.items() if v.get("profVer") != PROF_VER]
     done = 0
     for i in range(0, len(todo), 50):
         chunk = todo[i:i + 50]
@@ -540,9 +552,15 @@ def refresh_abilan_profiles(ab: dict) -> int:
                 continue
             title = plain(p["title"]["rendered"])
             prof = abilan_profile(title, plain(p["content"]["rendered"]), set(p.get("categories") or []))
-            extra = [t for t in it.get("tags", []) if t == "Tarih belirsiz"]
+            prof.pop("tags_section", None)
+            text = plain(p["content"]["rendered"])
+            if not it.get("deadline"):
+                dl = find_deadline(text)
+                if dl and dl >= TODAY_S:
+                    it["deadline"], it["deadlines"] = dl, [dl]
             it.update(prof)
-            it["tags"] = prof["tags"] + extra
+            it["tags"] = prof["tags"] + ([] if it.get("deadline") else ["Tarih belirsiz"])
+            it["profVer"] = PROF_VER
             done += 1
     return done
 
