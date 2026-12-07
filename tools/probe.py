@@ -1,107 +1,90 @@
-"""Kaynak testi: AB Funding & Tenders arama servisi ve ab-ilan.com WordPress API.
-
-Sonuçları probe-output/ klasörüne yazar ve özetini ekrana basar.
-"""
+"""Kaynak testi 2: ayrıntı yapıları (bütçe, koşullar, kademeli fon, ab-ilan metni)."""
+import datetime as dt
+import html
 import json
-import os
-import sys
+import re
 import urllib.request
 import urllib.error
 import uuid
 
-OUT = "probe-output"
-os.makedirs(OUT, exist_ok=True)
 UA = "Mozilla/5.0 (HibeRadari probe)"
-summary = {}
+TODAY = dt.date.today().isoformat()
 
 
 def multipart(fields):
     b = uuid.uuid4().hex
-    parts = []
-    for name, value in fields.items():
-        parts.append(
-            f'--{b}\r\nContent-Disposition: form-data; name="{name}"; filename="blob"\r\n'
-            f"Content-Type: application/json\r\n\r\n{json.dumps(value)}\r\n"
-        )
-    parts.append(f"--{b}--\r\n")
-    return "".join(parts).encode(), f"multipart/form-data; boundary={b}"
+    out = "".join(
+        f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="blob"\r\nContent-Type: application/json\r\n\r\n{json.dumps(v)}\r\n'
+        for k, v in fields.items()) + f"--{b}--\r\n"
+    return out.encode(), f"multipart/form-data; boundary={b}"
 
 
-def http(url, data=None, headers=None, method=None):
-    h = {"User-Agent": UA, "Origin": "https://example.pages.dev"}
-    h.update(headers or {})
-    req = urllib.request.Request(url, data=data, headers=h, method=method)
+def get(url, data=None, ctype=None):
+    h = {"User-Agent": UA}
+    if ctype:
+        h["Content-Type"] = ctype
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status, dict(r.headers), r.read()
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=60) as r:
+            return r.status, r.read()
     except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers), e.read()
+        return e.code, e.read()
 
 
-# 1) AB arama servisi: açık + yakında açılacak hibe konuları
-sedia = "https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber=1"
-query = {"bool": {"must": [
-    {"terms": {"type": ["1", "8"]}},
-    {"terms": {"status": ["31094501", "31094502"]}},
-]}}
-body, ctype = multipart({
-    "query": query,
-    "languages": ["en"],
-    "sort": {"order": "ASC", "field": "deadlineDate"},
-})
-st, hd, raw = http(sedia, body, {"Content-Type": ctype}, "POST")
-s = {"status": st, "cors": hd.get("Access-Control-Allow-Origin") or hd.get("access-control-allow-origin")}
-try:
-    j = json.loads(raw)
-    s["totalResults"] = j.get("totalResults")
-    res = j.get("results", [])
-    s["returned"] = len(res)
-    if res:
-        md = res[0].get("metadata", {})
-        s["metadata_fields"] = sorted(md.keys())
-        s["first"] = {k: md.get(k) for k in [
-            "identifier", "title", "callIdentifier", "status", "startDate", "deadlineDate",
-            "deadlineModel", "frameworkProgramme", "typesOfAction", "type", "budgetOverview",
-        ] if k in md}
-        s["first"]["budgetOverview"] = str(s["first"].get("budgetOverview", ""))[:300]
-    json.dump(j, open(f"{OUT}/sedia.json", "w"), ensure_ascii=False, indent=1)
-except Exception as e:  # noqa: BLE001
-    s["error"] = repr(e)
-    s["raw"] = raw[:500].decode("utf-8", "replace")
-summary["sedia"] = s
+def text(s, n):
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
+    return re.sub(r"\s+", " ", s).strip()[:n]
 
-# 2) Bir konunun ayrıntısı (uygunluk metni burada)
-ident = (s.get("first") or {}).get("identifier")
-if isinstance(ident, list):
-    ident = ident[0]
-if ident:
-    st, hd, raw = http(f"https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/{ident.lower()}.json")
-    t = {"status": st, "cors": hd.get("Access-Control-Allow-Origin")}
-    try:
-        j = json.loads(raw)
-        td = j.get("TopicDetails", j)
-        t["keys"] = sorted(td.keys())[:60]
-        json.dump(j, open(f"{OUT}/topic.json", "w"), ensure_ascii=False, indent=1)
-    except Exception as e:  # noqa: BLE001
-        t["error"] = repr(e)
-    summary["topicDetails"] = t
 
-# 3) ab-ilan.com WordPress API
-st, hd, raw = http("https://ab-ilan.com/wp-json/wp/v2/categories?per_page=100&_fields=id,name,slug,parent,count")
-a = {"categories_status": st, "cors": hd.get("Access-Control-Allow-Origin")}
-try:
-    cats = json.loads(raw)
-    a["categories"] = [c for c in cats if c.get("count", 0) > 0]
-except Exception as e:  # noqa: BLE001
-    a["error"] = repr(e)
-st, hd, raw = http("https://ab-ilan.com/wp-json/wp/v2/posts?per_page=5&_fields=id,date,link,title,categories,excerpt")
-a["posts_status"] = st
-try:
-    a["posts"] = [{"date": p["date"], "title": p["title"]["rendered"], "cats": p["categories"]} for p in json.loads(raw)]
-except Exception as e:  # noqa: BLE001
-    a["posts_error"] = repr(e)
-summary["abilan"] = a
+def search(types, page=1):
+    body, ct = multipart({"query": {"bool": {"must": [{"terms": {"type": types}}, {"terms": {"status": ["31094501", "31094502"]}}]}},
+                          "languages": ["en"], "sort": {"order": "ASC", "field": "deadlineDate"}})
+    st, raw = get(f"https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber={page}", body, ct)
+    return json.loads(raw)
 
-json.dump(summary, open(f"{OUT}/summary.json", "w"), ensure_ascii=False, indent=1)
-print(json.dumps(summary, ensure_ascii=False, indent=1))
-sys.exit(0)
+
+def fut(md):
+    return [d[:10] for d in md.get("deadlineDate", []) if d[:10] >= TODAY]
+
+
+j = search(["1"], 3)
+pick = None
+counts = {}
+for r in j["results"]:
+    md = r["metadata"]
+    ident = md["identifier"][0]
+    counts[ident.split("-")[0]] = counts.get(ident.split("-")[0], 0) + 1
+    if not pick and ident.startswith("HORIZON") and fut(md):
+        pick = ident
+print("TYPE1 total", j["totalResults"], "page3 prefixes", counts)
+print("PICK", pick)
+st, raw = get(f"https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/{pick.lower()}.json")
+td = json.loads(raw)["TopicDetails"]
+print("conditions:", text(td.get("conditions"), 1200))
+print("description:", text(td.get("description"), 400))
+print("budgetOverviewJSONItem:", json.dumps(td.get("budgetOverviewJSONItem"))[:1500])
+print("allowPartnerSearch:", td.get("allowPartnerSearch"), "sme:", td.get("sme"), "tags:", td.get("tags"), "keywords:", td.get("keywords"))
+print("actions:", json.dumps(td.get("actions"))[:800])
+
+j8 = search(["8"])
+print("TYPE8 total", j8["totalResults"])
+if j8["results"]:
+    md = j8["results"][0]["metadata"]
+    print("TYPE8 sample:", json.dumps({k: md.get(k) for k in ["identifier", "title", "url", "startDate", "deadlineDate", "frameworkProgramme", "callIdentifier", "typesOfAction", "esST_URL"]})[:1200])
+
+# Tüm sayfa önekleri
+allp = {}
+total = j["totalResults"]
+for p in range(1, (total + 99) // 100 + 1):
+    for r in search(["1"], p)["results"]:
+        md = r["metadata"]
+        pre = md["identifier"][0].split("-")[0]
+        key = pre + (" (gelecek)" if fut(md) else " (eski)")
+        allp[key] = allp.get(key, 0) + 1
+print("PREFIX COUNTS:", json.dumps(dict(sorted(allp.items(), key=lambda x: -x[1]))))
+
+st, raw = get("https://ab-ilan.com/wp-json/wp/v2/posts?categories=29,35,38&categories_exclude=14118,3&per_page=6&_fields=id,date,link,title,categories,content")
+for p in json.loads(raw):
+    print("ABILAN", p["date"], p["title"]["rendered"], p["categories"])
+    t = text(p["content"]["rendered"], 4000)
+    for m in re.finditer(r"(?i)(son başvuru|başvuru tarih|deadline|son tarih|kimler başvur|uygun başvuru)", t):
+        print("   ...", t[max(0, m.start() - 60): m.start() + 160])
