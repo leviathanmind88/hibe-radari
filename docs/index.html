@@ -100,7 +100,6 @@ input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:
   <button class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="moreIn">Filtreler ▾</button>
   <div class="more-in" id="moreIn">
     <label class="chk"><input type="checkbox" id="fLead"> Sadece doğrudan başvurabileceklerim</label>
-    <label class="chk"><input type="checkbox" id="fUnrev"> Sadece incelenmemişler</label>
     <label class="chk"><input type="checkbox" id="fGroup" checked> Çağrıya göre grupla</label>
     <label class="chk"><input type="checkbox" id="fSoon" checked> Yakında açılacaklar</label>
     <label class="chk"><input type="checkbox" id="fCascade"> Kademeli fonlar</label>
@@ -178,6 +177,26 @@ input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:
 .fav .when{font-weight:600}.fav .when.u7{color:var(--seal)}.fav .when.closed{color:var(--mute)}
 .fav .row{display:flex;gap:6px;margin-top:auto}.fav .row button{min-height:32px;font-size:14px;flex:1}
 .fav-empty{color:var(--mute);border:1px dashed var(--line);padding:20px;text-align:center;font-style:italic}
+.d-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:26px;align-items:start;margin-top:6px}
+.d-side{border-left:1px solid var(--line);padding-left:20px}
+.d-side h3{font:600 20px "Cormorant SC",serif;letter-spacing:.05em;color:var(--g);margin-bottom:8px}
+.psec{margin:0 0 14px}.psec h4{margin:0 0 4px;font:600 15px "Cormorant SC",serif;letter-spacing:.04em;color:var(--mute)}
+.psec ul{list-style:none;margin:0;padding:0}.psec li{padding:4px 0;border-bottom:1px dotted var(--line);line-height:1.35}
+.izm{font:12px "Cormorant SC",serif;background:var(--g);color:var(--paper);padding:0 5px;border-radius:2px;letter-spacing:.05em}
+.plinks a{font-weight:600}
+@media(max-width:900px){.d-body{grid-template-columns:minmax(0,1fr)}.d-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}}
+.rev-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;padding:0 18px;border-radius:8px;border:1px solid #1d6b34;
+  background:#020a04;color:var(--green);font:26px VT323,ui-monospace,monospace;letter-spacing:.08em;text-shadow:0 0 6px rgba(34,255,102,.7);box-shadow:0 0 16px rgba(34,255,102,.18)}
+.rev-toggle:hover{border-color:var(--green);box-shadow:0 0 24px rgba(34,255,102,.35)}
+.rev-toggle .cur{animation:blink 1s steps(1) infinite}
+.rev-term{margin-top:6px;background:#020a04;border:1px solid #1d6b34;border-radius:8px;padding:12px 16px;max-height:420px;overflow:auto;
+  font:20px/1.4 VT323,ui-monospace,monospace;color:var(--green);text-shadow:0 0 5px rgba(34,255,102,.55)}
+.rev-term .rl{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:1px dashed rgba(34,255,102,.15);white-space:pre}
+.rev-term .rt{overflow:hidden;text-overflow:ellipsis;flex:1}
+.rev-term .ra{flex:none;display:flex;gap:6px}
+.rev-term button{background:none;border:0;min-height:30px;padding:0 4px;color:var(--green);font:inherit;text-shadow:inherit;cursor:pointer}
+.rev-term button:hover{color:#d8ffe4}
+@media(max-width:700px){.rev-term .rl{flex-wrap:wrap;white-space:normal}}
 footer{margin:30px 0 0;padding:18px 0 34px;border-top:3px double var(--g);font-size:14px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 footer .tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 footer button{min-height:32px;font-size:14px}
@@ -189,6 +208,12 @@ footer button{min-height:32px;font-size:14px}
 <section aria-label="Favoriler">
   <div class="sec-h"><h2>★ Favorilerim</h2></div>
   <div class="fav-grid" id="favs"></div>
+</section>
+
+<section aria-label="İncelediklerim">
+  <div class="sec-h"><h2>İncelediklerim</h2><span class="small muted"><i>“İncelendi say” dediğiniz çağrılar zaman çizelgesinden çıkıp buraya gelir.</i></span></div>
+  <button class="rev-toggle" id="revToggle" aria-expanded="false" aria-controls="revTerm"><span>&gt; İNCELEDİKLERİM <span id="revCount">[0]</span></span><span class="cur">_</span></button>
+  <div class="rev-term" id="revTerm" hidden></div>
 </section>
 
 <footer>
@@ -317,7 +342,7 @@ function profileOk(it){
 }
 function visibleItems(){
   const q=$('#q').value.trim().toLocaleLowerCase('tr'),src=$('#fSrc').value,pr=$('#fProg').value;
-  const lead=$('#fLead').checked,unrev=$('#fUnrev').checked,soon=$('#fSoon').checked,cas=$('#fCascade').checked,nontr=$('#fNonTR').checked,prize=$('#fPrize').checked,hid=$('#fHidden').checked;
+  const lead=$('#fLead').checked,soon=$('#fSoon').checked,cas=$('#fCascade').checked,nontr=$('#fNonTR').checked,prize=$('#fPrize').checked,hid=$('#fHidden').checked;
   return ITEMS.filter(it=>{
     if(it.deadline&&it.deadline<TODAY_S)return false;
     const hidden=S.hid[it.id]||S.blk[blkKey(it)];
@@ -330,7 +355,7 @@ function visibleItems(){
     if(!cas&&it.kind==='cascade')return false;
     if(!soon&&it.status==='forthcoming')return false;
     if(lead&&it.fit!=='evet')return false;
-    if(unrev&&S.rev[it.id])return false;
+    if(S.rev[it.id])return false;
     if(q){const h=[it.title,it.code,it.call,it.callTitle,it.programme,it.org,it.region,(it.tags||[]).join(' '),it.summary].join(' ').toLocaleLowerCase('tr');if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
     return true});
 }
@@ -441,18 +466,48 @@ function renderDetail(){
       ${single&&a.src==='eu'?`<div><b>Ortak arama</b>${a.partnerSearch?'Portalda ortak arayanlar listesi açık':'—'}</div>`:''}
       <div><b>Radara giriş</b>${esc(fmt(a.firstSeen))}</div>
     </div>`;
+  let m='';
   if(single){
-    if(a.summary)h+=`<p class="summary">${esc(a.summary)}</p>`;
-    h+=`<div class="links">${okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${a.src==='eu'?'Portalda aç ↗':'ab-ilan ilanını aç ↗'}</a>`:''}${okUrl(a.official)?`<a href="${esc(a.official)}" target="_blank" rel="noopener">Resmi kaynak ↗</a>`:''}</div>`;
+    if(a.summary)m+=`<p class="summary">${esc(a.summary)}</p>`;
+    m+=`<div class="links">${okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${a.src==='eu'?'Portalda aç ↗':'ab-ilan ilanını aç ↗'}</a>`:''}${okUrl(a.official)?`<a href="${esc(a.official)}" target="_blank" rel="noopener">Resmi kaynak ↗</a>`:''}</div>`;
   }else{
-    h+=`<table class="topics"><thead><tr><th>Konu</th><th>Son tarih</th><th>Bütçe</th><th></th></tr></thead><tbody>${its.slice().sort((x,y)=>String(x.deadline).localeCompare(y.deadline)).map(t=>`<tr>
+    m+=`<table class="topics"><thead><tr><th>Konu</th><th>Son tarih</th><th>Bütçe</th><th></th></tr></thead><tbody>${its.slice().sort((x,y)=>String(x.deadline).localeCompare(y.deadline)).map(t=>`<tr>
       <td class="t"><a href="${esc(okUrl(t.url))}" target="_blank" rel="noopener">${esc(t.title)}</a><div class="small muted">${esc(t.code)} · ${esc((FIT[t.fit]||FIT.kontrol)[0])}${(t.tags||[]).length?' · '+esc(t.tags.join(', ')):''}</div></td>
       <td class="n">${esc(fmt(t.deadline))}<div class="small muted">${esc(left(days(t.deadline)))}</div></td>
       <td class="small">${esc(t.budget||'—')}</td>
       <td class="n"><button data-fav="${esc(t.id)}" title="Favori">${S.fav[t.id]?'★':'☆'}</button> <button data-sel="${esc(t.id)}">Ayrıntı</button></td></tr>`).join('')}</tbody></table>`;
   }
-  h+=`<div class="notes" style="margin-top:12px"><label class="small muted" for="note">Notlarım (bu tarayıcıda saklanır)</label><textarea id="note" placeholder="Olası ortaklar, ilgili daire başkanlığı, fikirler…">${esc(S.notes[r.id]||'')}</textarea></div>`;
+  m+=`<div class="notes" style="margin-top:12px"><label class="small muted" for="note">Notlarım (bu tarayıcıda saklanır)</label><textarea id="note" placeholder="Olası ortaklar, ilgili daire başkanlığı, fikirler…">${esc(S.notes[r.id]||'')}</textarea></div>`;
+  const isH=single&&a.src==='eu'&&a.prog==='HORIZON';
+  let side='';
+  if(isH)side='<p class="muted small"><i>Olası ortaklar yükleniyor…</i></p>';
+  else if(!single&&its.some(i=>i.prog==='HORIZON'))side='<p class="muted small"><i>Bir konunun “Ayrıntı” düğmesine basınca o konuya özel olası ortaklar burada görünür.</i></p>';
+  else side=`<p class="muted small"><i>Bu bölüm yalnızca Horizon çağrılarında otomatik doluyor.</i></p>${single&&a.src==='eu'&&okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Portalda ortak arayanlar ↗</a>`:''}`;
+  h+=`<div class="d-body"><div class="d-main">${m}</div><aside class="d-side" aria-label="Olası ortaklar"><h3>Olası ortaklar</h3><div id="pside">${side}</div></aside></div>`;
   d.innerHTML=h;
+  if(isH){const want=SEL;loadPartners().then(P=>{if(SEL!==want)return;const el=$('#pside');if(el)el.innerHTML=partnersHtml(a,P)}).catch(()=>{const el=$('#pside');if(el)el.innerHTML='<p class="muted small">Ortak verisi yüklenemedi.</p>'})}
+}
+
+// ---------- olası ortaklar (CORDIS)
+let PARTNERS=null;
+function loadPartners(){if(!PARTNERS)PARTNERS=fetch('data/partners.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{PARTNERS=null;throw e});return PARTNERS}
+const OTYPE={PUB:'Kamu',HES:'Üniversite',REC:'Araştırma',PRC:'Şirket',OTH:'Diğer'};
+const nice=n=>{n=String(n||'').trim();if(n!==n.toUpperCase())return n;return n.split(/\s+/).map(w=>w.length<=3?w:w[0]+w.slice(1).toLocaleLowerCase('en')).join(' ')};
+function orgLi(o,extra){
+  return `<li><b>${esc(nice(o.name))}</b>${o.izmir?' <span class="izm">İzmir</span>':''}<span class="small muted"> · ${esc([o.city,o.country].filter(Boolean).join(', '))} · ${esc(OTYPE[o.type]||o.type||'')}${o.n>1?' · '+o.n+' benzer proje':''}${extra?' · '+esc(extra):''}</span></li>`;
+}
+function partnersHtml(a,P){
+  const x=P.items&&P.items[a.id];
+  if(!x||!(x.projects||[]).length)return '<p class="muted small">CORDIS\'te bu konuya yeterince benzeyen geçmiş proje bulunamadı.</p>';
+  const sec=(t,arr,f)=>arr&&arr.length?`<div class="psec"><h4>${t}</h4><ul>${arr.map(f).join('')}</ul></div>`:'';
+  let h=sec('Benzer geçmiş projeler',x.projects,p=>`<li><a href="https://cordis.europa.eu/project/id/${encodeURIComponent(p.id)}" target="_blank" rel="noopener"><b>${esc(p.acr)}</b></a> <span class="small">${esc(nice(p.title))}</span><span class="small muted"> · ${esc(p.start||'')} · ${esc(p.topic||'')}</span></li>`);
+  h+=sec('İzmir ve Türkiye’den',x.tr,o=>orgLi(o));
+  h+=sec('İBB’nin eski ortakları (bu alanda deneyimli)',x.ibb,o=>orgLi(o,(o.with||[]).length?'İBB ile: '+o.with.join(', '):''));
+  h+=sec('Diğer ülkelerden kamu kurumları',x.pub,o=>orgLi(o));
+  h+=sec('Bu alanda sık koordinatörler',x.coord,o=>orgLi(o));
+  h+=`<p class="plinks">${okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">Portalda ortak arayanlar ↗</a>`:''}</p>`;
+  h+=`<p class="small muted"><i>Kaynak: CORDIS Horizon Europe açık verisi${P.cordisDate?' ('+esc(fmt(P.cordisDate))+')':''}. Liste, bu konuya metin olarak en çok benzeyen geçmiş projelerde yer alan kurumlardan oluşur; bu çağrıya başvuracakları anlamına gelmez.</i></p>`;
+  return h;
 }
 $('#detail').addEventListener('click',e=>{
   const r=SEL&&findRow(SEL);if(!r)return;
@@ -461,7 +516,7 @@ $('#detail').addEventListener('click',e=>{
   if(b.dataset.sel){select(b.dataset.sel);return}
   const act=b.dataset.act,its=r.items;
   if(act==='fav')toggleFav(its[0]);
-  if(act==='rev'){const on=!its.every(i=>S.rev[i.id]);its.forEach(i=>{if(on)S.rev[i.id]=1;else delete S.rev[i.id]});save();toast(on?'İncelendi olarak işaretlendi':'İşaret kaldırıldı')}
+  if(act==='rev'){const on=!its.every(i=>S.rev[i.id]);its.forEach(i=>{if(on)S.rev[i.id]=1;else delete S.rev[i.id]});save();toast(on?'İncelediklerim kutusuna taşındı':'Zaman çizelgesine geri döndü')}
   if(act==='hid'){const on=!its.every(i=>S.hid[i.id]);its.forEach(i=>{if(on)S.hid[i.id]=1;else delete S.hid[i.id]});save();toast(on?'Gizlendi — "Gizlediklerim" filtresinden geri alabilirsiniz':'Tekrar görünür');if(on)SEL=null}
   if(act==='blk'){const k=blkKey(its[0]);if(S.blk[k]){delete S.blk[k];toast(k+' tekrar gösteriliyor')}else{S.blk[k]=1;SEL=null;toast(k+' artık gösterilmeyecek — "Gizlediklerim"den geri alabilirsiniz')}save()}
   renderAll();
@@ -472,7 +527,7 @@ let noteT;$('#detail').addEventListener('input',e=>{if(e.target.id!=='note')retu
 function toggleFav(it){
   if(!it)return;
   if(S.fav[it.id]){delete S.fav[it.id];toast('Favorilerden çıkarıldı')}
-  else{S.fav[it.id]={id:it.id,title:it.title,programme:it.org||it.programme,code:it.code,deadline:it.deadline,url:it.url,prog:it.prog,tr:it.tr,added:TODAY_S};S.rev[it.id]=1;toast('Favorilere eklendi')}
+  else{S.fav[it.id]={id:it.id,title:it.title,programme:it.org||it.programme,code:it.code,deadline:it.deadline,url:it.url,prog:it.prog,tr:it.tr,added:TODAY_S};toast('Favorilere eklendi')}
   save();renderFavs();renderTL();
 }
 function renderFavs(){
@@ -501,8 +556,28 @@ function renderHead(){
   const er=META&&META.errors&&Object.keys(META.errors).length?' · Hata: '+Object.keys(META.errors).join(', '):'';
   $('#runInfo').textContent=META?`Son tarama: ${gen?gen.toLocaleString('tr-TR'):'—'}${er}`:'';
 }
-function renderAll(){renderHead();renderTL();renderDetail();renderFavs()}
-['#q','#fSrc','#fProg','#fSort','#fGroup','#fLead','#fUnrev','#fSoon','#fCascade','#fNonTR','#fPrize','#fHidden'].forEach(s=>$(s).addEventListener('input',renderTL));
+function revItems(){return ITEMS.filter(i=>S.rev[i.id]&&(!i.deadline||i.deadline>=TODAY_S)).sort((a,b)=>String(a.deadline||'9999').localeCompare(b.deadline||'9999'))}
+let revOpen=false;
+function revLine(i){const n=days(i.deadline);return `${(i.deadline||'----------')} · ${left(n).padEnd(9)} · ${i.title}`}
+function renderReviewed(anim){
+  const list=revItems();$('#revCount').textContent='['+list.length+']';
+  const t=$('#revTerm');t.hidden=!revOpen;$('#revToggle').setAttribute('aria-expanded',revOpen);
+  if(!revOpen)return;
+  if(!list.length){t.innerHTML='<p class="rl">&gt; Kayıt yok. Bir çağrıda “İncelendi say”a bastığınızda buraya düşer.</p>';return}
+  t.innerHTML=list.map((i,k)=>`<div class="rl" data-k="${k}"><span class="rt" data-full="${esc(revLine(i))}">${esc(revLine(i))}</span><span class="ra"><button data-ropen="${esc(i.id)}">[AÇ]</button><button data-rback="${esc(i.id)}">[GERİ AL]</button></span></div>`).join('');
+  if(anim&&!reduced){
+    t.querySelectorAll('.rt').forEach((el,k)=>{const full=el.dataset.full;let step=0;const total=10;
+      const go=()=>{step++;const keep=Math.floor(full.length*step/total);el.textContent=full.slice(0,keep)+Array.from(full.slice(keep),c=>c===' '?' ':rg()).join('');if(step<total)setTimeout(go,28)};
+      el.textContent=Array.from(full,c=>c===' '?' ':rg()).join('');setTimeout(go,60+k*70)});
+  }
+}
+$('#revToggle').onclick=()=>{revOpen=!revOpen;renderReviewed(true)};
+$('#revTerm').addEventListener('click',e=>{
+  const o=e.target.closest('[data-ropen]');if(o){select(o.dataset.ropen);return}
+  const b=e.target.closest('[data-rback]');if(b){delete S.rev[b.dataset.rback];save();toast('Zaman çizelgesine geri döndü');renderAll()}
+});
+function renderAll(){renderHead();renderTL();renderDetail();renderFavs();renderReviewed(false)}
+['#q','#fSrc','#fProg','#fSort','#fGroup','#fLead','#fSoon','#fCascade','#fNonTR','#fPrize','#fHidden'].forEach(s=>$(s).addEventListener('input',renderTL));
 $('#fProf').addEventListener('input',()=>{S.prof=$('#fProf').value;save();renderAll()});
 $('#moreBtn').onclick=()=>{const o=$('#moreIn').classList.toggle('open');$('#moreBtn').setAttribute('aria-expanded',o);$('#moreBtn').textContent=o?'Filtreler ▴':'Filtreler ▾'};
 
@@ -567,7 +642,7 @@ $('#newBtn').onclick=async()=>{
   if(liveNew)await line(`> ${liveNew} tanesi bu sabahki taramadan sonra açıldı; ayrıntıları yarın sabah gelecek.`);
   await line('[ devam etmek için tıkla ]','hint');
   S.lastCheck=META&&META.lastRun?ymd(new Date(META.lastRun)):TODAY_S;save();
-  if(fresh){$('#fUnrev').checked=true;$('#fSort').value='new';renderTL()}
+  if(fresh){$('#fSort').value='new';renderTL()}
 };
 const closeMx=()=>{if(!term.querySelector('.hint'))return;mx.classList.remove('on');cancelAnimationFrame(raf)};
 mx.addEventListener('click',closeMx);
