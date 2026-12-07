@@ -376,7 +376,9 @@ def collect_abilan(store: dict, stats: dict) -> None:
             if INDIVIDUAL_TITLE.search(title):
                 skipped += 1
                 continue
-            tags = [name for name, rx in APPLICANT_TAGS if re.search(rx, text, re.I)]
+            cats = set(p.get("categories") or [])
+            prof = abilan_profile(title, text, cats)
+            tags = prof["tags"]
             if not tags and re.search(r"gerçek kişi|bireysel başvuru|öğrenciler", text, re.I):
                 skipped += 1
                 continue
@@ -384,7 +386,6 @@ def collect_abilan(store: dict, stats: dict) -> None:
             if deadline and deadline < TODAY_S:
                 skipped += 1
                 continue
-            cats = set(p.get("categories") or [])
             money = [m.group(1).strip() for m in MONEY_RE.finditer(text)][:2]
             ab[key] = {
                 "id": key, "src": "abilan", "kind": "post", "title": title, "code": "",
@@ -395,6 +396,8 @@ def collect_abilan(store: dict, stats: dict) -> None:
                 "official": official_link(content), "tr": "evet" if 35 in cats else "kontrol", "prize": False,
                 "tags": tags + ([] if deadline else ["Tarih belirsiz"]), "summary": "",
                 "budget": " / ".join(dict.fromkeys(money)), "partnerSearch": False, "firstSeen": TODAY_S,
+                "region": prof["region"], "regionOk": prof["regionOk"], "org": prof["org"],
+                "fit": prof["fit"], "fitWhy": prof["fitWhy"],
             }
             new += 1
         if len(posts) < 100:
@@ -424,6 +427,126 @@ def collect_abilan(store: dict, stats: dict) -> None:
     stats.update({"abilan_new": new, "abilan_skipped": skipped, "abilan_open": len(ab)})
 
 
+
+# ---------------------------------------------------------------- İBB uygunluğu
+# 26 kalkınma ajansı: (eşleşme deseni, ad, bölge). Sadece İZKA İzmir'i kapsar.
+AGENCIES = [
+    (r"izmir kalkınma ajans|\bİZKA\b", "İzmir KA (İZKA)", "İzmir"),
+    (r"ahiler kalkınma|\bAHİKA\b", "Ahiler KA", "Aksaray, Kırıkkale, Kırşehir, Nevşehir, Niğde"),
+    (r"ankara kalkınma ajans", "Ankara KA", "Ankara"),
+    (r"batı akdeniz kalkınma|\bBAKA\b", "Batı Akdeniz KA", "Antalya, Isparta, Burdur"),
+    (r"batı karadeniz kalkınma|\bBAKKA\b", "Batı Karadeniz KA", "Zonguldak, Karabük, Bartın"),
+    (r"bursa eskişehir bilecik|\bBEBKA\b", "BEBKA", "Bursa, Eskişehir, Bilecik"),
+    (r"çukurova kalkınma|\bÇKA\b", "Çukurova KA", "Adana, Mersin"),
+    (r"dicle kalkınma|\bDİKA\b", "Dicle KA", "Mardin, Batman, Şırnak, Siirt"),
+    (r"doğu akdeniz kalkınma|\bDOĞAKA\b", "Doğu Akdeniz KA", "Hatay, Kahramanmaraş, Osmaniye"),
+    (r"doğu anadolu kalkınma|\bDAKA\b", "Doğu Anadolu KA", "Van, Muş, Bitlis, Hakkari"),
+    (r"doğu karadeniz kalkınma|\bDOKA\b", "Doğu Karadeniz KA", "Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane"),
+    (r"fırat kalkınma|\bFKA\b", "Fırat KA", "Malatya, Elazığ, Bingöl, Tunceli"),
+    (r"güney ege kalkınma|\bGEKA\b", "Güney Ege KA", "Aydın, Denizli, Muğla"),
+    (r"güney marmara kalkınma|\bGMKA\b", "Güney Marmara KA", "Balıkesir, Çanakkale"),
+    (r"ipekyolu kalkınma|\bİKA\b", "İpekyolu KA", "Gaziantep, Adıyaman, Kilis"),
+    (r"istanbul kalkınma ajans|\bİSTKA\b", "İstanbul KA", "İstanbul"),
+    (r"karacadağ kalkınma|\bKKA\b", "Karacadağ KA", "Şanlıurfa, Diyarbakır"),
+    (r"kuzey anadolu kalkınma|\bKUZKA\b", "Kuzey Anadolu KA", "Kastamonu, Çankırı, Sinop"),
+    (r"kuzeydoğu anadolu kalkınma|\bKUDAKA\b", "Kuzeydoğu Anadolu KA", "Erzurum, Erzincan, Bayburt"),
+    (r"marmara kalkınma|\bMARKA\b", "Marmara KA", "Kocaeli, Sakarya, Düzce, Bolu, Yalova"),
+    (r"mevlana kalkınma|\bMEVKA\b", "Mevlana KA", "Konya, Karaman"),
+    (r"orta anadolu kalkınma|\bORAN\b", "Orta Anadolu KA", "Kayseri, Sivas, Yozgat"),
+    (r"orta karadeniz kalkınma|\bOKA\b", "Orta Karadeniz KA", "Samsun, Tokat, Çorum, Amasya"),
+    (r"serhat kalkınma|\bSERKA\b", "Serhat KA", "Kars, Ağrı, Iğdır, Ardahan"),
+    (r"trakya kalkınma|\bTRAKYAKA\b", "Trakya KA", "Tekirdağ, Edirne, Kırklareli"),
+    (r"zafer kalkınma|\bZEKA\b", "Zafer KA", "Kütahya, Afyonkarahisar, Manisa, Uşak"),
+]
+PROVINCES = ("Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antalya Ardahan Artvin Aydın Balıkesir Bartın "
+             "Batman Bayburt Bilecik Bingöl Bitlis Bolu Burdur Bursa Çanakkale Çankırı Çorum Denizli Diyarbakır Düzce "
+             "Edirne Elazığ Erzincan Erzurum Eskişehir Gaziantep Giresun Gümüşhane Hakkari Hatay Iğdır Isparta İstanbul "
+             "Kahramanmaraş Karabük Karaman Kars Kastamonu Kayseri Kilis Kırıkkale Kırklareli Kırşehir Kocaeli Konya "
+             "Kütahya Malatya Manisa Mardin Mersin Muğla Muş Nevşehir Niğde Ordu Osmaniye Rize Sakarya Samsun Şanlıurfa "
+             "Siirt Sinop Sivas Şırnak Tekirdağ Tokat Trabzon Tunceli Uşak Van Yalova Yozgat Zonguldak").split()
+PROV_RE = re.compile(r"(?<![\wçğıöşüÇĞİÖŞÜ])(" + "|".join(PROVINCES) + r")(?![a-zçğıöşü])")
+APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|başvuru sahipleri|kimler yararlanabilir|"
+                               r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
+PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
+PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
+
+
+def applicant_tags(text: str) -> list[str]:
+    m = APPLICANT_SECTION.search(text)
+    part = text[m.start(): m.start() + 700] if m else text
+    return [name for name, rx in APPLICANT_TAGS if re.search(rx, part, re.I)]
+
+
+def abilan_profile(title: str, text: str, cats: set) -> dict:
+    """Bölge ve İBB uygunluğu (ab-ilan ilanları için)."""
+    head = title + " " + text[:600]
+    region, region_ok, org = "", True, ""
+    for rx, name, reg in AGENCIES:
+        nm, _, abbr = rx.partition("|")
+        if re.search(nm, head, re.I) or (abbr and re.search(abbr, head)):
+            org, region = name, reg
+            region_ok = reg == "İzmir"
+            break
+    if not org and 35 in cats:
+        region, region_ok = "Kalkınma ajansı (bölge belirlenemedi)", True
+    if not org:
+        provs = [p for p in PROV_RE.findall(title) if p != "İzmir"]
+        if provs and "İzmir" not in title:
+            region, region_ok = ", ".join(dict.fromkeys(provs)), False
+        elif re.search(r"türkiye genel|81 il|tüm iller|ülke genel", text, re.I):
+            region = "Türkiye geneli"
+    tags = applicant_tags(text)
+    if tags and PUBLIC_TAGS & set(tags):
+        fit, why = "evet", "Başvuru sahipleri arasında belediye veya kamu kurumu var"
+    elif PARTNER_RE.search(text) and re.search(r"belediye|kamu|yerel yönetim", text, re.I):
+        fit, why = "ortak", "Kamu kurumları ortak olarak yer alabiliyor"
+    elif tags:
+        fit, why = "hayir", "Yalnızca " + ", ".join(tags) + " başvurabiliyor"
+    else:
+        fit, why = "kontrol", "Başvuru sahipleri metinden çıkarılamadı"
+    return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why}
+
+
+def eu_fit(it: dict) -> tuple[str, str]:
+    code = (it.get("code") or "").upper()
+    tags = set(it.get("tags") or [])
+    if it.get("kind") == "cascade":
+        return "kontrol", "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin"
+    if "EIC" in code and "ACCELERATOR" in code:
+        return "hayir", "Tek bir KOBİ'nin başvurduğu destek"
+    if code.startswith("ERASMUS-JMO"):
+        return "hayir", "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik"
+    if "EMJM" in code or "CBHE" in code or "TEACH-ACA" in code:
+        return "ortak", "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir"
+    if re.search(r"-KA1\d\d|-KA2\d\d", code) or it.get("prog") == "ESC":
+        return "evet", "Kamu kurumları ve belediyeler doğrudan başvurabiliyor"
+    if PUBLIC_TAGS & tags:
+        return "evet", "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor"
+    if it.get("prog") in {"HORIZON", "ERASMUS", "DIGITAL", "SMP", "UCPM", "CERV", "LIFE", "CREA", "EU4H", "JUST", "ISF", "AMIF", "CEF", "EMFAF", "I3"}:
+        return "ortak", "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)"
+    return "kontrol", "Uygunluk koşullarını çağrı belgesinden kontrol edin"
+
+
+def refresh_abilan_profiles(ab: dict) -> int:
+    """Uygunluk alanı olmayan eski ab-ilan kayıtlarını bir kez yeniden işler."""
+    todo = [k.split(":")[1] for k, v in ab.items() if "fit" not in v]
+    done = 0
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        qs = urllib.parse.urlencode({"include": ",".join(chunk), "per_page": 50, "_fields": "id,title,categories,content"})
+        for p in json.loads(http(f"{ABILAN_API}?{qs}")):
+            it = ab.get(f"ab:{p['id']}")
+            if not it:
+                continue
+            title = plain(p["title"]["rendered"])
+            prof = abilan_profile(title, plain(p["content"]["rendered"]), set(p.get("categories") or []))
+            extra = [t for t in it.get("tags", []) if t == "Tarih belirsiz"]
+            it.update(prof)
+            it["tags"] = prof["tags"] + extra
+            done += 1
+    return done
+
+
 # ---------------------------------------------------------------- ana akış
 
 def main() -> int:
@@ -441,6 +564,16 @@ def main() -> int:
             errors[name] = f"{type(e).__name__}: {e}"[:300]
             say(f"{name}: HATA {errors[name]}")
 
+    for it in store.get("eu", {}).values():
+        it["fit"], it["fitWhy"] = eu_fit(it)
+        it.setdefault("region", "")
+        it.setdefault("regionOk", True)
+    try:
+        n = refresh_abilan_profiles(store.get("abilan", {}))
+        if n:
+            say(f"abilan: {n} eski kayıt yeniden etiketlendi")
+    except Exception as e:  # noqa: BLE001
+        errors["abilan_profile"] = str(e)[:200]
     items = list(store.get("eu", {}).values()) + list(store.get("abilan", {}).values())
     items.sort(key=lambda x: (x.get("deadline") or "9999", x["title"]))
     json.dump(store, open(STORE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
@@ -453,7 +586,7 @@ def main() -> int:
     meta = {"lastRun": NOW_S, "stats": stats, "errors": errors, "runs": runs[-30:]}
     json.dump(meta, open(OUT_META, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     say(json.dumps(stats, ensure_ascii=False))
-    return 1 if len(errors) == 2 else 0
+    return 1 if "eu" in errors and "abilan" in errors else 0
 
 
 if __name__ == "__main__":
