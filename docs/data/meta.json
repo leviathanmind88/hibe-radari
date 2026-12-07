@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-07T11:10:13Z",
+ "lastRun": "2026-12-07T11:22:22Z",
  "stats": {
   "eu_topic_raw": 1039,
   "eu_cascade_raw": 173,
@@ -30,6 +30,21 @@
   },
   {
    "at": "2026-12-07T11:10:13Z",
+   "stats": {
+    "eu_topic_raw": 1039,
+    "eu_cascade_raw": 173,
+    "eu_new": 0,
+    "eu_updated": 548,
+    "eu_excluded_individual": 3,
+    "eu_open": 506,
+    "abilan_new": 0,
+    "abilan_skipped": 0,
+    "abilan_open": 35
+   },
+   "errors": {}
+  },
+  {
+   "at": "2026-12-07T11:22:22Z",
    "stats": {
     "eu_topic_raw": 1039,
     "eu_cascade_raw": 173,
