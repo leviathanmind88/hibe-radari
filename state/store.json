@@ -27,7 +27,7 @@
 "org": "Dicle KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Mardin, Batman, Şırnak, Siirt",
@@ -82,7 +82,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -132,7 +132,7 @@
 "org": "Doğu Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Van, Muş, Bitlis, Hakkari",
@@ -187,7 +187,7 @@
 "org": "Doğu Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Van, Muş, Bitlis, Hakkari",
@@ -241,7 +241,7 @@
 "org": "Orta Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Kayseri, Sivas, Yozgat",
@@ -291,7 +291,7 @@
 "org": "Ankara KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Ankara",
@@ -341,7 +341,7 @@
 "org": "Ahiler KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Aksaray, Kırıkkale, Kırşehir, Nevşehir, Niğde",
@@ -391,7 +391,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -409,14 +409,13 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/ortaklasa-ab-turkiye-kulturel-isbirligi-proje-teklif-cagrisi-basvurularinizi-bekliyor/",
 "verdict": {
-"role": "Ortak / paydaş kurum",
-"score": 1,
-"v": "ortak",
+"role": "",
+"score": 5,
+"v": "aday",
 "why": [
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, vatandaş katılımı ve yönetişim, sosyal içerme ve kırılgan gruplar.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
 ]
 }
 },
@@ -444,7 +443,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -490,7 +489,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -541,7 +540,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -590,7 +589,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -643,7 +642,7 @@
 "org": "Ankara KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Ankara",
@@ -689,7 +688,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -738,7 +737,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -791,7 +790,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -838,7 +837,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -852,13 +851,12 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/tubitak-4005-yenilikci-egitim-uygulamalari-destekleme-programinin-14-cagrisi-acildi/",
 "verdict": {
-"role": "",
-"score": -1,
-"v": "hayir",
+"role": "Ortak / paydaş kurum",
+"score": 2,
+"v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, su yönetimi, taşkın ve kuraklık.",
-"−3 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (-1 puan): belediye için uygun görünmüyor."
+"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -887,7 +885,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -904,14 +902,13 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/japonya-yerel-projelere-hibe-programi-2026-2027-basvurulari-acildi/",
 "verdict": {
-"role": "Ortak / paydaş kurum",
-"score": 1,
-"v": "ortak",
+"role": "",
+"score": 5,
+"v": "aday",
 "why": [
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, dijital dönüşüm ve akıllı şehir.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
 ]
 }
 },
@@ -938,7 +935,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -986,7 +983,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1036,7 +1033,7 @@
 "org": "Çukurova KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Adana, Mersin",
@@ -1085,7 +1082,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1104,13 +1101,12 @@
 "url": "https://ab-ilan.com/ewa-2027-2028-programi-kadin-girisimcilere-120-000-avroya-kadar-destek/",
 "verdict": {
 "role": "",
-"score": -4,
+"score": 0,
 "v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: sosyal içerme ve kırılgan gruplar, gıda sistemleri ve tarım, su yönetimi, taşkın ve kuraklık.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
 "−2 Başlığa göre işletme / girişim odaklı.",
-"Sonuç (-4 puan): belediye için uygun görünmüyor."
+"Sonuç (+0 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1138,7 +1134,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1189,7 +1185,7 @@
 "org": "İzmir KA (İZKA)",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "İzmir",
@@ -1206,13 +1202,12 @@
 "url": "https://ab-ilan.com/izmir-kalkinma-ajansi-2026-yili-teknik-destek-programlari-basvurulari-devam-ediyor/",
 "verdict": {
 "role": "",
-"score": 0,
-"v": "hayir",
+"score": 4,
+"v": "aday",
 "why": [
 "+2 İzmir Kalkınma Ajansı çağrısı: doğrudan İzmir'e yönelik.",
 "+2 Belediye görev alanıyla örtüşüyor: konut, planlama ve kentsel dönüşüm, deniz, kıyı ve mavi ekonomi.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (+0 puan): belediye için uygun görünmüyor."
+"Sonuç (+4 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
 ]
 }
 },
@@ -1237,7 +1232,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1284,7 +1279,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1335,7 +1330,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1388,7 +1383,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1402,13 +1397,12 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/culturecivic-sanatsal-uretim-fonunun-besinci-acik-cagrisi-icin-basvurular-devam-ediyor/",
 "verdict": {
-"role": "",
-"score": -1,
-"v": "hayir",
+"role": "Ortak / paydaş kurum",
+"score": 2,
+"v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık.",
-"−3 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (-1 puan): belediye için uygun görünmüyor."
+"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -1437,7 +1431,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1487,7 +1481,7 @@
 "org": "İpekyolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Gaziantep, Adıyaman, Kilis",
@@ -1541,7 +1535,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1590,7 +1584,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1604,13 +1598,12 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/futurefoods-2026-uluslararasi-ortak-cagrisi-icin-basvurular-acildi/",
 "verdict": {
-"role": "",
-"score": -2,
-"v": "hayir",
+"role": "Ortak / paydaş kurum",
+"score": 2,
+"v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: gıda sistemleri ve tarım, su yönetimi, taşkın ve kuraklık, dijital dönüşüm ve akıllı şehir.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
-"Sonuç (-2 puan): belediye için uygun görünmüyor."
+"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -1640,7 +1633,7 @@
 "org": "İstanbul KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "İstanbul",
@@ -1693,7 +1686,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1710,13 +1703,12 @@
 "url": "https://ab-ilan.com/eit-culture-creativityden-yaratici-girisimcilik-ve-mesleki-egitim-hibeleri/",
 "verdict": {
 "role": "",
-"score": -4,
+"score": 0,
 "v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
 "−2 Başlığa göre işletme / girişim odaklı.",
-"Sonuç (-4 puan): belediye için uygun görünmüyor."
+"Sonuç (+0 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1743,7 +1735,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 8,
+"profVer": 9,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
