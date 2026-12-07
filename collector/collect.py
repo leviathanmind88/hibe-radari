@@ -79,7 +79,7 @@ DEADLINE_KW = re.compile(r"son\s+başvuru(\s+tarihi)?|başvuru(lar)?\s+için\s+s
 
 APPLICANT_TAGS = [
     ("Belediye", r"belediye|yerel yönetim|mahalli idare|il özel idare"),
-    ("Kamu kurumu", r"kamu kurum|kamu idare|kamu kuruluş|valilik|kaymakamlık|mahalli idare birlik"),
+    ("Kamu kurumu", r"kamu kurum|kamu idare|kamu kuruluş|mahalli idare birlik"),
     ("Üniversite", r"üniversite|yükseköğretim"),
     ("STK", r"dernek|vakıf|vakıflar|sivil toplum|\bstk"),
     ("Kooperatif / birlik", r"kooperatif|meslek odası|odalar|borsa|birlikler"),
@@ -476,7 +476,7 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 2  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 3  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
