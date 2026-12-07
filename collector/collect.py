@@ -87,7 +87,7 @@ APPLICANT_TAGS = [
 ]
 INDIVIDUAL_TITLE = re.compile(r"katılımcı çağrısı|burs|staj|gönüllü|webinar|eğitim kursu|kurs fırsatı|"
                               r"alımı|alım ilanı|yarışma|fellowship|doktora sonrası", re.I)
-MONEY_RE = re.compile(r"(\d[\d.,]*\s*(milyon|milyar|bin)?\s*(TL|₺|avro|euro|EUR|€|dolar|USD|\$))", re.I)
+MONEY_RE = re.compile(r"(\d[\d.,]*\s*(milyon|milyar|bin)?\s*(TL|₺|avro|euro|EUR|€|dolar|USD|\$))(?![a-zçğıöşü])", re.I)
 
 log: list[str] = []
 
@@ -242,6 +242,14 @@ def collect_eu(store: dict, stats: dict) -> None:
             item = eu.get(key)
             if item:
                 item.update({"deadline": deadlines[0], "deadlines": deadlines, "start": start, "status": status})
+                if kind == "topic" and "callTitle" not in item and details_budget > 0:
+                    details_budget -= 1  # eski kayıtlara çağrı başlığını bir kez ekle
+                    try:
+                        td = json.loads(http(TOPIC_JSON.format(id=ident.lower()))).get("TopicDetails", {})
+                        item["callTitle"] = plain(td.get("callTitle"), 200)
+                        time.sleep(0.1)
+                    except Exception:  # noqa: BLE001
+                        item["callTitle"] = ""
                 updated += 1
                 continue
 
@@ -271,6 +279,7 @@ def collect_eu(store: dict, stats: dict) -> None:
                     desc = plain(td.get("description"))
                     cond = plain(td.get("conditions"))
                     item["summary"] = plain(td.get("description"), 900)
+                    item["callTitle"] = plain(td.get("callTitle"), 200)
                     b = eu_budget(td, ident)
                     item["budget"] = budget_text(b)
                     item["partnerSearch"] = bool(td.get("allowPartnerSearch"))
