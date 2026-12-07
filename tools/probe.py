@@ -46,16 +46,21 @@ def fut(md):
     return [d[:10] for d in md.get("deadlineDate", []) if d[:10] >= TODAY]
 
 
-j = search(["1"], 3)
+j = search(["1"], 1)
 pick = None
-counts = {}
-for r in j["results"]:
-    md = r["metadata"]
-    ident = md["identifier"][0]
-    counts[ident.split("-")[0]] = counts.get(ident.split("-")[0], 0) + 1
-    if not pick and ident.startswith("HORIZON") and fut(md):
-        pick = ident
-print("TYPE1 total", j["totalResults"], "page3 prefixes", counts)
+allp = {}
+total = j["totalResults"]
+for p in range(1, (total + 99) // 100 + 1):
+    for r in search(["1"], p)["results"]:
+        md = r["metadata"]
+        ident = md["identifier"][0]
+        pre = ident.split("-")[0]
+        key = pre + (" (gelecek)" if fut(md) else " (eski)")
+        allp[key] = allp.get(key, 0) + 1
+        if not pick and ident.startswith("HORIZON-CL") and fut(md):
+            pick = ident
+print("TYPE1 total", total)
+print("PREFIX COUNTS:", json.dumps(dict(sorted(allp.items(), key=lambda x: -x[1]))))
 print("PICK", pick)
 st, raw = get(f"https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/{pick.lower()}.json")
 td = json.loads(raw)["TopicDetails"]
@@ -70,17 +75,6 @@ print("TYPE8 total", j8["totalResults"])
 if j8["results"]:
     md = j8["results"][0]["metadata"]
     print("TYPE8 sample:", json.dumps({k: md.get(k) for k in ["identifier", "title", "url", "startDate", "deadlineDate", "frameworkProgramme", "callIdentifier", "typesOfAction", "esST_URL"]})[:1200])
-
-# Tüm sayfa önekleri
-allp = {}
-total = j["totalResults"]
-for p in range(1, (total + 99) // 100 + 1):
-    for r in search(["1"], p)["results"]:
-        md = r["metadata"]
-        pre = md["identifier"][0].split("-")[0]
-        key = pre + (" (gelecek)" if fut(md) else " (eski)")
-        allp[key] = allp.get(key, 0) + 1
-print("PREFIX COUNTS:", json.dumps(dict(sorted(allp.items(), key=lambda x: -x[1]))))
 
 st, raw = get("https://ab-ilan.com/wp-json/wp/v2/posts?categories=29,35,38&categories_exclude=14118,3&per_page=6&_fields=id,date,link,title,categories,content")
 for p in json.loads(raw):
