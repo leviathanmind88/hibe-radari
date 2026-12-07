@@ -476,7 +476,7 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 4  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 5  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -514,7 +514,7 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
         fit, why = "hayir", "Yalnızca " + ", ".join(tags) + " başvurabiliyor"
     else:
         fit, why = "kontrol", "İlanda başvuru sahipleri belirtilmemiş; resmi rehberi kontrol edin"
-    if fit == "kontrol" and re.search(r"KOBİ|girişimci|girişimlere|işletmelere|startup", title) \
+    if fit == "kontrol" and re.search(r"KOBİ|KOSGEB|girişimci|girişimlere|işletmelere|startup", title, re.I) \
             and not re.search(r"belediye|kamu kurum|yerel yönetim", text, re.I):
         fit, why = "hayir", "Başlığa göre işletmelere / girişimlere yönelik"
     if org.startswith("İzmir KA") and fit == "hayir":
