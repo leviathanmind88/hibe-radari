@@ -29,6 +29,7 @@ import uuid
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import partners  # noqa: E402
+import editor  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "state", "store.json")
@@ -214,12 +215,19 @@ def budget_text(b: dict) -> str:
     return ", ".join(parts)
 
 
+def apply_editor_eu(item: dict, text: str) -> None:
+    item["fit"], item["fitWhy"] = eu_fit(item)
+    item["brief"], item["verdict"] = editor.eu(item, text)
+    item["edVer"] = editor.ED_VER
+
+
 def collect_eu(store: dict, stats: dict) -> None:
     eu = store.setdefault("eu", {})
     seen = store.setdefault("seen", {})
     alive: set[str] = set()
     new = updated = excluded = 0
     details_budget = 600  # tek çalıştırmada en fazla bu kadar yeni konu için ayrıntı çek
+    ed_budget = 700       # editör sürümü değişince yeniden işlenecek eski kayıt sayısı
 
     for types, kind in ((["1"], "topic"), (["8"], "cascade")):
         results = sedia_search(types)
@@ -254,6 +262,19 @@ def collect_eu(store: dict, stats: dict) -> None:
                         time.sleep(0.1)
                     except Exception:  # noqa: BLE001
                         item["callTitle"] = ""
+                if item.get("edVer") != editor.ED_VER and ed_budget > 0:
+                    ed_budget -= 1
+                    text = ""
+                    if kind == "topic":
+                        try:
+                            td = json.loads(http(TOPIC_JSON.format(id=ident.lower()))).get("TopicDetails", {})
+                            text = plain(td.get("description")) + " " + plain(td.get("conditions"))
+                            b = eu_budget(td, ident)
+                            item.update({"bmax": b.get("max") or 0, "btotal": b.get("total") or 0, "grants": b.get("grants") or 0})
+                            time.sleep(0.1)
+                        except Exception:  # noqa: BLE001
+                            text = item.get("summary", "")
+                    apply_editor_eu(item, text)
                 updated += 1
                 continue
 
@@ -293,6 +314,8 @@ def collect_eu(store: dict, stats: dict) -> None:
                         item["tags"].append("Kamu / yerel yönetim")
                     if re.search(r"\bconsorti", desc + cond, re.I):
                         item["tags"].append("Konsorsiyum")
+                    item.update({"bmax": b.get("max") or 0, "btotal": b.get("total") or 0, "grants": b.get("grants") or 0})
+                    item["_text"] = desc + " " + cond
                     time.sleep(0.15)
                 except Exception as e:  # noqa: BLE001
                     item["detailError"] = str(e)[:120]
@@ -300,6 +323,7 @@ def collect_eu(store: dict, stats: dict) -> None:
                 item["tags"].append("Ödül")
             if kind == "cascade":
                 item["tags"].append("Kademeli fon")
+            apply_editor_eu(item, item.pop("_text", item.get("summary", "")))
             eu[key] = item
             seen.setdefault(key, TODAY_S)
             new += 1
@@ -410,6 +434,7 @@ def collect_abilan(store: dict, stats: dict) -> None:
                 "region": prof["region"], "regionOk": prof["regionOk"], "org": prof["org"],
                 "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
             }
+            ab[key]["brief"], ab[key]["verdict"] = editor.ab(ab[key], text)
             new += 1
         if len(posts) < 100:
             break
@@ -480,7 +505,7 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 6  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 7  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -568,6 +593,7 @@ def refresh_abilan_profiles(ab: dict) -> int:
             it.update(prof)
             it["tags"] = prof["tags"] + ([] if it.get("deadline") else ["Tarih belirsiz"])
             it["profVer"] = PROF_VER
+            it["brief"], it["verdict"] = editor.ab(it, text)
             done += 1
     return done
 
