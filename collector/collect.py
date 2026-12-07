@@ -505,7 +505,7 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 8  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 9  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:

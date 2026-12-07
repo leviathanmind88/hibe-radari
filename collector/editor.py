@@ -82,7 +82,8 @@ PILOT_RE = re.compile(r"pilot (cities|sites?|regions?|areas?)|lighthouse|demonst
                       r"living labs?|follower cities|replicat\w* (in|to|across) .{0,20}(cities|regions)|demo[- ]sites?", re.I)
 NATIONAL_RE = re.compile(r"national (authorities|contact points|coordination cent(re|er)s?|competent authorities|ministr)|\bNCCs?\b|"
                          r"member states'? (authorities|ministries)|national funding (agencies|bodies)", re.I)
-TECH_TR = re.compile(r"antimikrobiyal|klinik|ilaç|aşı|genom|yarı ?iletken|kuantum|uzay|savunma|nükleer|biyomedikal|patojen|kanser", re.I)
+TECH_TR = re.compile(r"(?<![\wçğıöşü])(antimikrobiyal\w*|klinik|ilaç\w*|aşı(lar|sı|ların)?|genom\w*|yarı ?iletken\w*|kuantum|uzay|"
+                     r"savunma sanayi\w*|nükleer|biyomedikal|patojen\w*|kanser\w*)(?![\wçğıöşü])", re.I)
 PROC_RE = re.compile(r"public (procurement|buyers?|procurers?)|pre-commercial procurement|\bPCP\b|\bPPI\b", re.I)
 
 ROLE_RULES = [
