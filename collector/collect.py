@@ -27,10 +27,14 @@ import urllib.parse
 import urllib.request
 import uuid
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import partners  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "state", "store.json")
 OUT_CALLS = os.path.join(ROOT, "docs", "data", "calls.json")
 OUT_META = os.path.join(ROOT, "docs", "data", "meta.json")
+OUT_PARTNERS = os.path.join(ROOT, "docs", "data", "partners.json")
 
 UA = "Mozilla/5.0 (compatible; HibeRadari/1.0; +https://github.com/leviathanmind88/hibe-radari)"
 TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()  # Türkiye saati
@@ -596,6 +600,14 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         errors["abilan_profile"] = str(e)[:200]
     items = list(store.get("eu", {}).values()) + list(store.get("abilan", {}).values())
+    try:
+        t = time.time()
+        ps = partners.update(store, items, OUT_PARTNERS, lambda u: http(u, tries=2), say, TODAY_S)
+        stats.update({"partners_" + k: v for k, v in ps.items()})
+        say(f"partners: tamam ({time.time() - t:.0f} sn) {ps}")
+    except Exception as e:  # noqa: BLE001
+        errors["partners"] = f"{type(e).__name__}: {e}"[:300]
+        say(f"partners: HATA {errors['partners']}")
     items.sort(key=lambda x: (x.get("deadline") or "9999", x["title"]))
     json.dump(store, open(STORE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     json.dump({"generated": NOW_S, "items": items}, open(OUT_CALLS, "w", encoding="utf-8"),
