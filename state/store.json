@@ -27,7 +27,7 @@
 "org": "Dicle KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Mardin, Batman, Şırnak, Siirt",
@@ -82,7 +82,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -132,7 +132,7 @@
 "org": "Doğu Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Van, Muş, Bitlis, Hakkari",
@@ -187,7 +187,7 @@
 "org": "Doğu Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Van, Muş, Bitlis, Hakkari",
@@ -241,7 +241,7 @@
 "org": "Orta Anadolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Kayseri, Sivas, Yozgat",
@@ -291,7 +291,7 @@
 "org": "Ankara KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Ankara",
@@ -341,7 +341,7 @@
 "org": "Ahiler KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Aksaray, Kırıkkale, Kırşehir, Nevşehir, Niğde",
@@ -391,7 +391,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -409,13 +409,14 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/ortaklasa-ab-turkiye-kulturel-isbirligi-proje-teklif-cagrisi-basvurularinizi-bekliyor/",
 "verdict": {
-"role": "",
-"score": 5,
-"v": "aday",
+"role": "Ortak / paydaş kurum",
+"score": 1,
+"v": "ortak",
 "why": [
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, vatandaş katılımı ve yönetişim, sosyal içerme ve kırılgan gruplar.",
-"Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -443,7 +444,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -458,11 +459,12 @@
 "url": "https://ab-ilan.com/tubitak-daad-almanya-ikili-is-birligi-seyahat-destek-programi-7-cagrisi-basvurulari-devam-ediyor/",
 "verdict": {
 "role": "Ortak / paydaş kurum",
-"score": 2,
+"score": 1,
 "v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: su yönetimi, taşkın ve kuraklık, dijital dönüşüm ve akıllı şehir.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−1 Araştırma projesi niteliğinde; lider genellikle üniversite / araştırma kurumu.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -488,7 +490,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -539,7 +541,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -588,7 +590,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -607,11 +609,12 @@
 "url": "https://ab-ilan.com/eureka-network-turkiye-ispanya-2026-yili-cagrisi-basvurulari-basladi/",
 "verdict": {
 "role": "Ortak / paydaş kurum",
-"score": 2,
+"score": 1,
 "v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: atık ve döngüsel ekonomi, gıda sistemleri ve tarım, vatandaş katılımı ve yönetişim.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−1 Araştırma projesi niteliğinde; lider genellikle üniversite / araştırma kurumu.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -640,7 +643,7 @@
 "org": "Ankara KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Ankara",
@@ -686,7 +689,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -735,7 +738,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -754,11 +757,12 @@
 "url": "https://ab-ilan.com/eureka-network-turkiye-ispanya-2026-yili-cagrisi-icin-basvurular-devam-ediyor/",
 "verdict": {
 "role": "Ortak / paydaş kurum",
-"score": 2,
+"score": 1,
 "v": "ortak",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: atık ve döngüsel ekonomi, gıda sistemleri ve tarım, vatandaş katılımı ve yönetişim.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−1 Araştırma projesi niteliğinde; lider genellikle üniversite / araştırma kurumu.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -787,7 +791,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -834,7 +838,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -848,12 +852,13 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/tubitak-4005-yenilikci-egitim-uygulamalari-destekleme-programinin-14-cagrisi-acildi/",
 "verdict": {
-"role": "Ortak / paydaş kurum",
-"score": 2,
-"v": "ortak",
+"role": "",
+"score": -1,
+"v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, su yönetimi, taşkın ve kuraklık.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−3 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (-1 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -882,7 +887,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -899,13 +904,14 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/japonya-yerel-projelere-hibe-programi-2026-2027-basvurulari-acildi/",
 "verdict": {
-"role": "",
-"score": 5,
-"v": "aday",
+"role": "Ortak / paydaş kurum",
+"score": 1,
+"v": "ortak",
 "why": [
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, dijital dönüşüm ve akıllı şehir.",
-"Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -932,7 +938,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -980,7 +986,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1030,7 +1036,7 @@
 "org": "Çukurova KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Adana, Mersin",
@@ -1079,7 +1085,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1098,12 +1104,13 @@
 "url": "https://ab-ilan.com/ewa-2027-2028-programi-kadin-girisimcilere-120-000-avroya-kadar-destek/",
 "verdict": {
 "role": "",
-"score": 0,
+"score": -4,
 "v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: sosyal içerme ve kırılgan gruplar, gıda sistemleri ve tarım, su yönetimi, taşkın ve kuraklık.",
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
 "−2 Başlığa göre işletme / girişim odaklı.",
-"Sonuç (+0 puan): belediye için uygun görünmüyor."
+"Sonuç (-4 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1131,7 +1138,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1182,7 +1189,7 @@
 "org": "İzmir KA (İZKA)",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "İzmir",
@@ -1199,12 +1206,13 @@
 "url": "https://ab-ilan.com/izmir-kalkinma-ajansi-2026-yili-teknik-destek-programlari-basvurulari-devam-ediyor/",
 "verdict": {
 "role": "",
-"score": 4,
-"v": "aday",
+"score": 0,
+"v": "hayir",
 "why": [
 "+2 İzmir Kalkınma Ajansı çağrısı: doğrudan İzmir'e yönelik.",
 "+2 Belediye görev alanıyla örtüşüyor: konut, planlama ve kentsel dönüşüm, deniz, kıyı ve mavi ekonomi.",
-"Sonuç (+4 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (+0 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1229,7 +1237,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1276,7 +1284,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1327,7 +1335,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1344,13 +1352,14 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/eup-ohamr-2027-yili-ortak-uluslararasi-cagrisi-basvurulari-basladi/",
 "verdict": {
-"role": "",
-"score": 5,
-"v": "aday",
+"role": "Ortak / paydaş kurum",
+"score": 1,
+"v": "ortak",
 "why": [
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: halk sağlığı ve esenlik, su yönetimi, taşkın ve kuraklık, atık ve döngüsel ekonomi.",
-"Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (+1 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
 },
@@ -1379,7 +1388,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1393,12 +1402,13 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/culturecivic-sanatsal-uretim-fonunun-besinci-acik-cagrisi-icin-basvurular-devam-ediyor/",
 "verdict": {
-"role": "Ortak / paydaş kurum",
-"score": 2,
-"v": "ortak",
+"role": "",
+"score": -1,
+"v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−3 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (-1 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1427,7 +1437,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1477,7 +1487,7 @@
 "org": "İpekyolu KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "Gaziantep, Adıyaman, Kilis",
@@ -1531,7 +1541,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1580,7 +1590,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1594,12 +1604,13 @@
 "tr": "kontrol",
 "url": "https://ab-ilan.com/futurefoods-2026-uluslararasi-ortak-cagrisi-icin-basvurular-acildi/",
 "verdict": {
-"role": "Ortak / paydaş kurum",
-"score": 2,
-"v": "ortak",
+"role": "",
+"score": -2,
+"v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: gıda sistemleri ve tarım, su yönetimi, taşkın ve kuraklık, dijital dönüşüm ve akıllı şehir.",
-"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
+"Sonuç (-2 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1629,7 +1640,7 @@
 "org": "İstanbul KA",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "KA",
 "programme": "Kalkınma Ajansı",
 "region": "İstanbul",
@@ -1682,7 +1693,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "AB (ab-ilan)",
 "region": "",
@@ -1699,12 +1710,13 @@
 "url": "https://ab-ilan.com/eit-culture-creativityden-yaratici-girisimcilik-ve-mesleki-egitim-hibeleri/",
 "verdict": {
 "role": "",
-"score": 0,
+"score": -4,
 "v": "hayir",
 "why": [
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık.",
+"−4 Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.",
 "−2 Başlığa göre işletme / girişim odaklı.",
-"Sonuç (+0 puan): belediye için uygun görünmüyor."
+"Sonuç (-4 puan): belediye için uygun görünmüyor."
 ]
 }
 },
@@ -1731,7 +1743,7 @@
 "org": "",
 "partnerSearch": false,
 "prize": false,
-"profVer": 7,
+"profVer": 8,
 "prog": "ABILAN",
 "programme": "Diğer hibe",
 "region": "",
@@ -1772,7 +1784,7 @@
 "deadlines": [
 "2028-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -1819,7 +1831,7 @@
 "deadlines": [
 "2027-03-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -1871,7 +1883,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -1920,7 +1932,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -1969,7 +1981,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2018,7 +2030,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -2069,7 +2081,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2118,7 +2130,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2167,7 +2179,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2216,7 +2228,7 @@
 "deadlines": [
 "2027-02-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2265,7 +2277,7 @@
 "deadlines": [
 "2027-02-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2314,7 +2326,7 @@
 "deadlines": [
 "2027-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2363,7 +2375,7 @@
 "deadlines": [
 "2027-01-27"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2410,7 +2422,7 @@
 "2027-06-14",
 "2027-10-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -2457,7 +2469,7 @@
 "deadlines": [
 "2026-12-28"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -2510,7 +2522,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2563,7 +2575,7 @@
 "deadlines": [
 "2027-01-27"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2614,7 +2626,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2663,7 +2675,7 @@
 "deadlines": [
 "2027-07-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2712,7 +2724,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2761,7 +2773,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2810,7 +2822,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2859,7 +2871,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2908,7 +2920,7 @@
 "deadlines": [
 "2027-04-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -2958,7 +2970,7 @@
 "2027-01-21",
 "2027-07-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3007,7 +3019,7 @@
 "deadlines": [
 "2027-06-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3056,7 +3068,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -3107,7 +3119,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3157,7 +3169,7 @@
 "2027-02-10",
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3207,7 +3219,7 @@
 "2027-02-10",
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3257,7 +3269,7 @@
 "2027-02-10",
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3302,7 +3314,7 @@
 "deadlines": [
 "2027-07-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3350,7 +3362,7 @@
 "deadlines": [
 "2027-06-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3398,7 +3410,7 @@
 "deadlines": [
 "2027-06-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3448,7 +3460,7 @@
 "2026-12-31",
 "2027-02-28"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3496,7 +3508,7 @@
 "deadlines": [
 "2027-05-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3544,7 +3556,7 @@
 "deadlines": [
 "2027-01-25"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3592,7 +3604,7 @@
 "deadlines": [
 "2028-05-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3640,7 +3652,7 @@
 "deadlines": [
 "2027-01-29"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3687,7 +3699,7 @@
 "deadlines": [
 "2027-01-06"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3735,7 +3747,7 @@
 "deadlines": [
 "2027-07-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -3759,12 +3771,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46786367",
 "verdict": {
 "role": "",
-"score": -1,
+"score": -3,
 "v": "hayir",
 "why": [
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
 "−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
 "Belediye görev alanlarıyla örtüşen bir tema bulunamadı.",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -3787,7 +3800,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3837,7 +3850,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3888,7 +3901,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -3914,12 +3927,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-cyberai",
 "verdict": {
 "role": "",
-"score": -1,
+"score": -3,
 "v": "hayir",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, kültür, kültürel miras ve turizm, kentsel ulaşım ve hareketlilik.",
 "−2 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (2 işaret).",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -3943,7 +3957,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -3968,12 +3982,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-dualuse",
 "verdict": {
 "role": "",
-"score": -3,
+"score": -5,
 "v": "hayir",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, halk sağlığı ve esenlik, eğitim ve beceriler.",
 "−4 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (19 işaret).",
-"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-5 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -3997,7 +4012,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -4023,12 +4038,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-euleg",
 "verdict": {
 "role": "Pilot uygulama / gösterim alanı (İzmir'de saha)",
-"score": 2,
+"score": 0,
 "v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, eğitim ve beceriler, sosyal içerme ve kırılgan gruplar.",
-"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4051,7 +4067,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -4075,14 +4091,15 @@
 "tr": "evet",
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-ncc",
 "verdict": {
-"role": "",
-"score": 4,
-"v": "aday",
+"role": "Veri sağlayıcı ve kentsel veri ortağı",
+"score": 2,
+"v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+2 Kamu alıcılarının yer aldığı alım odaklı bir eylem.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, eğitim ve beceriler, kültür, kültürel miras ve turizm.",
-"Sonuç (+4 puan): metin yerel yönetimleri anıyor ve lider olmayı destekleyen işaretler güçlü → başvuru sahibi (koordinatör) olmayı hedefleyin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4106,7 +4123,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -4132,13 +4149,14 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-11-regcabh",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": -2,
+"score": -4,
 "v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: deniz, kıyı ve mavi ekonomi, dijital dönüşüm ve akıllı şehir, kültür, kültürel miras ve turizm.",
 "−4 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (6 işaret).",
-"Sonuç (-2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-4 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4162,7 +4180,7 @@
 "deadlines": [
 "2027-03-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -4187,12 +4205,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-12-cbch",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 0,
+"score": -2,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, deniz, kıyı ve mavi ekonomi, kültür, kültürel miras ve turizm.",
 "−1 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (1 işaret).",
-"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4215,7 +4234,7 @@
 "deadlines": [
 "2027-03-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -4238,12 +4257,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-eccc-2027-deploy-cyber-12-natch",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 0,
+"score": -2,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, kültür, kültürel miras ve turizm, eğitim ve beceriler.",
 "−1 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (1 işaret).",
-"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4261,7 +4281,7 @@
 "deadlines": [
 "2027-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -4313,7 +4333,7 @@
 "deadlines": [
 "2026-12-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -4364,7 +4384,7 @@
 "deadlines": [
 "2027-01-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4408,7 +4428,7 @@
 "deadlines": [
 "2027-01-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -4463,7 +4483,7 @@
 "2028-01-27",
 "2028-05-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4512,7 +4532,7 @@
 "deadlines": [
 "2026-12-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4561,7 +4581,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4610,7 +4630,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4659,7 +4679,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4708,7 +4728,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4757,7 +4777,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4807,7 +4827,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -4858,7 +4878,7 @@
 "deadlines": [
 "2027-02-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -4906,7 +4926,7 @@
 "deadlines": [
 "2027-01-26"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -4929,11 +4949,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2022-eche-cert-fp",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, kentsel ulaşım ve hareketlilik.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -4956,7 +4977,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5006,7 +5027,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5056,7 +5077,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5106,7 +5127,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5156,7 +5177,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5206,7 +5227,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5256,7 +5277,7 @@
 "deadlines": [
 "2027-05-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5307,7 +5328,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5333,12 +5354,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-cross-regional",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 2,
+"score": 0,
 "v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, vatandaş katılımı ve yönetişim.",
-"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5361,7 +5383,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5384,11 +5406,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-1",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kentsel ulaşım ve hareketlilik, sosyal içerme ve kırılgan gruplar.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5411,7 +5434,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5434,11 +5457,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-10",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5461,7 +5485,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5484,11 +5508,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-11",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5511,7 +5536,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5536,12 +5561,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-2",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 2,
+"score": 0,
 "v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5564,7 +5590,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5587,11 +5613,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-3",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5614,7 +5641,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5637,11 +5664,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-5a",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5664,7 +5692,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5687,11 +5715,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-6",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, kentsel ulaşım ve hareketlilik.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5714,7 +5743,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5737,11 +5766,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-7a",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kentsel ulaşım ve hareketlilik, sosyal içerme ve kırılgan gruplar.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5764,7 +5794,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5787,11 +5817,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-8a",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, kentsel ulaşım ve hareketlilik.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5814,7 +5845,7 @@
 "deadlines": [
 "2027-02-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5837,11 +5868,12 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2027-cbhe-region-9",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 1,
+"score": -1,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -5865,7 +5897,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -5917,7 +5949,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -5967,7 +5999,7 @@
 "deadlines": [
 "2027-03-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6017,7 +6049,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6068,7 +6100,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6121,7 +6153,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -6173,7 +6205,7 @@
 "deadlines": [
 "2027-02-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir",
@@ -6223,7 +6255,7 @@
 "deadlines": [
 "2027-10-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6273,7 +6305,7 @@
 "deadlines": [
 "2027-10-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6323,7 +6355,7 @@
 "deadlines": [
 "2027-10-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6373,7 +6405,7 @@
 "deadlines": [
 "2027-10-12"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6423,7 +6455,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6472,7 +6504,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6521,7 +6553,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6570,7 +6602,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6619,7 +6651,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6668,7 +6700,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6717,7 +6749,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6766,7 +6798,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6815,7 +6847,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6864,7 +6896,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik",
@@ -6913,7 +6945,7 @@
 "deadlines": [
 "2027-03-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -6963,7 +6995,7 @@
 "deadlines": [
 "2027-01-19"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7013,7 +7045,7 @@
 "deadlines": [
 "2027-03-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7063,7 +7095,7 @@
 "deadlines": [
 "2027-01-19"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7113,7 +7145,7 @@
 "deadlines": [
 "2027-03-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7163,7 +7195,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7213,7 +7245,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7263,7 +7295,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7313,7 +7345,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7363,7 +7395,7 @@
 "deadlines": [
 "2027-03-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7413,7 +7445,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -7465,7 +7497,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Kamu kurumları ve belediyeler doğrudan başvurabiliyor",
@@ -7518,7 +7550,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Kamu kurumları ve belediyeler doğrudan başvurabiliyor",
@@ -7569,7 +7601,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Kamu kurumları ve belediyeler doğrudan başvurabiliyor",
@@ -7620,7 +7652,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7669,7 +7701,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7718,7 +7750,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7767,7 +7799,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7816,7 +7848,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7866,7 +7898,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7918,7 +7950,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -7969,7 +8001,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8018,7 +8050,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8068,7 +8100,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8119,7 +8151,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8168,7 +8200,7 @@
 "deadlines": [
 "2027-01-19"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8217,7 +8249,7 @@
 "deadlines": [
 "2026-12-10"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -8266,7 +8298,7 @@
 "deadlines": [
 "2026-12-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -8316,7 +8348,7 @@
 "deadlines": [
 "2027-02-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -8367,7 +8399,7 @@
 "deadlines": [
 "2027-01-28"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -8411,7 +8443,7 @@
 "deadlines": [
 "2026-12-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -8464,7 +8496,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8519,7 +8551,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -8577,7 +8609,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -8634,7 +8666,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -8692,7 +8724,7 @@
 "deadlines": [
 "2027-01-28"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -8750,7 +8782,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8806,7 +8838,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8862,7 +8894,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -8918,7 +8950,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -8978,7 +9010,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9034,7 +9066,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -9095,7 +9127,7 @@
 "deadlines": [
 "2027-03-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9152,7 +9184,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -9212,7 +9244,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9269,7 +9301,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9320,7 +9352,7 @@
 "deadlines": [
 "2027-01-27"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -9368,7 +9400,7 @@
 "2027-01-11",
 "2027-06-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -9421,7 +9453,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -9477,7 +9509,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -9531,7 +9563,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9585,7 +9617,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9639,7 +9671,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9692,7 +9724,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9746,7 +9778,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9798,7 +9830,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9851,7 +9883,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9906,7 +9938,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -9960,7 +9992,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10017,7 +10049,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10071,7 +10103,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10124,7 +10156,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10178,7 +10210,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10230,7 +10262,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10282,7 +10314,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10337,7 +10369,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10392,7 +10424,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10447,7 +10479,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10499,7 +10531,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10551,7 +10583,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10604,7 +10636,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10660,7 +10692,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10716,7 +10748,7 @@
 "2027-05-04",
 "2027-09-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10773,7 +10805,7 @@
 "2027-05-04",
 "2027-09-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10826,7 +10858,7 @@
 "2027-05-04",
 "2027-09-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -10882,7 +10914,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10936,7 +10968,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -10990,7 +11022,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11044,7 +11076,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11098,7 +11130,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11155,7 +11187,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11212,7 +11244,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11269,7 +11301,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11328,7 +11360,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11386,7 +11418,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11444,7 +11476,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11501,7 +11533,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11558,7 +11590,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11612,7 +11644,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11667,7 +11699,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11724,7 +11756,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11780,7 +11812,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -11837,7 +11869,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11890,7 +11922,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11943,7 +11975,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -11996,7 +12028,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12045,7 +12077,7 @@
 "deadlines": [
 "2027-01-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12093,7 +12125,7 @@
 "deadlines": [
 "2027-01-27"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12141,7 +12173,7 @@
 "deadlines": [
 "2027-01-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12188,7 +12220,7 @@
 "deadlines": [
 "2027-01-19"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12235,7 +12267,7 @@
 "deadlines": [
 "2027-01-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12283,7 +12315,7 @@
 "deadlines": [
 "2027-02-10"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12330,7 +12362,7 @@
 "deadlines": [
 "2027-02-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -12383,7 +12415,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12437,7 +12469,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12490,7 +12522,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12543,7 +12575,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12597,7 +12629,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12654,7 +12686,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12710,7 +12742,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12763,7 +12795,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12816,7 +12848,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12870,7 +12902,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12925,7 +12957,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -12979,7 +13011,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13035,7 +13067,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13091,7 +13123,7 @@
 "2027-02-02",
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13145,7 +13177,7 @@
 "2027-02-02",
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13199,7 +13231,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13254,7 +13286,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13310,7 +13342,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13366,7 +13398,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -13423,7 +13455,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13477,7 +13509,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13530,7 +13562,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13583,7 +13615,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13638,7 +13670,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13693,7 +13725,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13746,7 +13778,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13799,7 +13831,7 @@
 "deadlines": [
 "2027-03-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13852,7 +13884,7 @@
 "deadlines": [
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13905,7 +13937,7 @@
 "deadlines": [
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -13959,7 +13991,7 @@
 "deadlines": [
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14012,7 +14044,7 @@
 "deadlines": [
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14066,7 +14098,7 @@
 "deadlines": [
 "2027-09-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14120,7 +14152,7 @@
 "deadlines": [
 "2028-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14174,7 +14206,7 @@
 "deadlines": [
 "2028-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14222,7 +14254,7 @@
 "deadlines": [
 "2027-02-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -14269,7 +14301,7 @@
 "deadlines": [
 "2027-04-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -14323,7 +14355,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14378,7 +14410,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14431,7 +14463,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -14486,7 +14518,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14538,7 +14570,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14593,7 +14625,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14649,7 +14681,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14705,7 +14737,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14762,7 +14794,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14818,7 +14850,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14871,7 +14903,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -14930,7 +14962,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -14989,7 +15021,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15044,7 +15076,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15098,7 +15130,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15153,7 +15185,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15207,7 +15239,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15230,7 +15262,7 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl5-2027-02-d3-33",
 "verdict": {
 "role": "",
-"score": 1,
+"score": -1,
 "v": "hayir",
 "why": [
 "+2 Kamu alıcılarının yer aldığı alım odaklı bir eylem.",
@@ -15238,7 +15270,8 @@
 "+1 Birden çok belediye görev alanıyla örtüşüyor: enerji ve binalar, iklim değişikliği ve uyum, kültür, kültürel miras ve turizm.",
 "−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
 "−2 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (2 işaret).",
-"Sonuç (+1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -15262,7 +15295,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15315,7 +15348,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15370,7 +15403,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15424,7 +15457,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15479,7 +15512,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15532,7 +15565,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15586,7 +15619,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15640,7 +15673,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15693,7 +15726,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15746,7 +15779,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15801,7 +15834,7 @@
 "deadlines": [
 "2027-04-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15858,7 +15891,7 @@
 "2027-04-14",
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15914,7 +15947,7 @@
 "2027-04-14",
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -15968,7 +16001,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16024,7 +16057,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16080,7 +16113,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16135,7 +16168,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16188,7 +16221,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16241,7 +16274,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16294,7 +16327,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16349,7 +16382,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -16407,7 +16440,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -16465,7 +16498,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16520,7 +16553,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16545,14 +16578,15 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl5-2027-06-d6-12",
 "verdict": {
 "role": "",
-"score": -1,
+"score": -3,
 "v": "hayir",
 "why": [
 "+1 Koordinasyon ve destek eylemi: araştırma kapasitesi şartı düşük, ağ ve yaygınlaştırma odaklı.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: kentsel ulaşım ve hareketlilik, eğitim ve beceriler, iklim değişikliği ve uyum.",
 "−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
 "−2 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (2 işaret).",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -16576,7 +16610,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16630,7 +16664,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16683,7 +16717,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16736,7 +16770,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16790,7 +16824,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16844,7 +16878,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16897,7 +16931,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -16952,7 +16986,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17002,7 +17036,7 @@
 "deadlines": [
 "2027-04-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17049,7 +17083,7 @@
 "deadlines": [
 "2027-04-06"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17096,7 +17130,7 @@
 "deadlines": [
 "2027-06-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17144,7 +17178,7 @@
 "2027-01-13",
 "2027-06-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17191,7 +17225,7 @@
 "deadlines": [
 "2026-12-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17239,7 +17273,7 @@
 "deadlines": [
 "2027-01-25"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17286,7 +17320,7 @@
 "deadlines": [
 "2027-06-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -17340,7 +17374,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17396,7 +17430,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17451,7 +17485,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17504,7 +17538,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17560,7 +17594,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -17615,7 +17649,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -17671,7 +17705,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -17727,7 +17761,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17779,7 +17813,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17831,7 +17865,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17885,7 +17919,7 @@
 "2027-04-08",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -17942,7 +17976,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -17995,7 +18029,7 @@
 "2027-04-08",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18052,7 +18086,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18106,7 +18140,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18161,7 +18195,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18216,7 +18250,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18272,7 +18306,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18327,7 +18361,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18379,7 +18413,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18432,7 +18466,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18458,14 +18492,15 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-cl6-2027-01-circbio-10",
 "verdict": {
 "role": "Veri sağlayıcı ve kentsel veri ortağı",
-"score": 0,
+"score": -2,
 "v": "ortak",
 "why": [
 "+2 Metinde şehirlerden / yerel ve kamu yönetimlerinden 2 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, vatandaş katılımı ve yönetişim, iklim değişikliği ve uyum.",
 "−2 Araştırma ağırlıklı (RIA): koordinatörlük genellikle üniversite ve araştırma kurumlarında.",
 "−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
-"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -18490,7 +18525,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18547,7 +18582,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18605,7 +18640,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18661,7 +18696,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18717,7 +18752,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18775,7 +18810,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18833,7 +18868,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18887,7 +18922,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -18943,7 +18978,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -18997,7 +19032,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19052,7 +19087,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19108,7 +19143,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19164,7 +19199,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19220,7 +19255,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19276,7 +19311,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19332,7 +19367,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19385,7 +19420,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19438,7 +19473,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19490,7 +19525,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19542,7 +19577,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19599,7 +19634,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19656,7 +19691,7 @@
 "deadlines": [
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19712,7 +19747,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19768,7 +19803,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19823,7 +19858,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19880,7 +19915,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -19936,7 +19971,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -19992,7 +20027,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -20048,7 +20083,7 @@
 "deadlines": [
 "2027-05-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20096,7 +20131,7 @@
 "deadlines": [
 "2027-06-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20143,7 +20178,7 @@
 "deadlines": [
 "2027-07-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20192,7 +20227,7 @@
 "2027-04-01",
 "2027-07-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20243,7 +20278,7 @@
 "deadlines": [
 "2027-12-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "hayir",
 "fitWhy": "Tek bir KOBİ'nin başvurduğu destek",
@@ -20292,7 +20327,7 @@
 "deadlines": [
 "2027-06-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20346,7 +20381,7 @@
 "2027-02-25",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20399,7 +20434,7 @@
 "deadlines": [
 "2027-11-24"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20446,7 +20481,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20493,7 +20528,7 @@
 "deadlines": [
 "2026-12-10"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20547,7 +20582,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20572,12 +20607,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-eie-2027-01-connect-01-cancelled",
 "verdict": {
 "role": "Pilot uygulama / gösterim alanı (İzmir'de saha)",
-"score": 2,
+"score": 0,
 "v": "ortak",
 "why": [
 "+1 Koordinasyon ve destek eylemi: araştırma kapasitesi şartı düşük, ağ ve yaygınlaştırma odaklı.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, dijital dönüşüm ve akıllı şehir, enerji ve binalar.",
-"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -20601,7 +20637,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -20660,7 +20696,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -20715,7 +20751,7 @@
 "deadlines": [
 "2027-01-05"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -20766,7 +20802,7 @@
 "deadlines": [
 "2027-03-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20814,7 +20850,7 @@
 "deadlines": [
 "2026-12-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20861,7 +20897,7 @@
 "deadlines": [
 "2027-01-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20908,7 +20944,7 @@
 "deadlines": [
 "2027-01-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -20955,7 +20991,7 @@
 "deadlines": [
 "2027-01-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21002,7 +21038,7 @@
 "deadlines": [
 "2027-01-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21050,7 +21086,7 @@
 "2027-01-28",
 "2027-06-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21097,7 +21133,7 @@
 "deadlines": [
 "2027-04-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21151,7 +21187,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21208,7 +21244,7 @@
 "deadlines": [
 "2027-11-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21259,7 +21295,7 @@
 "2027-01-19",
 "2027-06-09"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21306,7 +21342,7 @@
 "deadlines": [
 "2027-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21354,7 +21390,7 @@
 "2027-02-01",
 "2027-06-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -21407,7 +21443,7 @@
 "deadlines": [
 "2027-04-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21464,7 +21500,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21520,7 +21556,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21574,7 +21610,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21628,7 +21664,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21682,7 +21718,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21736,7 +21772,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -21761,14 +21797,15 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-hlth-2027-01-disease-10",
 "verdict": {
 "role": "Pilot uygulama / gösterim alanı (İzmir'de saha)",
-"score": -4,
+"score": -6,
 "v": "ortak",
 "why": [
 "+1 Metinde şehirlerden / yerel ve kamu yönetimlerinden 1 kez söz ediliyor.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: halk sağlığı ve esenlik, sosyal içerme ve kırılgan gruplar, eğitim ve beceriler.",
 "−2 Araştırma ağırlıklı (RIA): koordinatörlük genellikle üniversite ve araştırma kurumlarında.",
 "−4 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (9 işaret).",
-"Sonuç (-4 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-6 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -21793,7 +21830,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21849,7 +21886,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -21906,7 +21943,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -21960,7 +21997,7 @@
 "deadlines": [
 "2027-02-17"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -22018,7 +22055,7 @@
 "2027-02-17",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22073,7 +22110,7 @@
 "2027-02-17",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22128,7 +22165,7 @@
 "2027-02-17",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22182,7 +22219,7 @@
 "2027-02-17",
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22237,7 +22274,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22294,7 +22331,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22351,7 +22388,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22406,7 +22443,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22429,14 +22466,15 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-infra-2027-01-eosc-01",
 "verdict": {
 "role": "Pilot uygulama / gösterim alanı (İzmir'de saha)",
-"score": -2,
+"score": -4,
 "v": "ortak",
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, dijital dönüşüm ve akıllı şehir, vatandaş katılımı ve yönetişim.",
 "−1 Proje başına bütçe çok büyük; büyük ve deneyimli konsorsiyumlar öne çıkar.",
 "−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
 "−1 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (1 işaret).",
-"Sonuç (-2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-4 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -22460,7 +22498,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22514,7 +22552,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22570,7 +22608,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22626,7 +22664,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22682,7 +22720,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22739,7 +22777,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22795,7 +22833,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22851,7 +22889,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -22908,7 +22946,7 @@
 "deadlines": [
 "2027-06-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -22961,7 +22999,7 @@
 "deadlines": [
 "2026-12-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -23014,7 +23052,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23069,7 +23107,7 @@
 "deadlines": [
 "2027-03-31"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23124,7 +23162,7 @@
 "deadlines": [
 "2027-04-06"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23183,7 +23221,7 @@
 "deadlines": [
 "2027-01-28"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23233,7 +23271,7 @@
 "deadlines": [
 "2026-12-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -23282,7 +23320,7 @@
 "deadlines": [
 "2027-01-29"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -23337,7 +23375,7 @@
 "deadlines": [
 "2027-01-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23398,7 +23436,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23456,7 +23494,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23512,7 +23550,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23566,7 +23604,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23620,7 +23658,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23674,7 +23712,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23727,7 +23765,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23784,7 +23822,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23807,7 +23845,7 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-miss-2027-02-cancer-06",
 "verdict": {
 "role": "",
-"score": -1,
+"score": -3,
 "v": "hayir",
 "why": [
 "+2 Pilot şehir / gösterim alanı / yaşayan laboratuvar bekleniyor.",
@@ -23815,7 +23853,8 @@
 "+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, halk sağlığı ve esenlik, enerji ve binalar.",
 "−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
 "−4 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (36 işaret).",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
 ]
 }
 },
@@ -23840,7 +23879,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -23900,7 +23939,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -23955,7 +23994,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24013,7 +24052,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -24068,7 +24107,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -24125,7 +24164,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24181,7 +24220,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24239,7 +24278,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24297,7 +24336,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24356,7 +24395,7 @@
 "deadlines": [
 "2027-10-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24413,7 +24452,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24472,7 +24511,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24531,7 +24570,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24589,7 +24628,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24648,7 +24687,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -24703,7 +24742,7 @@
 "2027-04-08",
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -24759,7 +24798,7 @@
 "deadlines": [
 "2027-09-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24819,7 +24858,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24877,7 +24916,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -24936,7 +24975,7 @@
 "deadlines": [
 "2027-06-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -24961,12 +25000,13 @@
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/horizon-msca-2027-citizens-01-01",
 "verdict": {
 "role": "Politika ve yönetişim ortağı",
-"score": 2,
+"score": 0,
 "v": "ortak",
 "why": [
 "+1 Koordinasyon ve destek eylemi: araştırma kapasitesi şartı düşük, ağ ve yaygınlaştırma odaklı.",
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kültür, kültürel miras ve turizm, vatandaş katılımı ve yönetişim.",
-"Sonuç (+2 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -24989,7 +25029,7 @@
 "deadlines": [
 "2027-04-06"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25039,7 +25079,7 @@
 "deadlines": [
 "2027-04-06"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25089,7 +25129,7 @@
 "deadlines": [
 "2027-11-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25139,7 +25179,7 @@
 "deadlines": [
 "2027-04-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25190,7 +25230,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25242,7 +25282,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25297,7 +25337,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25349,7 +25389,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25401,7 +25441,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25458,7 +25498,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25516,7 +25556,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25574,7 +25614,7 @@
 "deadlines": [
 "2027-01-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25628,7 +25668,7 @@
 "deadlines": [
 "2027-09-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25688,7 +25728,7 @@
 "deadlines": [
 "2027-02-16"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25748,7 +25788,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25800,7 +25840,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -25852,7 +25892,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25908,7 +25948,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -25963,7 +26003,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26018,7 +26058,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26073,7 +26113,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26125,7 +26165,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26176,7 +26216,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26231,7 +26271,7 @@
 "deadlines": [
 "2027-12-01"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26289,7 +26329,7 @@
 "deadlines": [
 "2027-09-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26345,7 +26385,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26399,7 +26439,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26453,7 +26493,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26504,7 +26544,7 @@
 "2027-11-03",
 "2028-05-03"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -26552,7 +26592,7 @@
 "deadlines": [
 "2026-12-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -26605,7 +26645,7 @@
 "deadlines": [
 "2027-11-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26658,7 +26698,7 @@
 "deadlines": [
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26712,7 +26752,7 @@
 "deadlines": [
 "2027-09-14"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26765,7 +26805,7 @@
 "deadlines": [
 "2027-09-08"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26817,7 +26857,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -26875,7 +26915,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26931,7 +26971,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -26986,7 +27026,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -27045,7 +27085,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -27099,7 +27139,7 @@
 "deadlines": [
 "2027-03-11"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -27151,7 +27191,7 @@
 "deadlines": [
 "2033-06-30"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27196,7 +27236,7 @@
 "deadlines": [
 "2027-01-29"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -27248,7 +27288,7 @@
 "deadlines": [
 "2027-01-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27297,7 +27337,7 @@
 "deadlines": [
 "2027-01-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -27348,7 +27388,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27397,7 +27437,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27446,7 +27486,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27495,7 +27535,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27544,7 +27584,7 @@
 "deadlines": [
 "2027-02-18"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27593,7 +27633,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27642,7 +27682,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27691,7 +27731,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27740,7 +27780,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27789,7 +27829,7 @@
 "deadlines": [
 "2027-04-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27839,7 +27879,7 @@
 "2027-03-23",
 "2027-09-23"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -27888,7 +27928,7 @@
 "deadlines": [
 "2026-12-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -27937,7 +27977,7 @@
 "deadlines": [
 "2026-12-15"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -27986,7 +28026,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -28035,7 +28075,7 @@
 "deadlines": [
 "2027-09-22"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -28084,7 +28124,7 @@
 "deadlines": [
 "2027-04-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -28133,7 +28173,7 @@
 "deadlines": [
 "2027-04-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -28182,7 +28222,7 @@
 "deadlines": [
 "2027-03-04"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "ortak",
 "fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
@@ -28226,7 +28266,7 @@
 "deadlines": [
 "2026-12-21"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -28279,7 +28319,7 @@
 "deadlines": [
 "2027-03-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "evet",
 "fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
@@ -28332,7 +28372,7 @@
 "deadlines": [
 "2027-02-02"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -28384,7 +28424,7 @@
 "deadlines": [
 "2027-01-07"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
@@ -28429,7 +28469,7 @@
 "deadlines": [
 "2027-07-13"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
@@ -28477,7 +28517,7 @@
 "deadlines": [
 "2027-01-20"
 ],
-"edVer": 1,
+"edVer": 2,
 "firstSeen": "2026-12-07",
 "fit": "kontrol",
 "fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
