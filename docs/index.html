@@ -99,7 +99,8 @@ input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:
   <select id="fSort" aria-label="Sıralama"><option value="dl">Son tarihe göre</option><option value="new">Yeni eklenen önce</option><option value="start">Açılışa göre</option></select>
   <button class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="moreIn">Filtreler ▾</button>
   <div class="more-in" id="moreIn">
-    <label class="chk"><input type="checkbox" id="fLead"> Sadece doğrudan başvurabileceklerim</label>
+    <label class="chk"><input type="checkbox" id="fLead"> Sadece “başvuru sahibi olun” önerilenler</label>
+    <label class="chk"><input type="checkbox" id="fNo"> “Başvurmayın” denilenleri göster</label>
     <label class="chk"><input type="checkbox" id="fGroup" checked> Çağrıya göre grupla</label>
     <label class="chk"><input type="checkbox" id="fSoon" checked> Yakında açılacaklar</label>
     <label class="chk"><input type="checkbox" id="fCascade"> Kademeli fonlar</label>
@@ -177,6 +178,17 @@ input,select,textarea{font-size:16px;border:1px solid var(--line);border-radius:
 .fav .when{font-weight:600}.fav .when.u7{color:var(--seal)}.fav .when.closed{color:var(--mute)}
 .fav .row{display:flex;gap:6px;margin-top:auto}.fav .row button{min-height:32px;font-size:14px;flex:1}
 .fav-empty{color:var(--mute);border:1px dashed var(--line);padding:20px;text-align:center;font-style:italic}
+.brief,.editor{margin-top:16px;border:1px solid var(--line);background:var(--paper2);padding:12px 16px}
+.brief h4,.editor h4{margin:0 0 6px;font:600 17px "Cormorant SC",serif;letter-spacing:.05em;color:var(--g)}
+.brief ul,.editor ul{margin:6px 0;padding-left:18px}.brief li,.editor li{margin:3px 0}
+.editor{border-width:2px}
+.editor.v-aday{border-color:var(--ok)}.editor.v-ortak{border-color:var(--ochre)}.editor.v-hayir{border-color:var(--seal)}
+.verdict{min-height:48px;font:600 21px "Cormorant SC",serif;letter-spacing:.05em;padding:0 18px;border-radius:3px;color:#f6f2df;border:0;cursor:pointer}
+.v-aday .verdict{background:var(--ok)}.v-ortak .verdict{background:#8a6414}.v-hayir .verdict{background:#9c2f22}
+.verdict:hover{filter:brightness(1.12);box-shadow:0 0 14px rgba(34,255,102,.35)}
+.role{margin:8px 0 2px}
+.vt.v-aday{color:var(--ok)}.vt.v-ortak{color:var(--ochre)}.vt.v-hayir{color:var(--seal)}
+.aday-dot{display:inline-block;background:var(--ok);color:var(--paper);font:12px "Cormorant SC",serif;letter-spacing:.06em;border-radius:2px;padding:0 4px;margin-right:6px;vertical-align:1px}
 .d-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:26px;align-items:start;margin-top:6px}
 .d-side{border-left:1px solid var(--line);padding-left:20px}
 .d-side h3{font:600 20px "Cormorant SC",serif;letter-spacing:.05em;color:var(--g);margin-bottom:8px}
@@ -333,6 +345,16 @@ async function loadData(bust){
   renderAll();
 }
 
+// ---------- editörün yorumu
+const VERD={aday:{t:'Başvuru sahibi olun',latin:'CANDIDATUS ESSE DEBET',c:'v-aday'},ortak:{t:'Ortak olarak girin',latin:'SOCIUS ESSE DEBET',c:'v-ortak'},hayir:{t:'Başvurmayın',latin:'NON APPLICARE DEBET',c:'v-hayir'}};
+function verdictOf(it){
+  const v=it.verdict;if(!v)return{v:'ortak',why:['Canlı taramada bulundu; editör değerlendirmesi sabahki taramayla gelecek.'],role:'',score:0,live:true};
+  const n=days(it.deadline);
+  if(v.v==='aday'&&n!=null&&n<21)return{...v,v:'ortak',why:[...v.why,`Son tarihe ${n} gün var: koordinatörlük hazırlığı için süre kısa, ortaklık daha gerçekçi.`],role:v.role||'Uygulayıcı / pilot alan ortağı'};
+  return v;
+}
+const VRANK={aday:0,ortak:1,hayir:2};
+
 // ---------- profil + filtre
 function profileOk(it){
   if($('#fProf').value!=='ibb')return true;
@@ -342,7 +364,7 @@ function profileOk(it){
 }
 function visibleItems(){
   const q=$('#q').value.trim().toLocaleLowerCase('tr'),src=$('#fSrc').value,pr=$('#fProg').value;
-  const lead=$('#fLead').checked,soon=$('#fSoon').checked,cas=$('#fCascade').checked,nontr=$('#fNonTR').checked,prize=$('#fPrize').checked,hid=$('#fHidden').checked;
+  const lead=$('#fLead').checked,showNo=$('#fNo').checked,soon=$('#fSoon').checked,cas=$('#fCascade').checked,nontr=$('#fNonTR').checked,prize=$('#fPrize').checked,hid=$('#fHidden').checked;
   return ITEMS.filter(it=>{
     if(it.deadline&&it.deadline<TODAY_S)return false;
     const hidden=S.hid[it.id]||S.blk[blkKey(it)];
@@ -354,7 +376,9 @@ function visibleItems(){
     if(!prize&&it.prize)return false;
     if(!cas&&it.kind==='cascade')return false;
     if(!soon&&it.status==='forthcoming')return false;
-    if(lead&&it.fit!=='evet')return false;
+    const vv=verdictOf(it).v;
+    if(lead&&vv!=='aday')return false;
+    if(!showNo&&vv==='hayir'&&$('#fProf').value==='ibb')return false;
     if(S.rev[it.id])return false;
     if(q){const h=[it.title,it.code,it.call,it.callTitle,it.programme,it.org,it.region,(it.tags||[]).join(' '),it.summary].join(' ').toLocaleLowerCase('tr');if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
     return true});
@@ -381,6 +405,7 @@ function buildRows(items){
     r.isNew=its.some(isNew);
     r.c=colOf(a);
     r.fit=its.map(i=>i.fit||'kontrol').sort((x,y)=>FITRANK[x]-FITRANK[y])[0];
+    r.v=its.map(i=>verdictOf(i).v).sort((x,y)=>VRANK[x]-VRANK[y])[0];
     r.firstSeen=its.map(i=>i.firstSeen||'').sort().pop();
   }
   const s=$('#fSort').value;
@@ -421,7 +446,7 @@ function renderTL(){
       bar=`<span class="nodate" style="--c:${r.c};left:${sp.toFixed(3)}%;width:6%"></span><span class="bar-out" style="left:calc(${(sp+6).toFixed(3)}% + 6px)">tarih belirsiz</span>`;
     }
     return `<div class="tl-row${r.rev?' rev':''}${SEL===r.id?' sel':''}" role="listitem" tabindex="0" data-id="${esc(r.id)}">
-      <div class="lab"><b title="${esc(r.title)}">${r.isNew?'<span class="new-dot">yeni</span>':''}${esc(r.title)}</b><span>${esc(r.sub)}</span></div>
+      <div class="lab"><b title="${esc(r.title)}">${r.v==='aday'?'<span class="aday-dot" title="Editör: başvuru sahibi olun">aday</span>':''}${r.isNew?'<span class="new-dot">yeni</span>':''}${esc(r.title)}</b><span>${esc(r.sub)}</span></div>
       <div class="track">${grid}<span class="today" style="left:${tp}%"></span>${bar}</div></div>`}).join('');
   el.innerHTML=h;
 }
@@ -472,12 +497,25 @@ function renderDetail(){
     m+=`<div class="links">${okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${a.src==='eu'?'Portalda aç ↗':'ab-ilan ilanını aç ↗'}</a>`:''}${okUrl(a.official)?`<a href="${esc(a.official)}" target="_blank" rel="noopener">Resmi kaynak ↗</a>`:''}</div>`;
   }else{
     m+=`<table class="topics"><thead><tr><th>Konu</th><th>Son tarih</th><th>Bütçe</th><th></th></tr></thead><tbody>${its.slice().sort((x,y)=>String(x.deadline).localeCompare(y.deadline)).map(t=>`<tr>
-      <td class="t"><a href="${esc(okUrl(t.url))}" target="_blank" rel="noopener">${esc(t.title)}</a><div class="small muted">${esc(t.code)} · ${esc((FIT[t.fit]||FIT.kontrol)[0])}${(t.tags||[]).length?' · '+esc(t.tags.join(', ')):''}</div></td>
+      <td class="t"><a href="${esc(okUrl(t.url))}" target="_blank" rel="noopener">${esc(t.title)}</a><div class="small muted">${esc(t.code)} · <b class="vt ${VERD[verdictOf(t).v].c}">${esc(VERD[verdictOf(t).v].t)}</b> · ${esc((FIT[t.fit]||FIT.kontrol)[0])}${(t.tags||[]).length?' · '+esc(t.tags.join(', ')):''}</div></td>
       <td class="n">${esc(fmt(t.deadline))}<div class="small muted">${esc(left(days(t.deadline)))}</div></td>
       <td class="small">${esc(t.budget||'—')}</td>
       <td class="n"><button data-fav="${esc(t.id)}" title="Favori">${S.fav[t.id]?'★':'☆'}</button> <button data-sel="${esc(t.id)}">Ayrıntı</button></td></tr>`).join('')}</tbody></table>`;
   }
   m+=`<div class="notes" style="margin-top:12px"><label class="small muted" for="note">Notlarım (bu tarayıcıda saklanır)</label><textarea id="note" placeholder="Olası ortaklar, ilgili daire başkanlığı, fikirler…">${esc(S.notes[r.id]||'')}</textarea></div>`;
+  if(single){
+    if((a.brief||[]).length)m+=`<div class="brief"><h4>Kısa bilgi</h4><ul>${a.brief.map(l=>{const k=l.indexOf(':');return k>0&&k<22?`<li><b>${esc(l.slice(0,k))}:</b>${esc(l.slice(k+1))}</li>`:`<li>${esc(l)}</li>`}).join('')}</ul></div>`;
+    const vd=verdictOf(a),V=VERD[vd.v];
+    m+=`<div class="editor ${V.c}"><h4>Editörün yorumu</h4>
+      <button class="verdict" data-latin="${V.latin}" title="Kararı göster">${esc(V.t)} <span aria-hidden="true">▸</span></button>
+      ${vd.role?`<p class="role"><b>Önerilen rol:</b> ${esc(vd.role)}</p>`:''}
+      <ul>${(vd.why||[]).map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+      <p class="small muted"><i>Yapay zekâ kullanılmadan, anahtar kelime ve kurallarla otomatik üretilmiştir. Son kararı çağrı belgesini okuyarak verin.</i></p></div>`;
+  }else{
+    const cnt={aday:0,ortak:0,hayir:0};its.forEach(t=>cnt[verdictOf(t).v]++);const best=VERD[r.v];
+    m+=`<div class="editor ${best.c}"><h4>Editörün yorumu</h4><button class="verdict" data-latin="${best.latin}">${esc(best.t)} <span aria-hidden="true">▸</span></button>
+      <p class="small">Bu çağrıdaki ${its.length} konunun ${cnt.aday}'inde başvuru sahibi, ${cnt.ortak}'inde ortaklık öneriliyor${cnt.hayir?`, ${cnt.hayir}'i uygun görünmüyor`:''}. Ayrıntı için konulardan birinin “Ayrıntı” düğmesine basın.</p></div>`;
+  }
   const isH=single&&a.src==='eu'&&a.prog==='HORIZON';
   let side='';
   if(isH)side='<p class="muted small"><i>Olası ortaklar yükleniyor…</i></p>';
@@ -512,6 +550,7 @@ function partnersHtml(a,P){
 $('#detail').addEventListener('click',e=>{
   const r=SEL&&findRow(SEL);if(!r)return;
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.latin){novus(b.dataset.latin,b);return}
   if(b.dataset.fav){toggleFav(ITEMS.find(i=>i.id===b.dataset.fav));renderDetail();return}
   if(b.dataset.sel){select(b.dataset.sel);return}
   const act=b.dataset.act,its=r.items;
@@ -577,7 +616,7 @@ $('#revTerm').addEventListener('click',e=>{
   const b=e.target.closest('[data-rback]');if(b){delete S.rev[b.dataset.rback];save();toast('Zaman çizelgesine geri döndü');renderAll()}
 });
 function renderAll(){renderHead();renderTL();renderDetail();renderFavs();renderReviewed(false)}
-['#q','#fSrc','#fProg','#fSort','#fGroup','#fLead','#fSoon','#fCascade','#fNonTR','#fPrize','#fHidden'].forEach(s=>$(s).addEventListener('input',renderTL));
+['#q','#fSrc','#fProg','#fSort','#fGroup','#fLead','#fNo','#fSoon','#fCascade','#fNonTR','#fPrize','#fHidden'].forEach(s=>$(s).addEventListener('input',renderTL));
 $('#fProf').addEventListener('input',()=>{S.prof=$('#fProf').value;save();renderAll()});
 $('#moreBtn').onclick=()=>{const o=$('#moreIn').classList.toggle('open');$('#moreBtn').setAttribute('aria-expanded',o);$('#moreBtn').textContent=o?'Filtreler ▴':'Filtreler ▾'};
 
@@ -649,8 +688,8 @@ mx.addEventListener('click',closeMx);
 
 // ---------- NOVUS ORDO SECLORUM (imza)
 const nv=$('#nv'),nc=$('#nvc'),nvText=$('#nvText'),nvBack=$('#nvBack');let nraf=0,nvTimers=[];
-const MOTTO='NOVUS ORDO SECLORUM';
-function novus(){
+let MOTTO='NOVUS ORDO SECLORUM',nvReturn=null;
+function novus(text,from){MOTTO=typeof text==='string'?text:'NOVUS ORDO SECLORUM';nvReturn=from||$('#sig');
   nv.classList.add('on');nvText.textContent='';nvBack.classList.remove('show');
   const ctx=nc.getContext('2d');const W=nc.width=innerWidth,H=nc.height=innerHeight,fs=20,cols=Math.ceil(W/fs),rows=Math.ceil(H/fs);
   const grid=Array.from({length:cols},()=>[]);
@@ -685,8 +724,8 @@ function decode(){
     if(k/2<n)nvTimers.push(setTimeout(tick,40));else{nvText.textContent=MOTTO;nvTimers.push(setTimeout(()=>nvBack.classList.add('show'),500))}};
   tick();
 }
-function closeNv(){nv.classList.remove('on');cancelAnimationFrame(nraf);nvTimers.forEach(clearTimeout);nvTimers=[];$('#sig').focus()}
-$('#sig').onclick=novus;
+function closeNv(){nv.classList.remove('on');cancelAnimationFrame(nraf);nvTimers.forEach(clearTimeout);nvTimers=[];if(nvReturn)nvReturn.focus()}
+$('#sig').onclick=()=>novus('NOVUS ORDO SECLORUM',$('#sig'));
 nvBack.onclick=closeNv;
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(nv.classList.contains('on'))closeNv();else if(mx.classList.contains('on'))closeMx()});
 

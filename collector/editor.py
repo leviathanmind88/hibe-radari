@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-ED_VER = 1
+ED_VER = 2
 
 # ---------------------------------------------------------------- tema sözlükleri
 # (İngilizce desen, Türkçe desen, Türkçe etiket, belediye görev alanı mı)
@@ -80,6 +80,9 @@ LEAD_REQ_RE = re.compile(r"(led by|coordinated by|applicants? (must|should|shall
                          r"eligible (applicants|participants) are).{0,80}(cities|municipal|local authorit|public authorit|local government)", re.I)
 PILOT_RE = re.compile(r"pilot (cities|sites?|regions?|areas?)|lighthouse|demonstrat\w* (in|across) .{0,25}(cities|regions|municipal)|"
                       r"living labs?|follower cities|replicat\w* (in|to|across) .{0,20}(cities|regions)|demo[- ]sites?", re.I)
+NATIONAL_RE = re.compile(r"national (authorities|contact points|coordination cent(re|er)s?|competent authorities|ministr)|\bNCCs?\b|"
+                         r"member states'? (authorities|ministries)|national funding (agencies|bodies)", re.I)
+TECH_TR = re.compile(r"antimikrobiyal|klinik|ilaç|aşı|genom|yarı ?iletken|kuantum|uzay|savunma|nükleer|biyomedikal|patojen|kanser", re.I)
 PROC_RE = re.compile(r"public (procurement|buyers?|procurers?)|pre-commercial procurement|\bPCP\b|\bPPI\b", re.I)
 
 ROLE_RULES = [
@@ -206,6 +209,9 @@ def eu(item: dict, text: str) -> tuple[list[str], dict]:
         pts = min(4, tech_n)
         score -= pts
         why.append(f"−{pts} Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı ({tech_n} işaret).")
+    if NATIONAL_RE.search(full):
+        score -= 2
+        why.append("−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.")
     if item.get("kind") == "cascade":
         score -= 1
         why.append("−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.")
@@ -265,6 +271,14 @@ def ab(item: dict, text: str) -> tuple[list[str], dict]:
     if th_muni:
         score += min(2, len(th_muni))
         why.append(f"+{min(2, len(th_muni))} Belediye görev alanıyla örtüşüyor: " + ", ".join(th_muni[:3]) + ".")
+    tn = len(TECH_TR.findall(full)) + len(TECH_RE.findall(full))
+    if tn:
+        pts = min(4, 2 + tn)
+        score -= pts
+        why.append(f"−{pts} Belediyeyle ilgisi zayıf uzmanlık/araştırma alanı.")
+    if re.search(r"ar-?ge|araştırma projes|bilimsel araştırma", full, re.I) and not re.search(r"belediye", full, re.I):
+        score -= 1
+        why.append("−1 Araştırma projesi niteliğinde; lider genellikle üniversite / araştırma kurumu.")
     if re.search(r"kobi|işletme|girişim|ihracat|sanayi", item.get("title", ""), re.I):
         score -= 2
         why.append("−2 Başlığa göre işletme / girişim odaklı.")
