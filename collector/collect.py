@@ -509,9 +509,22 @@ APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|b
 TUBITAK_INDIV = re.compile(r"\b(400[4-8]|22\d\d|1001|1002|1003|1005|3001|3005|3501|25\d\d)\b")
 INDIV_TEXT = re.compile(r"proje yürütücüsü", re.I)
 INDIV_TEXT2 = re.compile(r"T\.?\s?C\.? vatandaşı|ikamet eden|araştırmacılar?\b", re.I)
+# Başvuru cümlesinde yalnızca okul / üniversite / öğrenci / araştırmacı sayılıyorsa
+ELIG_SENT = re.compile(r"başvur\w*\s+(açık|açıktır|yapabil\w*|uygun\w*)|başvurabil\w*|başvuru yapabil\w*|"
+                       r"yararlanabil\w*|başvuru sahib\w*|hedef kitle\w*|destek verilecek kurum\w*", re.I)
+EDU_ACTOR = re.compile(r"üniversite|lise|okul|öğrenci|öğretmen|akademisyen|araştırmacı|yükseköğretim|"
+                       r"meslek yüksekokul|eğitim kurum|fakülte|enstitü", re.I)
+INST_ACTOR = re.compile(r"belediye|yerel yönetim|yerel idare|mahalli idare|kamu kurum|kamu kuruluş|kamu idare|"
+                        r"tüzel kişi|kâr amacı|kar amacı|sivil toplum|\bSTK|dernek|kooperatif|birlik|kalkınma ajans|"
+                        r"il özel idare|kuruluşlar", re.I)
+
+def edu_only(text: str) -> bool:
+    sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", text) if ELIG_SENT.search(x)]
+    return bool(sents) and any(EDU_ACTOR.search(x) for x in sents) and not any(INST_ACTOR.search(x) for x in sents)
+
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 11  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 12  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -539,6 +552,9 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
         elif re.search(r"türkiye genel|81 il|tüm iller|ülke genel", text, re.I):
             region = "Türkiye geneli"
     tags, has_section, part = applicant_tags(text)
+    if edu_only(text):
+        return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": "hayir",
+                "fitWhy": "Başvuru yalnızca okul / üniversite / öğrenci / araştırmacılara açık; belediye başvuramıyor"}
     if INDIVIDUAL_TITLE.search(title):
         return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": "hayir",
                 "fitWhy": "Bireysel katılım / burs / seyahat desteği; kurum başvurusu değil"}
