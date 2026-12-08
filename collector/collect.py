@@ -90,7 +90,7 @@ APPLICANT_TAGS = [
     ("Kooperatif / birlik", r"kooperatif|meslek odası|odalar|borsa|birlikler"),
     ("Şirket / KOBİ", r"şirket|işletme|kobi|girişim|firma"),
 ]
-INDIVIDUAL_TITLE = re.compile(r"katılımcı çağrısı|burs|staj|gönüllü|webinar|eğitim kursu|kurs fırsatı|"
+INDIVIDUAL_TITLE = re.compile(r"katılımcı çağrısı|burs|staj|gönüllü|webinar|eğitim kursu|kurs fırsatı|seyahat deste|"
                               r"alımı|alım ilanı|yarışma|fellowship|doktora sonrası", re.I)
 MONEY_RE = re.compile(r"(\d[\d.,]*\s*(milyon|milyar|bin)?\s*(TL|₺|avro|euro|EUR|€|dolar|USD|\$))(?![a-zçğıöşü])", re.I)
 
@@ -505,9 +505,13 @@ PROVINCES = ("Adana Adıyaman Afyonkarahisar Ağrı Aksaray Amasya Ankara Antaly
 PROV_RE = re.compile(r"(?<![\wçğıöşüÇĞİÖŞÜ])(" + "|".join(PROVINCES) + r")(?![a-zçğıöşü])")
 APPLICANT_SECTION = re.compile(r"kimler başvurabilir|uygun başvuru sahipleri|başvuru sahipleri|kimler yararlanabilir|"
                                r"başvuru yapabilecek|yararlanıcılar|hedef kitle", re.I)
+# Kişi adına (proje yürütücüsü / araştırmacı) başvurulan TÜBİTAK programları
+TUBITAK_INDIV = re.compile(r"\b(400[4-8]|22\d\d|1001|1002|1003|1005|3001|3005|3501|25\d\d)\b")
+INDIV_TEXT = re.compile(r"proje yürütücüsü", re.I)
+INDIV_TEXT2 = re.compile(r"T\.?\s?C\.? vatandaşı|ikamet eden|araştırmacılar?\b", re.I)
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 10  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 11  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -535,6 +539,16 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
         elif re.search(r"türkiye genel|81 il|tüm iller|ülke genel", text, re.I):
             region = "Türkiye geneli"
     tags, has_section, part = applicant_tags(text)
+    if INDIVIDUAL_TITLE.search(title):
+        return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": "hayir",
+                "fitWhy": "Bireysel katılım / burs / seyahat desteği; kurum başvurusu değil"}
+    if re.search(r"TÜBİTAK", title + " " + text[:400]) and TUBITAK_INDIV.search(title):
+        return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": "hayir",
+                "fitWhy": "Kişi adına başvurulan TÜBİTAK programı (proje yürütücüsü / araştırmacı / bursiyer); kurum başvuru sahibi olamaz"}
+    if INDIV_TEXT.search(text) and INDIV_TEXT2.search(text) and not (PUBLIC_TAGS & set(tags)) \
+            and not re.search(r"kurum(lar)?(ın)? (adına )?başvur|tüzel kişi", text, re.I):
+        return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": "hayir",
+                "fitWhy": "Başvuru kişi adına (proje yürütücüsü) yapılıyor; belediye başvuru sahibi olamaz"}
     if tags and PUBLIC_TAGS & set(tags):
         fit, why = "evet", "Başvuru sahipleri arasında belediye veya kamu kurumu var"
     elif PARTNER_RE.search(text) and re.search(r"belediye|kamu kurum|yerel yönetim", text, re.I):
