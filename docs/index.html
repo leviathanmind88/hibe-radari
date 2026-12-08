@@ -379,7 +379,7 @@ function visibleItems(){
     const vv=verdictOf(it).v;
     if(lead&&vv!=='aday')return false;
     if(!showNo&&vv==='hayir'&&$('#fProf').value==='ibb'&&!(nontr&&it.tr==='hayir')&&!(prize&&it.prize)&&!(cas&&it.kind==='cascade'))return false;
-    if(S.rev[it.id])return false;
+    if(S.rev[it.id]||S.fav[it.id])return false;
     if(q){const h=[it.title,it.code,it.call,it.callTitle,it.programme,it.org,it.region,(it.tags||[]).join(' '),it.summary].join(' ').toLocaleLowerCase('tr');if(!q.split(/\s+/).every(w=>h.includes(w)))return false}
     return true});
 }
@@ -565,8 +565,8 @@ let noteT;$('#detail').addEventListener('input',e=>{if(e.target.id!=='note')retu
 // ---------- favoriler
 function toggleFav(it){
   if(!it)return;
-  if(S.fav[it.id]){delete S.fav[it.id];toast('Favorilerden çıkarıldı')}
-  else{S.fav[it.id]={id:it.id,title:it.title,programme:it.org||it.programme,code:it.code,deadline:it.deadline,url:it.url,prog:it.prog,tr:it.tr,added:TODAY_S};toast('Favorilere eklendi')}
+  if(S.fav[it.id]){delete S.fav[it.id];toast('Favorilerden çıkarıldı — zaman çizelgesine geri döndü')}
+  else{S.fav[it.id]={id:it.id,title:it.title,programme:it.org||it.programme,code:it.code,deadline:it.deadline,url:it.url,prog:it.prog,tr:it.tr,added:TODAY_S};toast('Favorilere taşındı — zaman çizelgesinden kaldırıldı')}
   save();renderFavs();renderTL();
 }
 function renderFavs(){
@@ -576,12 +576,12 @@ function renderFavs(){
       <span class="when ${cls}">${n!=null&&n<0?'Kapandı · '+esc(fmt(x.deadline)):esc(fmt(x.deadline))+' · '+esc(left(n))}</span>
       ${S.notes[x.id]?`<span class="small">${esc(S.notes[x.id].slice(0,120))}</span>`:''}
       <div class="row">${okUrl(x.url)?`<button data-open="${esc(x.url)}">Aç ↗</button>`:''}<button data-unfav="${esc(x.id)}">Kaldır</button></div></div>`}).join('')
-    :'<div class="fav-empty">Henüz favori yok. Bir çağrının ayrıntısında ☆ işaretine basın; çağrı kapansa bile burada kalır.</div>';
+    :'<div class="fav-empty">Henüz favori yok. Bir çağrının ayrıntısında ☆ işaretine basın; çağrı zaman çizelgesinden buraya taşınır ve kapansa bile burada kalır.</div>';
 }
 $('#favs').addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){const id=g.dataset.go;if(ITEMS.some(i=>i.id===id)){if(S.hid[id]){delete S.hid[id];save()}renderTL();select(id)}else toast('Bu çağrı artık listede değil (kapanmış)');return}
   const o=e.target.closest('[data-open]');if(o){window.open(o.dataset.open,'_blank','noopener');return}
-  const u=e.target.closest('[data-unfav]');if(u){delete S.fav[u.dataset.unfav];save();renderFavs();renderDetail()}
+  const u=e.target.closest('[data-unfav]');if(u){delete S.fav[u.dataset.unfav];save();renderFavs();renderTL();renderDetail()}
 });
 
 // ---------- üst bilgi
