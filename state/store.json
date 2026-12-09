@@ -4432,57 +4432,6 @@
 ]
 }
 },
-"eu:DIGITAL-JU-CHIPS-2026-SG-JAPAN": {
-"action": "DIGITAL JU Simple Grants",
-"bmax": 5000000,
-"brief": [
-"Ne: Dijital Avrupa kapsamında bir DIGITAL JU Simple Grants çağrısı.",
-"Konu: dijital dönüşüm ve akıllı şehir, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"Beklenen: yatırım ve finansmana erişim, sahada denenmiş çözümler (pilot / gösterim), politika ve yönetişim önerileri, kurumlar arası ağ ve işbirliği.",
-"Ölçek: Konu bütçesi 5 milyon €, proje başına en fazla 5 milyon €, ~2 proje."
-],
-"btotal": 5000000.0,
-"budget": "Konu bütçesi 5 milyon €, proje başına en fazla 5 milyon €, ~2 proje",
-"call": "DIGITAL-JU-CHIPS-2026-SG-JAPAN",
-"callTitle": "DIGITAL-JU-CHIPS-2026-SG-JAPAN",
-"code": "DIGITAL-JU-CHIPS-2026-SG-JAPAN",
-"deadline": "2026-12-08",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-08"
-],
-"edVer": 2,
-"firstSeen": "2026-12-07",
-"fit": "ortak",
-"fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
-"grants": 2,
-"id": "eu:DIGITAL-JU-CHIPS-2026-SG-JAPAN",
-"kind": "topic",
-"partnerSearch": true,
-"prize": false,
-"prog": "DIGITAL",
-"programme": "Dijital Avrupa",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-07-07",
-"status": "open",
-"summary": "Expected Outcome: Projects are expected to contribute to the following expected outcomes: Advanced heterogeneous integration, particularly in 2.5D and 3D packaging and integrated photonics, to support AI functionalities. Standardised chiplet interfaces, enabling interoperability and fostering a dynamic chiplet ecosystem Expected outcomes should have direct and immediate impact on European industry. Furthermore, proposed projects should demonstrate solutions across laboratory and pilot environments, with verification in semiconductor manufacturing use cases. The centre of gravity of envisaged work should address Technology Readiness Levels 5-7. Proposals also need to facilitate knowledge transfer and promote stakeholder engagement through industry workshops, publications, and networking events.",
-"tags": [],
-"title": "International collaboration EU and Japan on semiconductors",
-"tr": "evet",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-ju-chips-2026-sg-japan",
-"verdict": {
-"role": "",
-"score": -3,
-"v": "hayir",
-"why": [
-"+1 Birden çok belediye görev alanıyla örtüşüyor: dijital dönüşüm ve akıllı şehir, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
-"−4 Belediyeyle ilgisi zayıf uzmanlık/teknoloji alanı (12 işaret).",
-"Sonuç (-3 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
-]
-}
-},
 "eu:ED-2026-CZECHIA-FPA": {
 "action": "Framework Partnership Agreement",
 "bmax": 0,
@@ -6338,7 +6287,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-09",
-"status": "forthcoming",
+"status": "open",
 "summary": "Scope: Partnerships for excellence will support European partnerships of teacher education and training providers, schools and other stakeholders that will set up Erasmus+ Teacher Academies to develop a European and international outlook in teacher education. The Academies develop and test initial teacher education and continuing professional development strategies and programmes and enhance the European dimension and internationalisation of teacher education through innovative and sustainable collaboration. The Erasmus+ Teacher Academies will build on the priorities set out in the Communication Achieving the European Education Area by 2025 and work on the priorities of the Union of Skills, the 2026 Education Package and its upcoming EU Teachers and Trainers Agenda, creating networks of teacher education institutions, to foster communities of practice, provide learning opportunities to…",
 "tags": [],
 "title": "Erasmus + Teacher Academies",
@@ -25162,7 +25111,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-08",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Projects results are expected to contribute to the following outcomes: For supported doctoral candidates Deeper and more diverse set of research-related and transferable skills and competences; Improved employability and career prospects both within academia and beyond; New mind-sets and approaches to R&I work forged through international, inter-sectoral and interdisciplinary experience; Enhanced networking and communication capacities with scientific peers, as well as with the general public that will increase and broaden the research and innovation impact. For participating organisations Enhanced quality and sustainability of research training; Increased global attractiveness, visibility and reputation of the participating organisation(s); Stronger R&I capacity and output among participating organisations; Increased contribution of the participating organisations to…",
 "tags": [],
 "title": "MSCA COFUND 2027",
@@ -28257,7 +28206,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-09",
-"status": "forthcoming",
+"status": "open",
 "summary": "",
 "tags": [],
 "title": "Call for proposals for action grants to promote judicial cooperation in civil and criminal matters. Priorities Civil Matters and EJN",
@@ -28306,7 +28255,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-09",
-"status": "forthcoming",
+"status": "open",
 "summary": "",
 "tags": [],
 "title": "Call for proposals for action grants to promote judicial cooperation in civil and criminal matters. Priority Criminal Matters",
