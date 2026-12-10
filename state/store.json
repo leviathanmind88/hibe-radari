@@ -1129,56 +1129,6 @@
 ]
 }
 },
-"ab:170917": {
-"action": "",
-"brief": [
-"Ne: ab-ilan.com'da duyurulan destek programı (ilan eden kurum için resmi kaynağa bakın).",
-"Kimler başvurabilir: Üniversite, Şirket / KOBİ.",
-"Konu: gıda sistemleri ve tarım, girişimcilik ve yenilik ekosistemi, sosyal içerme ve kırılgan gruplar, eğitim ve beceriler."
-],
-"budget": "",
-"call": "",
-"code": "",
-"deadline": "2026-12-09",
-"deadlineModel": "",
-"deadlines": [
-"2026-12-09"
-],
-"firstSeen": "2026-12-07",
-"fit": "hayir",
-"fitWhy": "Başvuru yalnızca okul / üniversite / öğrenci / araştırmacılara açık; belediye başvuramıyor",
-"id": "ab:170917",
-"kind": "post",
-"official": "https://fikrintopragadegsin.typeform.com/to/ik9wMJFT",
-"org": "",
-"partnerSearch": false,
-"prize": false,
-"profVer": 12,
-"prog": "ABILAN",
-"programme": "Diğer hibe",
-"region": "",
-"regionOk": true,
-"source": "",
-"src": "abilan",
-"start": "2026-11-18",
-"status": "open",
-"summary": "",
-"tags": [
-"Üniversite",
-"Şirket / KOBİ"
-],
-"title": "Fikrin Toprağa Değsin Hızlandırma Programı Başvuruları Açıldı",
-"tr": "evet",
-"url": "https://ab-ilan.com/fikrin-topraga-degsin-hizlandirma-programi-basvurulari-acildi/",
-"verdict": {
-"role": "",
-"score": -9,
-"v": "hayir",
-"why": [
-"Başvuru yalnızca okul / üniversite / öğrenci / araştırmacılara açık; belediye başvuramıyor"
-]
-}
-},
 "ab:170928": {
 "action": "",
 "brief": [
@@ -1883,9 +1833,60 @@
 "Program İzmir dışındaki bir bölgeye yönelik."
 ]
 }
+},
+"ab:171330": {
+"action": "",
+"brief": [
+"Ne: siviltoplumdestek.org tarafından ilan edilen destek programı.",
+"Kimler başvurabilir: STK, Kooperatif / birlik.",
+"Konu: sosyal içerme ve kırılgan gruplar, vatandaş katılımı ve yönetişim.",
+"Bütçe: 200.000 TL."
+],
+"budget": "200.000 TL",
+"call": "",
+"code": "",
+"deadline": null,
+"deadlineModel": "",
+"deadlines": [],
+"firstSeen": "2026-12-10",
+"fit": "kontrol",
+"fitWhy": "Tüzel kişilere açık; kamu kurumlarının uygunluğunu rehberden kontrol edin",
+"id": "ab:171330",
+"kind": "post",
+"official": "https://siviltoplumdestek.org/organizasyonel-guclenme-fonu/ucuncu-donem-basvurulari-basladi/",
+"org": "",
+"partnerSearch": false,
+"prize": false,
+"profVer": 12,
+"prog": "ABILAN",
+"programme": "Diğer hibe",
+"region": "",
+"regionOk": true,
+"source": "siviltoplumdestek.org",
+"src": "abilan",
+"start": "2026-12-09",
+"status": "open",
+"summary": "",
+"tags": [
+"STK",
+"Kooperatif / birlik",
+"Tarih belirsiz"
+],
+"title": "Organizasyonel Güçlenme Fonu’nun Üçüncü Dönemi Başvuruları Açıldı",
+"tr": "evet",
+"url": "https://ab-ilan.com/organizasyonel-guclenme-fonunun-ucuncu-donem-basvurulari-acildi/",
+"verdict": {
+"role": "Ortak / paydaş kurum",
+"score": 2,
+"v": "ortak",
+"why": [
+"+2 Belediye görev alanıyla örtüşüyor: sosyal içerme ve kırılgan gruplar, vatandaş katılımı ve yönetişim.",
+"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+]
+}
 }
 },
-"abilanLast": "2026-12-08T13:49:26",
+"abilanLast": "2026-12-09T10:50:31",
 "eu": {
 "eu:CERV-2024-CITIZENS-VALUES": {
 "action": "",
@@ -28666,6 +28667,7 @@
 "ab:171243": "2026-12-07",
 "ab:171300": "2026-12-08",
 "ab:171312": "2026-12-08",
+"ab:171330": "2026-12-10",
 "eu:CERV-2024-CITIZENS-VALUES": "2026-12-07",
 "eu:CERV-2025-DAPHNE": "2026-12-07",
 "eu:CERV-2026-CITIZENS-REM-GENCRIME-1": "2026-12-07",

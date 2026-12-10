@@ -1,5 +1,5 @@
 {
- "lastRun": "2026-12-09T05:18:14Z",
+ "lastRun": "2026-12-10T05:32:36Z",
  "stats": {
   "eu_topic_raw": 1038,
   "eu_cascade_raw": 173,
@@ -7,7 +7,7 @@
   "eu_updated": 547,
   "eu_excluded_individual": 3,
   "eu_open": 505,
-  "abilan_new": 0,
+  "abilan_new": 1,
   "abilan_skipped": 0,
   "abilan_open": 37,
   "partners_horizon": 305,
@@ -392,6 +392,24 @@
     "eu_excluded_individual": 3,
     "eu_open": 505,
     "abilan_new": 0,
+    "abilan_skipped": 0,
+    "abilan_open": 37,
+    "partners_horizon": 305,
+    "partners_computed": 0,
+    "partners_refresh": false
+   },
+   "errors": {}
+  },
+  {
+   "at": "2026-12-10T05:32:36Z",
+   "stats": {
+    "eu_topic_raw": 1038,
+    "eu_cascade_raw": 173,
+    "eu_new": 0,
+    "eu_updated": 547,
+    "eu_excluded_individual": 3,
+    "eu_open": 505,
+    "abilan_new": 1,
     "abilan_skipped": 0,
     "abilan_open": 37,
     "partners_horizon": 305,
