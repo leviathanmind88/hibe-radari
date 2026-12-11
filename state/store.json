@@ -8298,55 +8298,6 @@
 ]
 }
 },
-"eu:EUBA-EFSA-2026-BIOHAW-01": {
-"action": "EUBA Type of Action",
-"bmax": 0,
-"brief": [
-"Ne: AB Kurum ve Ajansları kapsamında bir EUBA Type of Action çağrısı.",
-"Konu: uzmanlık/teknoloji alanına özgü; belediye temalarıyla doğrudan örtüşmüyor.",
-"Beklenen: yatırım ve finansmana erişim, politika ve yönetişim önerileri, kapasite geliştirme ve beceriler, araçlar, yöntemler ve rehberler.",
-"Ölçek: Konu bütçesi 300 bin €."
-],
-"btotal": 300000.0,
-"budget": "Konu bütçesi 300 bin €",
-"call": "EUBA-EFSA-2026-BIOHAW-01",
-"callTitle": "Support to EFSA in the risk assessment of alternative methods for the use and disposal of animal by-products and derived products",
-"code": "EUBA-EFSA-2026-BIOHAW-01",
-"deadline": "2026-12-10",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-10"
-],
-"edVer": 2,
-"firstSeen": "2026-12-07",
-"fit": "kontrol",
-"fitWhy": "Uygunluk koşullarını çağrı belgesinden kontrol edin",
-"grants": 0,
-"id": "eu:EUBA-EFSA-2026-BIOHAW-01",
-"kind": "topic",
-"partnerSearch": true,
-"prize": false,
-"prog": "EUBA",
-"programme": "AB Kurum ve Ajansları",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-10-08",
-"status": "open",
-"summary": "Objective: Only competent organisations , based on designations by Member States, are eligible to apply to the call. Scope: Support the evaluations carried out by the EFSA Scientific BIOHAZ Panel and the ad hoc Working Group on applications for alternative methods of use or disposal of animal by-products or derived products, performing work related to the development of the draft scientific opinions.",
-"tags": [],
-"title": "Support to EFSA in the risk assessment of alternative methods for the use and disposal of animal by-products and derived products",
-"tr": "hayir",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/euba-efsa-2026-biohaw-01",
-"verdict": {
-"role": "",
-"score": -9,
-"v": "hayir",
-"why": [
-"Türkiye bu programa katılmıyor; Türk kurumları fon alamaz."
-]
-}
-},
 "eu:EUBA-EFSA-2026-PLANTS-02": {
 "action": "EUBA Type of Action",
 "bmax": 0,
@@ -20571,53 +20522,6 @@
 "title": "European Partnership on Innovative SMEs",
 "tr": "kontrol",
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/44087099",
-"verdict": {
-"role": "",
-"score": -1,
-"v": "hayir",
-"why": [
-"−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
-"Belediye görev alanlarıyla örtüşen bir tema bulunamadı.",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
-]
-}
-},
-"eu:HORIZON-EIE-2023-CONNECT-03-01": {
-"action": "",
-"brief": [
-"Ne: Kademeli fon (FSTP) kapsamında bir hibe çağrısı.",
-"Konu: uzmanlık/teknoloji alanına özgü; belediye temalarıyla doğrudan örtüşmüyor."
-],
-"budget": "",
-"call": "",
-"code": "HORIZON-EIE-2023-CONNECT-03-01",
-"deadline": "2026-12-10",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-10"
-],
-"edVer": 2,
-"firstSeen": "2026-12-07",
-"fit": "kontrol",
-"fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
-"id": "eu:HORIZON-EIE-2023-CONNECT-03-01",
-"kind": "cascade",
-"partnerSearch": false,
-"prize": false,
-"prog": "CASCADE",
-"programme": "Kademeli fon (FSTP)",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-09-10",
-"status": "open",
-"summary": "",
-"tags": [
-"Kademeli fon"
-],
-"title": "Implementing co-funded action plans for connected regional innovation valleys",
-"tr": "kontrol",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/45659376",
 "verdict": {
 "role": "",
 "score": -1,
