@@ -1884,9 +1884,111 @@
 "Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
 ]
 }
+},
+"ab:171375": {
+"action": "",
+"brief": [
+"Ne: İzmir KA (İZKA) tarafından ilan edilen destek programı.",
+"Konu: kültür, kültürel miras ve turizm, eğitim ve beceriler.",
+"Bölge: İzmir."
+],
+"budget": "",
+"call": "",
+"code": "",
+"deadline": "2027-02-24",
+"deadlineModel": "",
+"deadlines": [
+"2027-02-24"
+],
+"firstSeen": "2026-12-12",
+"fit": "kontrol",
+"fitWhy": "İlanda başvuru sahipleri belirtilmemiş; resmi rehberi kontrol edin",
+"id": "ab:171375",
+"kind": "post",
+"official": "https://forms.gle/DMPhkBFHKaDoDeDa8",
+"org": "İzmir KA (İZKA)",
+"partnerSearch": false,
+"prize": false,
+"profVer": 12,
+"prog": "KA",
+"programme": "Kalkınma Ajansı",
+"region": "İzmir",
+"regionOk": true,
+"source": "İzmir KA (İZKA)",
+"src": "abilan",
+"start": "2026-12-11",
+"status": "open",
+"summary": "",
+"tags": [],
+"title": "İzmir Kalkınma Ajansı Kültür Varlıklarının Korunması ve Yaşatılması Mali Destek Programı İlan Edildi",
+"tr": "evet",
+"url": "https://ab-ilan.com/izmir-kalkinma-ajansi-kultur-varliklarinin-korunmasi-ve-yasatilmasi-mali-destek-programi-ilan-edildi/",
+"verdict": {
+"role": "",
+"score": 4,
+"v": "aday",
+"why": [
+"+2 İzmir Kalkınma Ajansı çağrısı: doğrudan İzmir'e yönelik.",
+"+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, eğitim ve beceriler.",
+"Sonuç (+4 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
+]
 }
 },
-"abilanLast": "2026-12-09T10:50:31",
+"ab:171378": {
+"action": "",
+"brief": [
+"Ne: gap-online.goethe.de tarafından ilan edilen destek programı.",
+"Kimler başvurabilir: STK, Kooperatif / birlik.",
+"Konu: kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık, sosyal içerme ve kırılgan gruplar, dijital dönüşüm ve akıllı şehir.",
+"Bütçe: 30.000 avro.",
+"Bölge: Türkiye geneli.",
+"Ortaklı başvuru mümkün görünüyor."
+],
+"budget": "30.000 avro",
+"call": "",
+"code": "",
+"deadline": null,
+"deadlineModel": "",
+"deadlines": [],
+"firstSeen": "2026-12-12",
+"fit": "kontrol",
+"fitWhy": "İlanda başvuru sahipleri belirtilmemiş; resmi rehberi kontrol edin",
+"id": "ab:171378",
+"kind": "post",
+"official": "https://gap-online.goethe.de/tr/",
+"org": "",
+"partnerSearch": false,
+"prize": false,
+"profVer": 12,
+"prog": "ABILAN",
+"programme": "Diğer hibe",
+"region": "Türkiye geneli",
+"regionOk": true,
+"source": "gap-online.goethe.de",
+"src": "abilan",
+"start": "2026-12-11",
+"status": "open",
+"summary": "",
+"tags": [
+"STK",
+"Kooperatif / birlik",
+"Tarih belirsiz"
+],
+"title": "Kentler Arası Ağ Geliştirme Hibe Programı Altıncı Açık Çağrısı Başvuruları Açılıyor",
+"tr": "evet",
+"url": "https://ab-ilan.com/kentler-arasi-ag-gelistirme-hibe-programi-altinci-acik-cagrisi-basvurulari-aciliyor/",
+"verdict": {
+"role": "Ortak / paydaş kurum",
+"score": 2,
+"v": "ortak",
+"why": [
+"+2 Belediye görev alanıyla örtüşüyor: kültür, kültürel miras ve turizm, su yönetimi, taşkın ve kuraklık, sosyal içerme ve kırılgan gruplar.",
+"Sonuç (+2 puan): uygunluk ya da konu örtüşmesi sınırlı → ortak / paydaş olarak değerlendirin, rehberi kontrol edin."
+]
+}
+}
+},
+"abilanLast": "2026-12-11T14:11:43",
 "eu": {
 "eu:CERV-2024-CITIZENS-VALUES": {
 "action": "",
@@ -5073,6 +5175,107 @@
 "why": [
 "+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
 "Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+]
+}
+},
+"eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-EHEA": {
+"action": "ERASMUS Lump Sum Grants",
+"bmax": 0,
+"brief": [
+"Ne: Erasmus+ kapsamında bir Erasmus+ projesi.",
+"Konu: eğitim ve beceriler, kentsel ulaşım ve hareketlilik, kültür, kültürel miras ve turizm.",
+"Beklenen: yatırım ve finansmana erişim, politika ve yönetişim önerileri, kurumlar arası ağ ve işbirliği, araçlar, yöntemler ve rehberler.",
+"Ölçek: Konu bütçesi 6 milyon €."
+],
+"btotal": 6000000.0,
+"budget": "Konu bütçesi 6 milyon €",
+"call": "ERASMUS-EDU-2026-NARIC-EHEA",
+"callTitle": "Automatic recognition of qualifications and learning periods abroad, and European Higher Education Area (EHEA)",
+"code": "ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-EHEA",
+"deadline": "2027-07-15",
+"deadlineModel": "single-stage",
+"deadlines": [
+"2027-07-15"
+],
+"edVer": 2,
+"firstSeen": "2026-12-12",
+"fit": "ortak",
+"fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
+"grants": 0,
+"id": "eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-EHEA",
+"kind": "topic",
+"partnerSearch": true,
+"prize": false,
+"prog": "ERASMUS",
+"programme": "Erasmus+",
+"region": "",
+"regionOk": true,
+"src": "eu",
+"start": "2026-12-16",
+"status": "forthcoming",
+"summary": "Scope: The European Higher Education Area (EHEA) focuses on creating the conditions necessary for successful student and staff mobility and for international academic cooperation. This action aims to foster the collaborative engagement of EHEA national authorities, EHEA consultative members, higher education institutions and all relevant stakeholders in bottom-up activities to achieve the work programme of the EHEA. The latter entrusts the implementation of parts of the work programme to Working Groups and similar structures. In general, the proposed projects should support the implementation of the Bologna process, as well as its commitments from Ministerial communiqués, which are crucial for the further evolution of the EHEA.",
+"tags": [],
+"title": "European Higher Education Area (EHEA)",
+"tr": "evet",
+"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2026-naric-ehea-topic-ehea",
+"verdict": {
+"role": "Politika ve yönetişim ortağı",
+"score": -1,
+"v": "ortak",
+"why": [
+"+1 Birden çok belediye görev alanıyla örtüşüyor: eğitim ve beceriler, kentsel ulaşım ve hareketlilik, kültür, kültürel miras ve turizm.",
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+]
+}
+},
+"eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-NARIC": {
+"action": "ERASMUS Lump Sum Grants",
+"bmax": 0,
+"brief": [
+"Ne: Erasmus+ kapsamında bir Erasmus+ projesi.",
+"Konu: eğitim ve beceriler.",
+"Beklenen: yatırım ve finansmana erişim, politika ve yönetişim önerileri, araçlar, yöntemler ve rehberler, kapasite geliştirme ve beceriler.",
+"Ölçek: Konu bütçesi 3 milyon €."
+],
+"btotal": 3000000.0,
+"budget": "Konu bütçesi 3 milyon €",
+"call": "ERASMUS-EDU-2026-NARIC-EHEA",
+"callTitle": "Automatic recognition of qualifications and learning periods abroad, and European Higher Education Area (EHEA)",
+"code": "ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-NARIC",
+"deadline": "2027-07-15",
+"deadlineModel": "single-stage",
+"deadlines": [
+"2027-07-15"
+],
+"edVer": 2,
+"firstSeen": "2026-12-12",
+"fit": "ortak",
+"fitWhy": "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)",
+"grants": 0,
+"id": "eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-NARIC",
+"kind": "topic",
+"partnerSearch": true,
+"prize": false,
+"prog": "ERASMUS",
+"programme": "Erasmus+",
+"region": "",
+"regionOk": true,
+"src": "eu",
+"start": "2026-12-16",
+"status": "forthcoming",
+"summary": "Scope: The National Academic Recognition Information Centres (NARIC) network plays a major role in supporting the achievement of automatic recognition of qualifications and of the outcomes of learning periods abroad. This is a key priority of both the European Education Area (EEA) and the European Higher Education Area (EHEA). This action aims to support NARICs in implementing the key EU and EHEA commitments in the area of recognition, in particular automatic recognition and fair recognition practices for the qualifications of third-country nationals.",
+"tags": [],
+"title": "National Academic Recognition Information Centres (NARIC)",
+"tr": "evet",
+"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/erasmus-edu-2026-naric-ehea-topic-naric",
+"verdict": {
+"role": "Politika ve yönetişim ortağı",
+"score": 0,
+"v": "ortak",
+"why": [
+"±0 Belediye görev alanıyla örtüşen tema: eğitim ve beceriler.",
+"Sonuç (+0 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -23229,54 +23432,6 @@
 ]
 }
 },
-"eu:HORIZON-MISS-2024-OCEAN-02-01": {
-"action": "",
-"brief": [
-"Ne: Kademeli fon (FSTP) kapsamında bir hibe çağrısı.",
-"Konu: deniz, kıyı ve mavi ekonomi."
-],
-"budget": "",
-"call": "",
-"code": "HORIZON-MISS-2024-OCEAN-02-01",
-"deadline": "2026-12-11",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-11"
-],
-"edVer": 2,
-"firstSeen": "2026-12-07",
-"fit": "kontrol",
-"fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
-"id": "eu:HORIZON-MISS-2024-OCEAN-02-01",
-"kind": "cascade",
-"partnerSearch": false,
-"prize": false,
-"prog": "CASCADE",
-"programme": "Kademeli fon (FSTP)",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-10-09",
-"status": "open",
-"summary": "",
-"tags": [
-"Kademeli fon"
-],
-"title": "Community-led actions to restore our ocean, seas and waters",
-"tr": "kontrol",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46939903",
-"verdict": {
-"role": "Uygulayıcı / son kullanıcı ortağı",
-"score": 1,
-"v": "ortak",
-"why": [
-"+2 AB Misyonu (şehirler, iklim uyumu, okyanus, toprak): yerel yönetimler merkezde.",
-"±0 Belediye görev alanıyla örtüşen tema: deniz, kıyı ve mavi ekonomi.",
-"−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
-"Sonuç (+1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
-]
-}
-},
 "eu:HORIZON-MISS-2024-OCEAN-IBA": {
 "action": "",
 "brief": [
@@ -25066,7 +25221,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-08",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: For supported researchers: Concrete career prospects and increased career stability; Deeper and more diverse set of research-related, academic and transferable skills and competences, leading to greater autonomy. For participating organisations: Better alignment of research and Human Resources practices, including recruitment, career accession and progression systems, at participating organisation(s) with the European Charter for Researchers and the Council Recommendation of 18 December 2023 on a European framework to attract and retain research, innovation and entrepreneurial talents in Europe and the Agreement on Reforming Research Assessment; Increased global attractiveness, visibility and reputation of the participating organisation(s); Stronger R&I and teaching capacity and output; Increased contribution to the local, regional and/or national socio-economic…",
 "tags": [],
 "title": "MSCA Choose Europe for Science 2027",
@@ -28572,6 +28727,8 @@
 "ab:171300": "2026-12-08",
 "ab:171312": "2026-12-08",
 "ab:171330": "2026-12-10",
+"ab:171375": "2026-12-12",
+"ab:171378": "2026-12-12",
 "eu:CERV-2024-CITIZENS-VALUES": "2026-12-07",
 "eu:CERV-2025-DAPHNE": "2026-12-07",
 "eu:CERV-2026-CITIZENS-REM-GENCRIME-1": "2026-12-07",
@@ -28637,6 +28794,8 @@
 "eu:EMFAF-2027-PIA-ScientificAdviceFisheries": "2026-12-07",
 "eu:ERASMUS-EDU-2022-ECHE-CERT-FP": "2026-12-07",
 "eu:ERASMUS-EDU-2026-EUED": "2026-12-07",
+"eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-EHEA": "2026-12-12",
+"eu:ERASMUS-EDU-2026-NARIC-EHEA-TOPIC-NARIC": "2026-12-12",
 "eu:ERASMUS-EDU-2027-CB-VET-CA": "2026-12-07",
 "eu:ERASMUS-EDU-2027-CB-VET-LA": "2026-12-07",
 "eu:ERASMUS-EDU-2027-CB-VET-NE": "2026-12-07",
