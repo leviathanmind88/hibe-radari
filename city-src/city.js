@@ -432,17 +432,19 @@ export async function createCity(canvas, opts = {}) {
     const total = ws.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
     let x = -total / 2;
     letters.forEach((ch, k) => {
-      const cv = document.createElement('canvas'); const pw = Math.ceil(ws[k] / H * 420) + 120; cv.width = pw; cv.height = 540;
-      const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, pw, 540);
+      const cv = document.createElement('canvas'); const pw = Math.ceil(ws[k] / H * 420) + 220; cv.width = pw; cv.height = 540;
+      const c = cv.getContext('2d');
       c.font = '800 400px "Big Shoulders Display", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.shadowColor = COLR; c.shadowBlur = 40; c.fillStyle = COLR; c.fillText(ch, pw / 2, 285); c.fillText(ch, pw / 2, 285);
       c.shadowBlur = 8; c.shadowColor = '#ffd2a0'; c.strokeStyle = '#ffe9d2'; c.lineWidth = 7; c.strokeText(ch, pw / 2, 285);
       const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
       const uFl = { value: 1 };
       const m = new THREE.Mesh(new THREE.PlaneGeometry(ws[k] * pw / (ws[k] / H * 420), H * 540 / 420), new THREE.ShaderMaterial({
-        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { uMap: { value: tx }, uFl },
+        transparent: true, depthWrite: false, fog: false, uniforms: { uMap: { value: tx }, uFl },
         vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-        fragmentShader: `uniform sampler2D uMap; uniform float uFl; varying vec2 vUv; void main(){gl_FragColor=vec4(texture2D(uMap,vUv).rgb*uFl*1.25,1.);}`
+        fragmentShader: `uniform sampler2D uMap; uniform float uFl; varying vec2 vUv;
+          void main(){vec4 t=texture2D(uMap,vUv);float body=smoothstep(.55,.95,t.a);vec3 off=vec3(.16,.07,.03);
+            float k=clamp(uFl,0.,1.);vec3 c=mix(off,t.rgb*1.3*max(uFl,1.),k);gl_FragColor=vec4(c,mix(body,t.a,k));}`
       }));
       m.position.set(x + ws[k] / 2, 0, 0); grp.add(m); enterL.push({ m, uFl, dimUntil: 0 }); x += ws[k] + gap;
     });
@@ -453,8 +455,8 @@ export async function createCity(canvas, opts = {}) {
     grp.position.set(venue.x, venue.h + H / 2 + 2.6, venue.z + venue.d / 2 - 3);
     const look = V3(-40, venue.h + H / 2 + 2.6, 330); grp.lookAt(look); grp.rotateX(-.16);
     // çatıya ve cepheye düşen turuncu ışık
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(total + 10, 18), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .45, .12).multiplyScalar(.1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    glow.rotation.x = -Math.PI / 2; glow.position.set(venue.x, venue.h + .05, venue.z + venue.d / 2 - 7); scene.add(glow);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(venue.w - 3, venue.d - 3), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .45, .12).multiplyScalar(.1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.rotation.x = -Math.PI / 2; glow.position.set(venue.x, venue.h + .45, venue.z); scene.add(glow);
     const marq = new THREE.Mesh(new THREE.BoxGeometry(venue.w + .4, 2.2, 1.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .6, .25).multiplyScalar(1.6), toneMapped: false }));
     marq.position.set(venue.x, 9, venue.z + venue.d / 2 + .6); scene.add(marq);
     proj.userData.enterGlow = glow;
@@ -511,7 +513,7 @@ export async function createCity(canvas, opts = {}) {
   const SHOP_Z = -16;
   function makeShop(side, name, color, label) {
     const grp = new THREE.Group(); scene.add(grp);
-    const fx = side * (HW - .03), rotY = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+    const fx = side * (HW - .09), rotY = side < 0 ? Math.PI / 2 : -Math.PI / 2;
     const hi = { value: 0 }, fl = { value: 1 };
     const glowMat = tex => new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false, uniforms: { uMap: { value: tex }, uHi: hi, uFl: fl, uFogColor: U.uFogColor, uFogDensity: U.uFogDensity },
@@ -684,7 +686,7 @@ export async function createCity(canvas, opts = {}) {
     sweeps.forEach(({ m, ph }) => { m.rotation.z = Math.sin(t * .23 + ph) * .38; m.rotation.x = Math.cos(t * .17 + ph) * .25; });
     for (const s of shopObjs) {
       s.hi.value += ((hoverKey === s.key ? 1 : 0) - s.hi.value) * .15;
-      if (s.hiT < t) { s.fl.value = Math.random() < .08 ? .35 : 1; s.hiT = t + (s.fl.value < 1 ? .05 + Math.random() * .08 : .3 + Math.random() * 3.5); }
+      if (s.hiT < t) { s.fl.value = Math.random() < .03 ? .6 : 1; s.hiT = t + (s.fl.value < 1 ? .05 + Math.random() * .06 : 1.5 + Math.random() * 5); }
     }
     tickT.offset.x = (t * .03) % 1;
     updateSignal();

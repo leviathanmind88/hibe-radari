@@ -40,21 +40,19 @@ button{cursor:pointer}
 /* ---------- ANA SAYFA ---------- */
 .home{position:fixed;inset:0;pointer-events:none}
 .home>*{pointer-events:auto}
-.signal{position:absolute;top:18px;left:20px;display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 10px 6px 6px;border-radius:40px;color:#ffe9b8}
-.signal .lens{width:62px;height:62px;border-radius:50%;flex:none;position:relative;
-  background:radial-gradient(circle at 50% 50%,#fff6dc 0,#ffd27a 26%,#c97a1c 52%,#2a1a0a 56%,#120c06 72%,#2b2116 74%,#0d0a08 100%);
-  box-shadow:0 0 0 2px #2b2116,0 0 24px rgba(255,190,90,.45),inset 0 0 12px rgba(0,0,0,.6)}
-.signal .lens::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,200,110,.25);transition:transform .4s,opacity .4s}
-.signal .txt{text-align:left;line-height:1.1}
-.signal b{display:block;font:600 21px/1 "Inter",sans-serif;letter-spacing:.34em;color:rgba(255,255,255,.78);text-shadow:0 0 14px rgba(255,255,255,.35)}
-.signal small{display:block;font:500 11px "Inter",sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.5);margin-top:5px;text-transform:uppercase}
-.signal:hover .lens{box-shadow:0 0 0 2px #2b2116,0 0 44px rgba(255,190,90,.85),inset 0 0 12px rgba(0,0,0,.6)}
-.signal:hover .lens::after{transform:scale(1.18);opacity:.2}
-.signal.firing .lens{animation:lensfire .9s ease-in-out infinite alternate}
+.signal{position:absolute;top:16px;left:20px;display:flex;align-items:center;gap:14px;background:none;border:0;padding:6px 12px 6px 4px;border-radius:12px;color:#e8ecee}
+.signal .mono,.signal b{background:linear-gradient(180deg,#ffffff 0%,#dfe4e7 38%,#8e989e 50%,#c7cdd1 62%,#f2f4f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.signal .mono{font:900 62px/1 "Orbitron",sans-serif;filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 12px rgba(190,215,225,.18));transition:filter .25s}
+.signal .txt{text-align:left;line-height:1}
+.signal b{display:block;font:800 29px/1.05 "Orbitron",sans-serif;letter-spacing:.06em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.65))}
+.signal small{display:block;font:600 11px "Inter",sans-serif;letter-spacing:.32em;color:rgba(232,236,238,.55);margin-top:7px}
+.signal:hover .mono{filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(220,240,250,.55))}
+.signal:hover small{color:rgba(232,236,238,.85)}
+.signal.firing .mono{animation:monofire .8s ease-in-out infinite alternate}
 .signal:disabled{cursor:progress}
-@keyframes lensfire{to{box-shadow:0 0 0 2px #2b2116,0 0 70px 10px rgba(255,210,120,.95),inset 0 0 6px rgba(0,0,0,.4)}}
+@keyframes monofire{to{filter:drop-shadow(0 2px 0 rgba(0,0,0,.65)) drop-shadow(0 0 26px rgba(235,248,255,.95))}}
 .newb{display:inline-block;margin-left:8px;background:#ff7a1f;color:#1a0b00;font:700 11px var(--ui);letter-spacing:.06em;border-radius:10px;padding:1px 7px;vertical-align:2px;box-shadow:0 0 12px rgba(70,230,239,.7)}
-.hstat{position:absolute;top:96px;left:28px;font:500 12.5px var(--ui);letter-spacing:.12em;color:rgba(233,230,245,.55);text-transform:uppercase;max-width:60vw}
+.hstat{position:absolute;top:92px;left:26px;font:500 12.5px var(--ui);letter-spacing:.12em;color:rgba(233,230,245,.55);text-transform:uppercase;max-width:60vw}
 
 .enter{position:absolute;left:50%;bottom:max(7vh,54px);transform:translateX(-50%);display:flex;gap:.12em;padding:12px 34px 10px;
   font:800 clamp(48px,7.4vw,88px)/1 var(--deco);letter-spacing:.14em;color:#ffe6cc;background:rgba(14,7,2,.55);
@@ -286,9 +284,9 @@ dialog textarea{width:100%;min-height:200px;font:12px var(--mono)}
 <!-- ANA SAYFA: şehir -->
 <section class="view home" id="vHome" aria-label="Şehir">
   <h1 class="sr">Hibe Radarı</h1>
-  <button class="signal" id="signal" title="Feneri yak: tüm kaynakları yeniden tara">
-    <span class="lens" aria-hidden="true"></span>
-    <span class="txt"><b>ANIL KOÇ</b><small>feneri yak · yeniden tara<span class="newb" id="newBadge" hidden></span></small></span>
+  <button class="signal" id="signal" title="Tüm kaynakları yeniden tara">
+    <span class="mono" aria-hidden="true">A</span>
+    <span class="txt"><b>ANIL KOÇ</b><small>YENİDEN TARA<span class="newb" id="newBadge" hidden></span></small></span>
   </button>
   <p class="hstat" id="hstat"></p>
   <button class="enter" id="enter" aria-label="Sokağa gir"><span>E</span><span>N</span><span class="weak">T</span><span>E</span><span>R</span></button>
@@ -375,6 +373,6 @@ dialog textarea{width:100%;min-height:200px;font:12px var(--mono)}
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap"><button class="btn" id="bkCopy">Kopyala</button><button class="btn" id="bkLoad">Geri yükle</button><button class="btn" id="bkClose">Kapat</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="js/app.js?v=20261214c"></script>
+<script type="module" src="js/app.js?v=20261214d"></script>
 </body>
 </html>

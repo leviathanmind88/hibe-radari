@@ -11,7 +11,7 @@ const TRL = { evet: 'Türkiye katılıyor', kismen: 'Türkiye kısmen katılıyo
 const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir', 'ok'], kontrol: ['İBB için kontrol edin', 'warn'], hayir: ['İBB için uygun değil', 'no'] };
 const SEDIA = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber=';
 const KEY = 'hibeRadari.v1';
-const VER = '20261214c';
+const VER = '20261214d';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -560,7 +560,7 @@ async function boot() {
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
     if (!gl) throw new Error('webgl2 yok');
-    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('800 40px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Display"'), document.fonts.load('600 40px "Inter"')]), sleep(2500)]);
+    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('800 40px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Display"'), document.fonts.load('600 40px "Inter"'), document.fonts.load('900 40px "Orbitron"')]), sleep(2500)]);
     const { createCity } = await import('./city.min.js?v=' + VER);
     city = await createCity($('#city'), { debug: /[?&]debug/.test(location.search) });
     city.onFrame(placeHot);
