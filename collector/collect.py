@@ -524,7 +524,7 @@ def edu_only(text: str) -> bool:
 
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 12  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 13  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -578,6 +578,9 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
     if fit == "kontrol" and re.search(r"KOBİ|KOSGEB|girişimci|girişimlere|işletmelere|startup", title, re.I) \
             and not re.search(r"belediye|kamu kurum|yerel yönetim|tüzel kişi", text, re.I):
         fit, why = "hayir", "Başlığa göre işletmelere / girişimlere yönelik"
+    # Sıkı kural: belediye / kamu kurumu ne başvuru sahibi ne de ortak olarak geçmiyorsa gösterme
+    if fit == "kontrol" and not re.search(r"Erasmus\+|Avrupa Dayanışma", title):
+        fit, why = "hayir", "İlanda belediye ya da kamu kurumu ne başvuru sahibi ne de ortak olarak geçiyor"
     if org.startswith("İzmir KA") and fit == "hayir":
         fit, why = "kontrol", "İZKA çağrısı: " + why.lower() + " — rehberden kontrol edin"
     return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why}
@@ -593,14 +596,16 @@ def eu_fit(it: dict) -> tuple[str, str]:
     if code.startswith("ERASMUS-JMO"):
         return "hayir", "Jean Monnet: yükseköğretim ve AB çalışmaları kurumlarına yönelik"
     if "EMJM" in code or "CBHE" in code or "TEACH-ACA" in code:
-        return "ortak", "Yükseköğretim konsorsiyumu; belediye bağlı ortak olabilir"
+        if PUBLIC_TAGS & tags:
+            return "ortak", "Yükseköğretim konsorsiyumu; metin kamu kurumlarını ortak olarak anıyor"
+        return "hayir", "Yükseköğretim konsorsiyumu; belediye / kamu kurumu anılmıyor"
     if re.search(r"-KA1\d\d|-KA2\d\d", code) or it.get("prog") == "ESC":
         return "evet", "Kamu kurumları ve belediyeler doğrudan başvurabiliyor"
     if PUBLIC_TAGS & tags:
         return "evet", "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor"
-    if it.get("prog") in {"HORIZON", "ERASMUS", "DIGITAL", "SMP", "UCPM", "CERV", "LIFE", "CREA", "EU4H", "JUST", "ISF", "AMIF", "CEF", "EMFAF", "I3"}:
-        return "ortak", "Konsorsiyumda ortak olarak yer alınabilir (tüzel kişiler uygun)"
-    return "kontrol", "Uygunluk koşullarını çağrı belgesinden kontrol edin"
+    if it.get("detailError") or not it.get("summary"):
+        return "kontrol", "Çağrı ayrıntısı okunamadı; uygunluk koşullarını çağrı belgesinden kontrol edin"
+    return "hayir", "Çağrı metninde belediye, yerel yönetim ya da kamu kurumu geçmiyor"
 
 
 def refresh_abilan_profiles(ab: dict) -> int:
