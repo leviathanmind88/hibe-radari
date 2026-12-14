@@ -147,6 +147,8 @@ export async function createCity(canvas, opts = {}) {
   blds.push(towerB);
   for (const b of blds) { if (b === towerB) continue; if (b.h > 85 && R() < .5) b.spire = 14 + R() * 40; else if (b.h > 55 && R() < .1) b.dome = Math.min(b.w, b.d) * .42; }
   blds.push({ x: -28, z: -330, w: 15, d: 15, h: 118, lit: .1, pal: .1, crown: .8, spire: 88 });   // katedral kulesi
+  const venue = { x: -26, z: 172, w: 50, d: 24, h: 70, lit: .32, pal: .1, crown: .3 };              // ENTER tabelalı mekân
+  blds.push(venue);
   blds.push({ x: 120, z: -250, w: 24, d: 24, h: 150, lit: .2, pal: .2, crown: .3, spire: 40 });
 
   const boxG = new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0);
@@ -390,24 +392,92 @@ export async function createCity(canvas, opts = {}) {
   const sigBeamG = new THREE.CylinderGeometry(70, 5, beamLen, 32, 1, true).translate(0, beamLen / 2, 0);
   const sigBeam = new THREE.Mesh(sigBeamG, beamMat([1, .78, .42], 0)); sigBeam.position.copy(lensPos);
   sigBeam.quaternion.setFromUnitVectors(V3(0, 1, 0), sigTarget.clone().sub(lensPos).normalize()); scene.add(sigBeam);
-  const discCv = document.createElement('canvas'); discCv.width = 1024; discCv.height = 640;
+  // gökyüzü yazısı: yumuşak ışık halesi + yarı saydam beyaz, düzgün harfler
+  const haloCv = document.createElement('canvas'); haloCv.width = 512; haloCv.height = 320;
   {
-    const c = discCv.getContext('2d');
-    const gr = c.createRadialGradient(512, 320, 40, 512, 320, 330); gr.addColorStop(0, 'rgba(255,236,190,1)'); gr.addColorStop(.72, 'rgba(255,214,140,.95)'); gr.addColorStop(.86, 'rgba(255,190,110,.35)'); gr.addColorStop(1, 'rgba(255,180,100,0)');
-    c.save(); c.translate(512, 320); c.scale(1.5, 1); c.translate(-512, -320); c.fillStyle = gr; c.beginPath(); c.arc(512, 320, 330, 0, 7); c.fill(); c.restore();
-    c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '800 190px "Big Shoulders Display", sans-serif'; c.fillText('ANIL KOÇ', 512, 332);
-    c.lineWidth = 9; c.strokeStyle = '#000'; c.save(); c.translate(512, 320); c.scale(1.5, 1); c.beginPath(); c.arc(0, 0, 262, 0, 7); c.restore(); c.stroke();
+    const c = haloCv.getContext('2d');
+    c.save(); c.translate(256, 160); c.scale(1.55, 1);
+    const gr = c.createRadialGradient(0, 0, 10, 0, 0, 150); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.6, 'rgba(255,255,255,.75)'); gr.addColorStop(.8, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = gr; c.beginPath(); c.arc(0, 0, 150, 0, 7); c.fill(); c.restore();
   }
-  const discT = new THREE.CanvasTexture(discCv); discT.colorSpace = THREE.SRGBColorSpace;
-  const discU = { uMap: { value: discT }, uA: { value: 0 }, uTime: U.uTime };
+  const textCv = document.createElement('canvas'); textCv.width = 2048; textCv.height = 1280;
+  {
+    const c = textCv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, 2048, 1280);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
+    c.font = '600 230px "Inter", sans-serif';
+    if ('letterSpacing' in c) c.letterSpacing = '40px';
+    c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 18;
+    c.fillText('ANIL KOÇ', 1024, 650);
+    c.shadowBlur = 0; c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 5;
+    c.save(); c.translate(1024, 640); c.scale(1.55, 1); c.beginPath(); c.arc(0, 0, 505, 0, 7); c.restore(); c.stroke();
+  }
+  const haloT = new THREE.CanvasTexture(haloCv), textT = new THREE.CanvasTexture(textCv); textT.anisotropy = 8;
+  const discU = { uHalo: { value: haloT }, uText: { value: textT }, uA: { value: 0 }, uTime: U.uTime };
   const disc = new THREE.Mesh(new THREE.PlaneGeometry(300, 188), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, uniforms: discU,
     vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `uniform sampler2D uMap; uniform float uA; uniform float uTime; varying vec2 vUv; ${GLSL_HASH}
-      void main(){vec4 t=texture2D(uMap,vUv);float n=.62+.5*fbm(vUv*vec2(5.,3.)+vec2(uTime*.05,0.));gl_FragColor=vec4(t.rgb*t.a*uA*n*.42,1.);}`
+    fragmentShader: `uniform sampler2D uHalo; uniform sampler2D uText; uniform float uA; uniform float uTime; varying vec2 vUv; ${GLSL_HASH}
+      void main(){float h=texture2D(uHalo,vUv).r;float t=texture2D(uText,vUv).r;float n=.6+.5*fbm(vUv*vec2(5.,3.)+vec2(uTime*.05,0.));
+        vec3 c=vec3(.62,.82,.95)*h*n*.17+vec3(1.)*t*.7;gl_FragColor=vec4(c*uA,1.);}`
   }));
   disc.position.copy(sigTarget); disc.renderOrder = 8; scene.add(disc);
+
+  // ---------------- ENTER: mekânın çatısında neon tabela
+  const enterL = [];
+  {
+    const COLR = '#ff7a1f', grp = new THREE.Group(); scene.add(grp);
+    const letters = [...'ENTER'], H = 19, gap = 1.8;
+    const tmp = document.createElement('canvas').getContext('2d'); tmp.font = '800 300px "Big Shoulders Display", sans-serif';
+    const ws = letters.map(ch => tmp.measureText(ch).width / 300 * H * 1.02);
+    const total = ws.reduce((a, b) => a + b, 0) + gap * (letters.length - 1);
+    let x = -total / 2;
+    letters.forEach((ch, k) => {
+      const cv = document.createElement('canvas'); const pw = Math.ceil(ws[k] / H * 420) + 120; cv.width = pw; cv.height = 540;
+      const c = cv.getContext('2d'); c.fillStyle = '#000'; c.fillRect(0, 0, pw, 540);
+      c.font = '800 400px "Big Shoulders Display", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.shadowColor = COLR; c.shadowBlur = 40; c.fillStyle = COLR; c.fillText(ch, pw / 2, 285); c.fillText(ch, pw / 2, 285);
+      c.shadowBlur = 8; c.shadowColor = '#ffd2a0'; c.strokeStyle = '#ffe9d2'; c.lineWidth = 7; c.strokeText(ch, pw / 2, 285);
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+      const uFl = { value: 1 };
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(ws[k] * pw / (ws[k] / H * 420), H * 540 / 420), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { uMap: { value: tx }, uFl },
+        vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+        fragmentShader: `uniform sampler2D uMap; uniform float uFl; varying vec2 vUv; void main(){gl_FragColor=vec4(texture2D(uMap,vUv).rgb*uFl*1.25,1.);}`
+      }));
+      m.position.set(x + ws[k] / 2, 0, 0); grp.add(m); enterL.push({ m, uFl, dimUntil: 0 }); x += ws[k] + gap;
+    });
+    const iron = new THREE.MeshBasicMaterial({ color: 0x0a1114 });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(total + 4, .6, .6), iron); beam.position.set(0, -H / 2 - .6, -.8); grp.add(beam);
+    const beam2 = new THREE.Mesh(new THREE.BoxGeometry(total + 4, .4, .4), iron); beam2.position.set(0, H / 2 - 1, -.8); grp.add(beam2);
+    for (let px = -total / 2; px <= total / 2 + .1; px += total / 6) { const pole = new THREE.Mesh(new THREE.BoxGeometry(.45, H + 3, .45), iron); pole.position.set(px, -1.5, -.9); grp.add(pole); }
+    grp.position.set(venue.x, venue.h + H / 2 + 2.6, venue.z + venue.d / 2 - 3);
+    const look = V3(-40, venue.h + H / 2 + 2.6, 330); grp.lookAt(look); grp.rotateX(-.16);
+    // çatıya ve cepheye düşen turuncu ışık
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(total + 10, 18), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .45, .12).multiplyScalar(.1), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.rotation.x = -Math.PI / 2; glow.position.set(venue.x, venue.h + .05, venue.z + venue.d / 2 - 7); scene.add(glow);
+    const marq = new THREE.Mesh(new THREE.BoxGeometry(venue.w + .4, 2.2, 1.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .6, .25).multiplyScalar(1.6), toneMapped: false }));
+    marq.position.set(venue.x, 9, venue.z + venue.d / 2 + .6); scene.add(marq);
+    proj.userData.enterGlow = glow;
+  }
+  const ENT = { next: 0, offUntil: 0, burstUntil: 0 };
+  let enterHover = false;
+  function updateEnter() {
+    if (t > ENT.next) {
+      const r = Math.random();
+      if (r < .1) ENT.offUntil = t + .05 + Math.random() * .18;
+      else if (r < .22) ENT.burstUntil = t + .25 + Math.random() * .45;
+      else if (r < .45) enterL[Math.floor(Math.random() * enterL.length)].dimUntil = t + .08 + Math.random() * 1.1;
+      ENT.next = t + .12 + Math.random() * (Math.random() < .3 ? 3.2 : 1.1);
+    }
+    const allOff = t < ENT.offUntil || (t < ENT.burstUntil && Math.random() < .5);
+    const ph = (t / 4.7) % 1, weak = (ph > .07 && ph < .08) || (ph > .31 && ph < .36 && ph % .02 < .01) || (ph > .70 && ph < .72);
+    let sum = 0;
+    enterL.forEach((L, k) => {
+      let on = !allOff && t >= L.dimUntil && !(k === 2 && weak);
+      const v = on ? (enterHover ? 1.45 : 1) : .1; L.uFl.value = v; sum += v;
+    });
+    proj.userData.enterGlow.material.opacity = sum / enterL.length;
+  }
 
   // kayan yıldızlar
   const starM = () => new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({
@@ -618,6 +688,7 @@ export async function createCity(canvas, opts = {}) {
     }
     tickT.offset.x = (t * .03) % 1;
     updateSignal();
+    updateEnter();
     for (const f of frameCbs) f();
   }
   const frameCbs = [];
@@ -655,8 +726,8 @@ export async function createCity(canvas, opts = {}) {
   }
   const _b = new THREE.Box3(), _bb = new THREE.Box3(), _v = V3();
   function screenRect(key) {
-    const s = shopObjs.find(o => o.key === key); if (!s) return null;
-    _b.makeEmpty(); for (const m of s.hit) _b.union(_bb.setFromObject(m));
+    const hit = key === 'enter' ? enterL.map(l => l.m) : (shopObjs.find(o => o.key === key) || {}).hit; if (!hit) return null;
+    _b.makeEmpty(); for (const m of hit) _b.union(_bb.setFromObject(m));
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, front = true;
     for (let k = 0; k < 8; k++) {
       _v.set(k & 1 ? _b.max.x : _b.min.x, k & 2 ? _b.max.y : _b.min.y, k & 4 ? _b.max.z : _b.min.z).project(camera);
@@ -674,7 +745,7 @@ export async function createCity(canvas, opts = {}) {
 
   return {
     setMode, signal, pick, screenOf, screenRect, get mode() { return mode; }, get busy() { return !!anim || !!sig; },
-    hover(k) { hoverKey = k; }, lensHover(on) { hoverLens = on ? 1.8 : 1; },
+    hover(k) { hoverKey = k; }, enterHover(on) { enterHover = !!on; }, lensHover(on) { hoverLens = on ? 1.8 : 1; },
     setInfo(o) { INFO = { ...INFO, ...o }; drawInfo(); drawScreens(); if (o.ticker != null) drawTicker(); },
     onFrame(f) { frameCbs.push(f); },
     debugRender(tt, steps = 1) { for (let k = 0; k < steps; k++) step(last + (tt / steps) * 1000); composer.render(); },

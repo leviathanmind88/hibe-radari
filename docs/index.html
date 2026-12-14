@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#050b0e">
 <title>Hibe Radarı</title>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="modulepreload" href="js/city.min.js">
+
 <style>
 :root{color-scheme:dark;
   --bg:#050b0e;--panel:rgba(7,14,18,.9);--panel2:rgba(12,22,28,.92);--line:rgba(120,170,180,.18);--line2:rgba(255,138,42,.35);
@@ -46,8 +46,8 @@ button{cursor:pointer}
   box-shadow:0 0 0 2px #2b2116,0 0 24px rgba(255,190,90,.45),inset 0 0 12px rgba(0,0,0,.6)}
 .signal .lens::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,200,110,.25);transition:transform .4s,opacity .4s}
 .signal .txt{text-align:left;line-height:1.1}
-.signal b{display:block;font:800 24px/1 var(--deco);letter-spacing:.24em;color:#ffe2a3;text-shadow:0 0 12px rgba(255,176,0,.6)}
-.signal small{display:block;font:500 11px var(--ui);letter-spacing:.16em;color:rgba(255,226,163,.62);margin-top:5px;text-transform:uppercase}
+.signal b{display:block;font:600 21px/1 "Inter",sans-serif;letter-spacing:.34em;color:rgba(255,255,255,.78);text-shadow:0 0 14px rgba(255,255,255,.35)}
+.signal small{display:block;font:500 11px "Inter",sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.5);margin-top:5px;text-transform:uppercase}
 .signal:hover .lens{box-shadow:0 0 0 2px #2b2116,0 0 44px rgba(255,190,90,.85),inset 0 0 12px rgba(0,0,0,.6)}
 .signal:hover .lens::after{transform:scale(1.18);opacity:.2}
 .signal.firing .lens{animation:lensfire .9s ease-in-out infinite alternate}
@@ -67,6 +67,10 @@ button{cursor:pointer}
 .enter.off{filter:brightness(.22) saturate(.4);box-shadow:none;border-color:#3a1a06}
 .enter:hover{background:rgba(40,18,4,.7)}
 .enter:hover span:not(.dim){text-shadow:0 0 8px #fff,0 0 20px #ff7a1f,0 0 48px #ff7a1f,0 0 90px #ff7a1f}
+:root:not(.no3d) .enter{background:transparent;border:0;box-shadow:none;color:transparent;text-shadow:none;transform:none;bottom:auto;padding:0;border-radius:8px}
+:root:not(.no3d) .enter::before{display:none}
+:root:not(.no3d) .enter span{opacity:0}
+:root:not(.no3d) .enter:focus-visible{outline:2px dashed var(--amber)}
 @keyframes weak{0%{opacity:1}7%{opacity:.3}8%{opacity:1}31%{opacity:1}32%{opacity:.15}34%{opacity:.9}35%{opacity:.2}36%{opacity:1}70%{opacity:1}71%{opacity:.4}72%{opacity:1}}
 .home .sig{position:absolute;right:18px;bottom:12px}
 
@@ -371,6 +375,6 @@ dialog textarea{width:100%;min-height:200px;font:12px var(--mono)}
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap"><button class="btn" id="bkCopy">Kopyala</button><button class="btn" id="bkLoad">Geri yükle</button><button class="btn" id="bkClose">Kapat</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js?v=20261214c"></script>
 </body>
 </html>

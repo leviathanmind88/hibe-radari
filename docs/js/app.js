@@ -11,6 +11,7 @@ const TRL = { evet: 'Türkiye katılıyor', kismen: 'Türkiye kısmen katılıyo
 const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir', 'ok'], kontrol: ['İBB için kontrol edin', 'warn'], hayir: ['İBB için uygun değil', 'no'] };
 const SEDIA = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber=';
 const KEY = 'hibeRadari.v1';
+const VER = '20261214c';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -425,6 +426,7 @@ $('#signal').addEventListener('mouseleave', () => city && city.lensHover(false))
   const sign = $('#enter'), L = [...sign.querySelectorAll('span')];
   if (reduced) return;
   const tick = () => {
+    if (city) return;   // 3B modda tabela şehirde, titreme orada
     const r = Math.random();
     if (r < .1) { sign.classList.add('off'); setTimeout(() => sign.classList.remove('off'), 50 + Math.random() * 180); }
     else if (r < .22) { let k = 0; const n = 3 + Math.floor(Math.random() * 5); const b = () => { sign.classList.toggle('off'); if (++k < n * 2) setTimeout(b, 30 + Math.random() * 70); else sign.classList.remove('off'); }; b(); }
@@ -434,6 +436,8 @@ $('#signal').addEventListener('mouseleave', () => city && city.lensHover(false))
   setTimeout(tick, 600);
 })();
 $('#enter').onclick = () => nav('sokak');
+$('#enter').addEventListener('mouseenter', () => city && city.enterHover(true)); $('#enter').addEventListener('focus', () => city && city.enterHover(true));
+$('#enter').addEventListener('mouseleave', () => city && city.enterHover(false)); $('#enter').addEventListener('blur', () => city && city.enterHover(false));
 
 // ---------- NOVUS ORDO SECLORUM (imza + karar ekranı)
 const glyphs = 'アカサタナハマヤラワ0123456789€ŞĞÜÇÖİABCDEFGHIJKLMNOPRSTUVYZ';
@@ -530,7 +534,13 @@ async function go(to) {
 
 // ---------- cadde: dükkân sıcak noktaları
 function placeHot() {
-  if (!city || VIEW !== 'street') return;
+  if (!city) return;
+  if (VIEW === 'home') {
+    const r = city.screenRect('enter'), el = $('#enter');
+    if (r && r.on) { const p = 14; el.style.left = (r.x - p) + 'px'; el.style.top = (r.y - p) + 'px'; el.style.width = (r.w + 2 * p) + 'px'; el.style.height = (r.h + 2 * p) + 'px'; }
+    return;
+  }
+  if (VIEW !== 'street') return;
   for (const [id, key] of [['#hotCalls', 'calls'], ['#hotFavs', 'favs']]) {
     const r = city.screenRect(key), el = $(id); if (!r || !r.on) { el.style.display = 'none'; continue; }
     el.style.display = ''; el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px';
@@ -550,8 +560,8 @@ async function boot() {
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
     if (!gl) throw new Error('webgl2 yok');
-    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('800 40px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Display"')]), sleep(2500)]);
-    const { createCity } = await import('./city.min.js');
+    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('800 40px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Display"'), document.fonts.load('600 40px "Inter"')]), sleep(2500)]);
+    const { createCity } = await import('./city.min.js?v=' + VER);
     city = await createCity($('#city'), { debug: /[?&]debug/.test(location.search) });
     city.onFrame(placeHot);
     window.__city = city;
