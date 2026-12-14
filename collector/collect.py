@@ -609,6 +609,8 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
 def eu_fit(it: dict) -> tuple[str, str]:
     code = (it.get("code") or "").upper()
     tags = set(it.get("tags") or [])
+    if "CANCELLED" in code or "CANCELED" in code:
+        return "hayir", "Bu konu Komisyon tarafından iptal edildi"
     if it.get("kind") == "cascade":
         return "kontrol", "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin"
     if "EIC" in code and "ACCELERATOR" in code:
