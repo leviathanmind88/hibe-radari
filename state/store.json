@@ -3808,6 +3808,62 @@
 ]
 }
 },
+"eu:DIGITAL-2027-BESTUSE-KIDS-11-AGE-VERIFICATION": {
+"action": "DIGITAL Coordination and Support Actions",
+"bmax": 0,
+"brief": [
+"Ne: Dijital Avrupa kapsamında bir Koordinasyon ve Destek Eylemi (CSA).",
+"Konu: atık ve döngüsel ekonomi, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm, dijital dönüşüm ve akıllı şehir.",
+"Beklenen: sahada denenmiş çözümler (pilot / gösterim), vatandaş ve paydaş katılımı, kurumlar arası ağ ve işbirliği, yaygınlaştırma ve ölçek büyütme.",
+"Ölçek: Konu bütçesi 2,5 milyon €, ~1 proje.",
+"Destek oranı: %100."
+],
+"btotal": 2500000.0,
+"budget": "Konu bütçesi 2,5 milyon €, ~1 proje",
+"call": "DIGITAL-2027-BESTUSE-KIDS-11",
+"callTitle": "Accelerating the Best Use of Technologies - KIDS Act",
+"code": "DIGITAL-2027-BESTUSE-KIDS-11-AGE-VERIFICATION",
+"deadline": "2027-03-16",
+"deadlineModel": "single-stage",
+"deadlines": [
+"2027-03-16"
+],
+"edVer": 2,
+"firstSeen": "2026-12-14",
+"fit": "evet",
+"fitWhy": "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor",
+"grants": 1,
+"id": "eu:DIGITAL-2027-BESTUSE-KIDS-11-AGE-VERIFICATION",
+"kind": "topic",
+"partnerSearch": true,
+"prize": false,
+"prog": "DIGITAL",
+"programme": "Dijital Avrupa",
+"region": "",
+"regionOk": true,
+"src": "eu",
+"start": "2027-01-14",
+"status": "forthcoming",
+"summary": "Expected Outcome: Outcomes: improved EU-wide visibility and awareness on implementation needs, gaps and readiness levels for issuing proof of age attestations to minors across at least all 27 Member States stronger coordination and cooperation among eligible countries and other stakeholders on privacy-preserving issuance approaches practical validation of issuance processes and lessons learned from real-life pilots availability of reusable guidance, implementation assets and communication and promotion materials for all eligible countries. increased implementation maturity of the EU AV Blueprint through engagement of trust service providers, issuers and relying parties. Validated mechanisms, proven through the pilots, for issuing proof of age attestations to minors, ready for implementation in a majority of Member States Deliverables: creation of an European-wide network for exchange of…",
+"tags": [
+"Kamu / yerel yönetim"
+],
+"title": "Coordination and collaboration for deployment of proof of age attestations for minors across the EU",
+"tr": "evet",
+"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/digital-2027-bestuse-kids-11-age-verification",
+"verdict": {
+"role": "Pilot uygulama / gösterim alanı (İzmir'de saha)",
+"score": -1,
+"v": "ortak",
+"why": [
+"+1 Koordinasyon ve destek eylemi: araştırma kapasitesi şartı düşük, ağ ve yaygınlaştırma odaklı.",
+"+1 Birden çok belediye görev alanıyla örtüşüyor: atık ve döngüsel ekonomi, sosyal içerme ve kırılgan gruplar, kültür, kültürel miras ve turizm.",
+"−1 Yalnızca 1 proje desteklenecek; rekabet çok yüksek.",
+"−2 Ulusal düzey kurumlara (bakanlık, ulusal ajans, ulusal temas noktası) yönelik.",
+"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
+]
+}
+},
 "eu:DIGITAL-ECCC-2024-DEPLOY-CYBER-06-STRENGTHENCRA": {
 "action": "",
 "brief": [
@@ -28717,6 +28773,7 @@
 "eu:DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY": "2026-12-07",
 "eu:DIGITAL-2024-CLOUD-DATA-AI-07-DIGITALTWIN": "2026-12-07",
 "eu:DIGITAL-2025-BESTUSE-08-FACTCHECKERS": "2026-12-07",
+"eu:DIGITAL-2027-BESTUSE-KIDS-11-AGE-VERIFICATION": "2026-12-14",
 "eu:DIGITAL-ECCC-2024-DEPLOY-CYBER-06-STRENGTHENCRA": "2026-12-07",
 "eu:DIGITAL-ECCC-2024-DEPLOY-CYBER-07-LARGEOPER": "2026-12-07",
 "eu:DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION": "2026-12-07",
