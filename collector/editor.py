@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-ED_VER = 2
+ED_VER = 3
 
 # ---------------------------------------------------------------- tema sözlükleri
 # (İngilizce desen, Türkçe desen, Türkçe etiket, belediye görev alanı mı)

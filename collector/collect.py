@@ -71,6 +71,21 @@ PUBLIC_RE = re.compile(
     r"cities\b|city administrations?|public bod(y|ies)|public administrations?|local governments?|"
     r"public sector bod\w*|public buyers?|public procurers?)", re.I)
 
+# Belediye / kamu kurumunun gerçekten rol aldığını gösteren güçlü ifadeler (tek geçen "cities" yetmez)
+STRONG_PUB = re.compile(
+    r"\b(public authorit\w*|local (and regional )?authorit\w*|regional authorit\w*|municipal\w*|city administrations?|"
+    r"public bod(y|ies)|public administrations?|local governments?|public sector (bod\w*|organisations?|organizations?)|"
+    r"public buyers?|public procurers?|city authorit\w*|urban authorit\w*|local administrations?)", re.I)
+CITY_ROLE = re.compile(
+    r"\b(pilot|participating|follower|lighthouse|frontrunner|twin|demonstrat\w*|replicat\w*|front-?runner) "
+    r"(cities|municipalities|towns|local authorities)\b|\bcities (should|will|must|shall|are expected)\b", re.I)
+
+
+def public_signal(text: str) -> bool:
+    n = len(STRONG_PUB.findall(text))
+    return n >= 2 or bool(CITY_ROLE.search(text)) or (n >= 1 and bool(editor.LEAD_REQ_RE.search(text)))
+
+
 TR_MONTHS = {"ocak": 1, "şubat": 2, "subat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "mayis": 5, "haziran": 6,
              "temmuz": 7, "ağustos": 8, "agustos": 8, "eylül": 9, "eylul": 9, "ekim": 10, "kasım": 11,
              "kasim": 11, "aralık": 12, "aralik": 12}
@@ -269,6 +284,11 @@ def collect_eu(store: dict, stats: dict) -> None:
                         try:
                             td = json.loads(http(TOPIC_JSON.format(id=ident.lower()))).get("TopicDetails", {})
                             text = plain(td.get("description")) + " " + plain(td.get("conditions"))
+                            tg = [t for t in item.get("tags", []) if t != "Kamu / yerel yönetim"]
+                            item["tags"] = tg + (["Kamu / yerel yönetim"] if public_signal(text) else [])
+                            item.pop("detailError", None)
+                            if not item.get("summary"):
+                                item["summary"] = plain(td.get("description"), 900)
                             b = eu_budget(td, ident)
                             item.update({"bmax": b.get("max") or 0, "btotal": b.get("total") or 0, "grants": b.get("grants") or 0})
                             time.sleep(0.1)
@@ -310,7 +330,7 @@ def collect_eu(store: dict, stats: dict) -> None:
                     item["partnerSearch"] = bool(td.get("allowPartnerSearch"))
                     if td.get("sme"):
                         item["tags"].append("KOBİ")
-                    if PUBLIC_RE.search(desc + " " + cond):
+                    if public_signal(desc + " " + cond):
                         item["tags"].append("Kamu / yerel yönetim")
                     if re.search(r"\bconsorti", desc + cond, re.I):
                         item["tags"].append("Konsorsiyum")
