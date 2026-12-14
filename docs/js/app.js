@@ -5,8 +5,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const okUrl = u => /^https:\/\//i.test(String(u || '')) ? String(u) : '';
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const AYK = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-const COL = { HORIZON: '#39d98a', ERC: '#39d98a', ERASMUS: '#c3e64b', ESC: '#ff9f43', DIGITAL: '#05d9e8', CASCADE: '#8f9bb3', KA: '#ff2a6d', ABILAN: '#ffb000' };
-const colOf = it => COL[it.prog] || (it.tr === 'hayir' ? '#6f6a88' : '#b967ff');
+const COL = { HORIZON: '#3fd6a0', ERC: '#3fd6a0', ERASMUS: '#c8e05a', ESC: '#ff9f43', DIGITAL: '#46e6ef', CASCADE: '#8aa3a8', KA: '#ff5a3c', ABILAN: '#ffc04a' };
+const colOf = it => COL[it.prog] || (it.tr === 'hayir' ? '#6f6a88' : '#9bb7ff');
 const TRL = { evet: 'Türkiye katılıyor', kismen: 'Türkiye kısmen katılıyor', kontrol: 'Türkiye uygunluğunu kontrol edin', hayir: 'Türkiye bu programa katılmıyor' };
 const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir', 'ok'], kontrol: ['İBB için kontrol edin', 'warn'], hayir: ['İBB için uygun değil', 'no'] };
 const SEDIA = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber=';
@@ -166,7 +166,7 @@ function renderTL() {
 $('#tl').addEventListener('click', e => { const r = e.target.closest('.tl-row'); if (r) select(r.dataset.id); });
 $('#tl').addEventListener('keydown', e => { if (e.key === 'Enter') { const r = e.target.closest('.tl-row'); if (r) select(r.dataset.id); } });
 function renderLegend() {
-  const L = [['Horizon', COL.HORIZON], ['Erasmus+', COL.ERASMUS], ['Dayanışma', COL.ESC], ['Dijital Avrupa', COL.DIGITAL], ['Kademeli fon', COL.CASCADE], ['Kalkınma ajansı', COL.KA], ['ab-ilan', COL.ABILAN], ['Diğer AB', '#b967ff']];
+  const L = [['Horizon', COL.HORIZON], ['Erasmus+', COL.ERASMUS], ['Dayanışma', COL.ESC], ['Dijital Avrupa', COL.DIGITAL], ['Kademeli fon', COL.CASCADE], ['Kalkınma ajansı', COL.KA], ['ab-ilan', COL.ABILAN], ['Diğer AB', '#9bb7ff']];
   $('#legend').innerHTML = L.map(([n, c]) => `<span style="color:${c}"><i style="background:${c}"></i><span style="color:var(--mute)">${n}</span></span>`).join('');
 }
 
@@ -550,7 +550,7 @@ async function boot() {
   try {
     const gl = document.createElement('canvas').getContext('webgl2');
     if (!gl) throw new Error('webgl2 yok');
-    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"')]), sleep(2500)]);
+    await Promise.race([Promise.all([document.fonts.load('700 40px "Chakra Petch"'), document.fonts.load('600 40px "Chakra Petch"'), document.fonts.load('800 40px "Big Shoulders Display"'), document.fonts.load('700 40px "Big Shoulders Display"')]), sleep(2500)]);
     const { createCity } = await import('./city.min.js');
     city = await createCity($('#city'), { debug: /[?&]debug/.test(location.search) });
     city.onFrame(placeHot);

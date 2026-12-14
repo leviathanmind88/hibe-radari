@@ -7,8 +7,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 
 const P = 54, HW = 7;                 // sokak aralığı, sokak yarı genişliği
-const FOG = new THREE.Color(0.016, 0.014, 0.030);
-const FOG_D = 0.0021;
+const FOG = new THREE.Color(0.010, 0.026, 0.034);
+const FOG_D = 0.0023;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -36,7 +36,7 @@ export async function createCity(canvas, opts = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.5));
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = .95;
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(FOG, FOG_D);
@@ -55,9 +55,9 @@ export async function createCity(canvas, opts = {}) {
     vertexShader: `varying vec3 vD; void main(){vD=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}`,
     fragmentShader: `uniform float uTime; varying vec3 vD; ${GLSL_HASH}
       void main(){float h=vD.y;
-        vec3 c=mix(vec3(.045,.03,.06),vec3(.006,.007,.018),smoothstep(-.02,.5,h));
-        c+=vec3(.30,.09,.05)*exp(-abs(h)*11.)*.35;            // ufukta turuncu duman
-        c+=vec3(.20,.05,.22)*exp(-abs(h-.06)*7.)*.25;          // mor ışık kirliliği
+        vec3 c=mix(vec3(.022,.06,.075),vec3(.003,.008,.014),smoothstep(-.02,.55,h));
+        c+=vec3(.05,.17,.21)*exp(-abs(h-.04)*6.)*.55;          // camgöbeği gece ışığı
+        c+=vec3(.28,.13,.04)*exp(-abs(h)*16.)*.3;             // ufukta şehir ışığı (amber)
         vec2 g=vec2(atan(vD.z,vD.x)*160.,h*160.);vec2 cell=floor(g);float r=h21(cell);
         float st=step(.9975,r)*smoothstep(.12,.4,h)*(.6+.4*sin(uTime*2.+r*90.));
         float d=length(fract(g)-.5);c+=vec3(.9,.9,1.)*st*(1.-smoothstep(.0,.35,d))*.9;
@@ -74,10 +74,10 @@ export async function createCity(canvas, opts = {}) {
     fragmentShader: `uniform float uTime; uniform vec3 uSigPos; uniform float uSig; varying vec3 vW; ${GLSL_HASH}
       void main(){vec2 p=vW.xz*.0021+vec2(uTime*.006,uTime*.002);
         float n=fbm(p)*.75+fbm(p*2.7-uTime*.004)*.35;
-        float a=smoothstep(.42,.85,n);
+        float a=smoothstep(.34,.78,n);
         float d=length(vW.xz-cameraPosition.xz);
-        a*=(1.-smoothstep(900.,3200.,d))*.62;
-        vec3 c=mix(vec3(.10,.05,.09),vec3(.30,.13,.09),n);
+        a*=(1.-smoothstep(900.,3200.,d))*.8;
+        vec3 c=mix(vec3(.025,.075,.09),vec3(.09,.23,.26),n);
         float sd=length((vW.xz-uSigPos.xz)*vec2(1.,.9));
         float glow=uSig*exp(-sd*sd/18000.);
         c+=vec3(1.,.78,.4)*glow*1.4;a=max(a,glow*.35);
@@ -134,7 +134,7 @@ export async function createCity(canvas, opts = {}) {
       if (!s.fixed && R() < .07) h *= 1.7;
       h = Math.max(9, Math.min(185, h));
       const ins = s.fixed ? 0 : R() * 1.6;
-      const b = { x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2, w: s.x1 - s.x0 - ins * 2, d: s.z1 - s.z0 - ins * 2, h, lit: .07 + Math.pow(R(), 1.5) * .38, pal: R(), crown: h > 70 && R() < .22 ? (R() < .5 ? .3 : .8) : 0 };
+      const b = { x: (s.x0 + s.x1) / 2, z: (s.z0 + s.z1) / 2, w: s.x1 - s.x0 - ins * 2, d: s.z1 - s.z0 - ins * 2, h, lit: .07 + Math.pow(R(), 1.5) * .38, pal: R(), crown: h > 60 && R() < .26 ? (R() < .5 ? .3 : .8) : 0 };
       blds.push(b); lots.push({ ...b, x0: s.x0 + ins, x1: s.x1 - ins, z0: s.z0 + ins, z1: s.z1 - ins, onX0: s.x0 === x0, onX1: s.x1 === x1, onZ0: s.z0 === z0, onZ1: s.z1 === z1 });
       if (h > 75 && !s.fixed && R() < .55) { // kademeli kule
         const k = .55 + R() * .2; blds.push({ x: b.x + (R() - .5) * 4, z: b.z + (R() - .5) * 4, w: b.w * k, d: b.d * k, h: h + 15 + R() * 45, lit: b.lit, pal: b.pal, crown: R() < .5 ? .8 : .3 });
@@ -145,6 +145,9 @@ export async function createCity(canvas, opts = {}) {
   const towerB = { x: -84, z: 128, w: 26, d: 22, h: 78, lit: .3, pal: .2, crown: 0 };
   for (let k = blds.length - 1; k >= 0; k--) { const b = blds[k]; if (Math.abs(b.x - towerB.x) < 30 && Math.abs(b.z - towerB.z) < 28) blds.splice(k, 1); }
   blds.push(towerB);
+  for (const b of blds) { if (b === towerB) continue; if (b.h > 85 && R() < .5) b.spire = 14 + R() * 40; else if (b.h > 55 && R() < .1) b.dome = Math.min(b.w, b.d) * .42; }
+  blds.push({ x: -28, z: -330, w: 15, d: 15, h: 118, lit: .1, pal: .1, crown: .8, spire: 88 });   // katedral kulesi
+  blds.push({ x: 120, z: -250, w: 24, d: 24, h: 150, lit: .2, pal: .2, crown: .3, spire: 40 });
 
   const boxG = new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0);
   const bMat = new THREE.ShaderMaterial({
@@ -165,16 +168,17 @@ export async function createCity(canvas, opts = {}) {
           float r=h21(cell+vec2(sd*1.37,face*13.1));float r2=h21(cell.yx+sd*.73+face);
           float t=floor(uTime*.3+r*50.);float flick=step(.993,h21(vec2(t,r*99.)));
           float lit=abs(step(1.-vInfo.x,r)-flick);
-          vec3 warm=vec3(1.,.58,.26),cool=vec3(.40,.62,1.),tv=vec3(.30,.42,1.),pink=vec3(1.,.22,.55);
-          vec3 wc=r2<.55?warm:r2<.8?cool:r2<.94?tv:pink;wc=mix(wc,cool,vInfo.y*.5);
+          vec3 warm=vec3(1.,.62,.26),cream=vec3(1.,.82,.52),cool=vec3(.32,.80,.86),grn=vec3(.45,1.,.6);
+          vec3 wc=r2<.62?warm:r2<.84?cream:r2<.97?cool:grn;wc=mix(wc,cool,vInfo.y*.18);
           float b=.15+.7*h21(cell*1.7+sd);
           vec2 fw=fwidth(g);float aa=1.-smoothstep(.22,.55,max(fw.x,fw.y));
-          vec3 wall=vec3(.013,.014,.022)*(.5+.5*smoothstep(0.,hg,vL.y));
+          vec3 wall=vec3(.010,.019,.024)*(.5+.5*smoothstep(0.,hg,vL.y));
           vec3 nearc=wall+win*(lit*wc*b*1.0+(1.-lit)*vec3(.016,.02,.034));
-          vec3 farc=wall+.24*vInfo.x*mix(warm,cool,vInfo.y*.5)*.45;
+          vec3 farc=wall+.24*vInfo.x*warm*.45;
           col=mix(farc,nearc,aa);
           col=mix(wall*.55,col,step(4.6,vL.y));
-          if(vInfo.z>0.){float cr=smoothstep(hg-1.5,hg-1.1,vL.y)*(1.-smoothstep(hg-.7,hg-.35,vL.y));col+=cr*(vInfo.z<.5?vec3(1.,.08,.22):vec3(.08,.85,1.))*1.2;}
+          if(vInfo.z>0.){vec3 cc=vInfo.z<.5?vec3(1.,.62,.22):vec3(.25,.95,.8);float up=smoothstep(hg*.72,hg,vL.y);col+=up*up*cc*.2;
+            float cr=smoothstep(hg-1.5,hg-1.1,vL.y)*(1.-smoothstep(hg-.7,hg-.35,vL.y));col+=cr*cc*.75;}
           float edge=min(vS.x*.5-abs(abs(vN.x)>.5?vL.z:vL.x),2.);col+=vec3(.012,.01,.025)*(1.-smoothstep(0.,.25,edge));
         }
         gl_FragColor=vec4(max(applyFog(col,vW),0.),1.);}`
@@ -186,6 +190,25 @@ export async function createCity(canvas, opts = {}) {
   boxG.setAttribute('aSeed', new THREE.InstancedBufferAttribute(aSeed, 1));
   boxG.setAttribute('aInfo', new THREE.InstancedBufferAttribute(aInfo, 3));
   bMesh.frustumCulled = false; scene.add(bMesh);
+  {
+    const sMat = new THREE.ShaderMaterial({
+      uniforms: U,
+      vertexShader: `attribute vec3 aCol; varying float vY; varying vec3 vW; varying vec3 vC; void main(){vY=position.y;vC=aCol;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+      fragmentShader: `varying float vY; varying vec3 vW; varying vec3 vC; ${GLSL_FOG}
+        void main(){vec3 c=vec3(.011,.02,.026)+vC*pow(1.-vY,2.4)*.3+vC*smoothstep(.93,1.,vY)*.5;gl_FragColor=vec4(max(applyFog(c,vW),0.),1.);}`
+    });
+    const mk = (geo, list, fn) => {
+      if (!list.length) return; const im = new THREE.InstancedMesh(geo, sMat, list.length), col = new Float32Array(list.length * 3);
+      list.forEach((b, k) => { fn(b); im.setMatrixAt(k, m4); const c = b.crown ? (b.crown < .5 ? [1, .6, .22] : [.25, .95, .8]) : [.18, .45, .5]; col.set(c, k * 3); });
+      geo.setAttribute('aCol', new THREE.InstancedBufferAttribute(col, 3)); im.frustumCulled = false; scene.add(im);
+    };
+    mk(new THREE.ConeGeometry(.5, 1, 4, 1).rotateY(Math.PI / 4).translate(0, .5, 0), blds.filter(b => b.spire), b => { const k = Math.min(b.w, b.d) * .95; m4.makeScale(k, b.spire, k).setPosition(b.x, b.h, b.z); });
+    mk(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), blds.filter(b => b.dome), b => { m4.makeScale(b.dome, b.dome * .9, b.dome).setPosition(b.x, b.h, b.z); });
+    // kule tepelerinde ince anten
+    const ant = blds.filter(b => b.spire); const ag = new THREE.CylinderGeometry(.12, .2, 1, 5).translate(0, .5, 0);
+    const am = new THREE.InstancedMesh(ag, new THREE.MeshBasicMaterial({ color: 0x0a1418 }), ant.length);
+    ant.forEach((b, k) => { m4.makeScale(1, 9, 1).setPosition(b.x, b.h + b.spire - 1, b.z); am.setMatrixAt(k, m4); }); am.frustumCulled = false; scene.add(am);
+  }
 
   // ---------------- ışık noktaları (sokak lambaları, kule uçları, uçan araçlar)
   const pts = [], pcol = [], psz = [], pbl = [];
@@ -198,7 +221,7 @@ export async function createCity(canvas, opts = {}) {
   for (let j = NZ0; j <= NZ1; j++) for (let x = -NX * P; x < NX * P; x += 22) {
     if (j * P < -500) continue; addP(x, 7.2, j * P - HW + .7, sodium, 5);
   }
-  blds.forEach(b => { if (b.h > 70) addP(b.x, b.h + 2.5, b.z, redL, 6, .7 + R() * .6); });
+  blds.forEach(b => { if (b.h > 70) addP(b.x, b.h + (b.spire ? b.spire + 8 : 2.5), b.z, redL, 6, .7 + R() * .6); });
   for (let k = 0; k < 40; k++) addP((R() - .5) * 800, 70 + R() * 90, -700 + R() * 750, R() < .5 ? whiteL : redL, 5, 1.2 + R());
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
@@ -244,14 +267,14 @@ export async function createCity(canvas, opts = {}) {
   }
 
   // ---------------- neon tabelalar (atlas)
-  const WORDS = ['OTEL', 'BAR', '24 SAAT', 'ECZANE', 'RAMEN', 'SİNEMA', 'KARAOKE', 'LOKANTA', 'TAMİR', 'KLİNİK', 'DÖVİZ', 'NOODLE', 'OYUN', 'MOTEL', 'KASA', 'BİLET'];
+  const WORDS = ['OTEL', 'BAR', '24 SAAT', 'ECZANE', 'OTOPARK', 'SİNEMA', 'TERZİ', 'LOKANTA', 'TAMİR', 'KLİNİK', 'DÖVİZ', 'GAZETE', 'KULÜP', 'MOTEL', 'BANKA', 'BİLET'];
   const atlas = document.createElement('canvas'); atlas.width = 1024; atlas.height = WORDS.length * 64;
   const ac = atlas.getContext('2d'); ac.fillStyle = '#000'; ac.fillRect(0, 0, atlas.width, atlas.height);
-  ac.font = '700 44px "Chakra Petch", sans-serif'; ac.textBaseline = 'middle'; ac.textAlign = 'center';
+  ac.font = '800 50px "Big Shoulders Display", sans-serif'; ac.textBaseline = 'middle'; ac.textAlign = 'center';
   const wW = WORDS.map((w, k) => { const tw = ac.measureText(w).width + 36; ac.shadowColor = '#fff'; ac.shadowBlur = 10; ac.fillStyle = '#fff'; ac.fillText(w, 512, k * 64 + 34); ac.strokeStyle = '#fff'; ac.lineWidth = 3; ac.strokeRect(512 - tw / 2, k * 64 + 6, tw, 52); return tw; });
   const atlasT = new THREE.CanvasTexture(atlas); atlasT.colorSpace = THREE.NoColorSpace; atlasT.anisotropy = 4;
   {
-    const NEON = ['#ff2a6d', '#05d9e8', '#b967ff', '#ffb000', '#39ff88', '#ff3b3b', '#00a2ff'].map(c => new THREE.Color(c));
+    const NEON = ['#ff7a1f', '#ffa53a', '#ff4a2a', '#46e6ef', '#ffd27a', '#ff6a3d', '#ff8c2a'].map(c => new THREE.Color(c));
     const sg = [];
     for (const L of lots) {
       if (Math.hypot(L.x, L.z + 60) > 340 || L.h < 12) continue;
@@ -277,7 +300,7 @@ export async function createCity(canvas, opts = {}) {
           vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
       fragmentShader: `uniform sampler2D uAtlas; uniform float uTime; varying vec2 vUv; varying vec3 vC; varying float vF; varying vec3 vW; ${GLSL_HASH}
         void main(){float t=texture2D(uAtlas,vUv).r;float fl=vF>0.?step(.35,h21(vec2(floor(uTime*9.),vW.x))):1.;
-          float d=length(vW-cameraPosition);gl_FragColor=vec4(vC*t*1.5*fl*exp(-d*.0016),1.);}`
+          float d=length(vW-cameraPosition);gl_FragColor=vec4(vC*t*.95*fl*exp(-d*.0016),1.);}`
     });
     const im = new THREE.InstancedMesh(g, m, S2.length);
     const a1 = new Float32Array(S2.length * 4), a2 = new Float32Array(S2.length * 3);
@@ -297,7 +320,7 @@ export async function createCity(canvas, opts = {}) {
       vertexShader: `attribute float aK; varying vec2 vUv; varying float vK; varying vec3 vW; void main(){vUv=uv;vK=aK;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
       fragmentShader: `uniform float uTime; varying vec2 vUv; varying float vK; varying vec3 vW; ${GLSL_HASH} ${GLSL_FOG}
         void main(){float t=uTime*.35+vK*7.;vec3 a=.5+.5*cos(6.28*(vec3(.0,.33,.67)+t*.1+vUv.y*.4+vK));
-          a=mix(vec3(1.,.15,.55),vec3(.05,.85,1.),a.x);float bars=step(.5,fract(vUv.y*14.-t*.6));float scan=.75+.25*sin(vUv.y*300.);
+          a=mix(vec3(1.,.5,.12),vec3(.15,.8,.85),a.x);float bars=step(.5,fract(vUv.y*14.-t*.6));float scan=.75+.25*sin(vUv.y*300.);
           float blk=step(.8,h21(floor(vUv*vec2(6.,10.))+floor(t)));
           vec3 c=a*(.35+.45*bars*blk)*scan;float frame=step(.03,vUv.x)*step(vUv.x,.97)*step(.03,vUv.y)*step(vUv.y,.97);
           gl_FragColor=vec4(applyFog(c*frame*1.1,vW),1.);}`
@@ -326,29 +349,14 @@ export async function createCity(canvas, opts = {}) {
   function drawInfo() {
     const c = infoCv.getContext('2d'), W = 1024, H = 512;
     c.fillStyle = '#05030a'; c.fillRect(0, 0, W, H);
-    c.strokeStyle = '#ff2a6d'; c.lineWidth = 10; c.shadowColor = '#ff2a6d'; c.shadowBlur = 24; c.strokeRect(14, 14, W - 28, H - 28);
+    c.strokeStyle = '#ff8a2a'; c.lineWidth = 10; c.shadowColor = '#ff8a2a'; c.shadowBlur = 24; c.strokeRect(14, 14, W - 28, H - 28);
     c.shadowBlur = 18; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillStyle = '#05d9e8'; c.shadowColor = '#05d9e8'; c.font = '600 60px "Chakra Petch", sans-serif'; c.fillText('HİBE RADARI', W / 2, 92);
-    c.fillStyle = '#fff4d6'; c.shadowColor = '#ffb000'; c.font = '700 190px "Chakra Petch", sans-serif'; c.fillText(INFO.calls == null ? '—' : String(INFO.calls), W / 2, 258);
-    c.font = '600 50px "Chakra Petch", sans-serif'; c.fillStyle = '#ffb000'; c.fillText('AÇIK ÇAĞRI' + (INFO.nNew ? '  ·  ' + INFO.nNew + ' YENİ' : ''), W / 2, 408);
+    c.fillStyle = '#46e6ef'; c.shadowColor = '#46e6ef'; c.font = '700 66px "Big Shoulders Display", sans-serif'; c.fillText('HİBE RADARI', W / 2, 92);
+    c.fillStyle = '#fff4d6'; c.shadowColor = '#ffb000'; c.font = '800 210px "Big Shoulders Display", sans-serif'; c.fillText(INFO.calls == null ? '—' : String(INFO.calls), W / 2, 258);
+    c.font = '700 56px "Big Shoulders Display", sans-serif'; c.fillStyle = '#ffa53a'; c.fillText('AÇIK ÇAĞRI' + (INFO.nNew ? '  ·  ' + INFO.nNew + ' YENİ' : ''), W / 2, 408);
     infoT.needsUpdate = true;
   }
   drawInfo();
-
-  // ---------------- yağmur
-  {
-    const N = mobile ? 1400 : 3200, pos = new Float32Array(N * 6), end = new Float32Array(N * 2);
-    for (let k = 0; k < N; k++) { const x = R() * 70, y = R() * 50, z = R() * 70; pos.set([x, y, z, x, y, z], k * 6); end[k * 2 + 1] = 1; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aEnd', new THREE.BufferAttribute(end, 1));
-    const m = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: U,
-      vertexShader: `attribute float aEnd; uniform float uTime; const vec3 B=vec3(70.,50.,70.); varying float vA;
-        void main(){vec3 p=position;p.y-=uTime*42.;p.x+=uTime*5.;p=mod(p-cameraPosition+B*.5,B)-B*.5+cameraPosition;
-          p+=aEnd*vec3(.14,-1.3,0.);vA=1.-aEnd*.7;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
-      fragmentShader: `varying float vA; void main(){gl_FragColor=vec4(vec3(.30,.36,.5)*vA*.55,1.);}`
-    });
-    const o = new THREE.LineSegments(g, m); o.frustumCulled = false; scene.add(o);
-  }
 
   // ---------------- uzak projektörler
   const beamMat = (col, k) => new THREE.ShaderMaterial({
@@ -361,7 +369,7 @@ export async function createCity(canvas, opts = {}) {
   const sweeps = [];
   for (const [x, z, ph] of [[-320, -520, 0], [260, -680, 2], [-60, -930, 4]]) {
     const g = new THREE.CylinderGeometry(46, 1.2, 900, 24, 1, true).translate(0, 450, 0);
-    const m = new THREE.Mesh(g, beamMat([.55, .6, .75], .07)); m.position.set(x, 0, z); scene.add(m); sweeps.push({ m, ph });
+    const m = new THREE.Mesh(g, beamMat([.55, .78, .9], .085)); m.position.set(x, 0, z); scene.add(m); sweeps.push({ m, ph });
   }
 
   // ---------------- Anıl Koç feneri
@@ -388,7 +396,7 @@ export async function createCity(canvas, opts = {}) {
     const gr = c.createRadialGradient(512, 320, 40, 512, 320, 330); gr.addColorStop(0, 'rgba(255,236,190,1)'); gr.addColorStop(.72, 'rgba(255,214,140,.95)'); gr.addColorStop(.86, 'rgba(255,190,110,.35)'); gr.addColorStop(1, 'rgba(255,180,100,0)');
     c.save(); c.translate(512, 320); c.scale(1.5, 1); c.translate(-512, -320); c.fillStyle = gr; c.beginPath(); c.arc(512, 320, 330, 0, 7); c.fill(); c.restore();
     c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '700 168px "Chakra Petch", sans-serif'; c.fillText('ANIL KOÇ', 512, 330);
+    c.font = '800 190px "Big Shoulders Display", sans-serif'; c.fillText('ANIL KOÇ', 512, 332);
     c.lineWidth = 9; c.strokeStyle = '#000'; c.save(); c.translate(512, 320); c.scale(1.5, 1); c.beginPath(); c.arc(0, 0, 262, 0, 7); c.restore(); c.stroke();
   }
   const discT = new THREE.CanvasTexture(discCv); discT.colorSpace = THREE.SRGBColorSpace;
@@ -397,7 +405,7 @@ export async function createCity(canvas, opts = {}) {
     transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false, uniforms: discU,
     vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `uniform sampler2D uMap; uniform float uA; uniform float uTime; varying vec2 vUv; ${GLSL_HASH}
-      void main(){vec4 t=texture2D(uMap,vUv);float n=.62+.5*fbm(vUv*vec2(5.,3.)+vec2(uTime*.05,0.));gl_FragColor=vec4(t.rgb*t.a*uA*n*.62,1.);}`
+      void main(){vec4 t=texture2D(uMap,vUv);float n=.62+.5*fbm(vUv*vec2(5.,3.)+vec2(uTime*.05,0.));gl_FragColor=vec4(t.rgb*t.a*uA*n*.42,1.);}`
   }));
   disc.position.copy(sigTarget); disc.renderOrder = 8; scene.add(disc);
 
@@ -415,7 +423,7 @@ export async function createCity(canvas, opts = {}) {
     const cv = document.createElement('canvas'), n = [...text].length; cv.width = 256; cv.height = 150 * n + 80;
     const c = cv.getContext('2d'); c.fillStyle = '#07060c'; c.fillRect(0, 0, cv.width, cv.height);
     c.strokeStyle = color; c.lineWidth = 8; c.shadowColor = color; c.shadowBlur = 26; c.strokeRect(16, 16, cv.width - 32, cv.height - 32);
-    c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 122px "Chakra Petch", sans-serif';
+    c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 132px "Big Shoulders Display", sans-serif';
     [...text].forEach((ch, k) => { c.shadowBlur = 30; c.fillStyle = color; c.fillText(ch, 128, 40 + 150 * k + 78); c.shadowBlur = 6; c.fillStyle = '#ffffff'; c.globalAlpha = .55; c.fillText(ch, 128, 40 + 150 * k + 78); c.globalAlpha = 1; });
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { t, aspect: cv.width / cv.height };
   }
@@ -425,8 +433,8 @@ export async function createCity(canvas, opts = {}) {
     c.fillStyle = 'rgba(20,10,6,.85)'; for (let k = 0; k < 4; k++) { c.fillRect(40, 70 + k * 70, 560, 8); for (let s = 0; s < 14; s++) c.fillRect(48 + s * 40 + (k * 13 % 17), 30 + k * 70, 22, 40 - (s * 7 + k * 5) % 18); }
     c.fillStyle = '#1a0f0a'; c.fillRect(700, 40, 220, 320); c.fillStyle = 'rgba(255,220,170,.6)'; c.fillRect(712, 52, 196, 296);
     c.fillStyle = '#120806'; c.fillRect(0, 0, 1024, 20); c.fillRect(0, 0, 18, 360); c.fillRect(1006, 0, 18, 360); c.fillRect(640, 0, 14, 360);
-    c.font = '700 54px "Chakra Petch", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = color; c.shadowBlur = 20; c.fillStyle = color; c.fillText('AÇIK', 810, 120);
-    c.font = '600 30px "Chakra Petch", sans-serif'; c.fillText(label, 320, 335);
+    c.font = '800 62px "Big Shoulders Display", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = color; c.shadowBlur = 20; c.fillStyle = color; c.fillText('AÇIK', 810, 120);
+    c.font = '700 32px "Big Shoulders Display", sans-serif'; c.fillText(label, 320, 335);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   function screenCv() { const cv = document.createElement('canvas'); cv.width = 512; cv.height = 192; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return { cv, t }; }
@@ -471,8 +479,8 @@ export async function createCity(canvas, opts = {}) {
     const o = { side, name, color, grp, hi, fl, scr, sign, hit, hiT: 0 };
     shopObjs.push(o); return o;
   }
-  const shopCalls = makeShop(-1, 'ÇAĞRILAR', '#05d9e8', 'HİBE ÇAĞRILARI · AB · TÜRKİYE · ELÇİLİKLER');
-  const shopFavs = makeShop(1, 'FAVORİLER', '#ff2a6d', 'SEÇİLMİŞ ÇAĞRILAR · ORTAK ADAYLARI');
+  const shopCalls = makeShop(-1, 'ÇAĞRILAR', '#ff8a2a', 'HİBE ÇAĞRILARI · AB · TÜRKİYE · ELÇİLİKLER');
+  const shopFavs = makeShop(1, 'FAVORİLER', '#46e6ef', 'SEÇİLMİŞ ÇAĞRILAR · ORTAK ADAYLARI');
   shopCalls.key = 'calls'; shopFavs.key = 'favs';
   function drawScreens() {
     for (const s of shopObjs) {
@@ -480,8 +488,8 @@ export async function createCity(canvas, opts = {}) {
       c.strokeStyle = s.color; c.lineWidth = 6; c.strokeRect(6, 6, 500, 180);
       const v = s.key === 'calls' ? INFO.calls : INFO.favs;
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = s.color; c.shadowBlur = 16; c.fillStyle = '#fff6e0';
-      c.font = '700 96px "Chakra Petch", sans-serif'; c.fillText(v == null ? '—' : String(v), 190, 100);
-      c.font = '600 34px "Chakra Petch", sans-serif'; c.fillStyle = s.color; c.fillText(s.key === 'calls' ? (INFO.nNew ? INFO.nNew + ' YENİ' : 'AÇIK') : 'KAYIT', 390, 100);
+      c.font = '800 108px "Big Shoulders Display", sans-serif'; c.fillText(v == null ? '—' : String(v), 190, 100);
+      c.font = '700 40px "Big Shoulders Display", sans-serif'; c.fillStyle = s.color; c.fillText(s.key === 'calls' ? (INFO.nNew ? INFO.nNew + ' YENİ' : 'AÇIK') : 'KAYIT', 390, 100);
       s.scr.t.needsUpdate = true;
     }
   }
@@ -499,15 +507,19 @@ export async function createCity(canvas, opts = {}) {
   const tickCv = document.createElement('canvas'); tickCv.width = 4096; tickCv.height = 128;
   const tickT = new THREE.CanvasTexture(tickCv); tickT.colorSpace = THREE.SRGBColorSpace; tickT.wrapS = THREE.RepeatWrapping; tickT.anisotropy = 8;
   const ticker = new THREE.Mesh(new THREE.PlaneGeometry(13.4, 1.25), new THREE.MeshBasicMaterial({ map: tickT, toneMapped: false, color: new THREE.Color(1.5, 1.5, 1.5), fog: true }));
-  ticker.position.set(0, 13.2, -40); scene.add(ticker);
-  const tickFrame = new THREE.Mesh(new THREE.BoxGeometry(14, 1.7, .4), new THREE.MeshBasicMaterial({ color: 0x050409 })); tickFrame.position.set(0, 13.2, -40.25); scene.add(tickFrame);
-  for (const s of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2).scale(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x050409 })); c.scale.set(1, 1, 1); c.position.set(s * 7, 13.2, -40.25); scene.add(c); }
+  ticker.position.set(0, 11.4, -39.6); scene.add(ticker);
+  const tickFrame = new THREE.Mesh(new THREE.BoxGeometry(14, 1.7, .4), new THREE.MeshBasicMaterial({ color: 0x050409 })); tickFrame.position.set(0, 11.4, -39.85); scene.add(tickFrame);
   {
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(14.2, .06, .06), new THREE.MeshBasicMaterial({ color: 0x050409 })); cab.position.set(0, 14.2, -40.3); scene.add(cab);
+    const iron = new THREE.MeshBasicMaterial({ color: 0x081014 });
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(260, 1.4, 7), iron); deck.position.set(0, 13.8, -42); scene.add(deck);
+    for (const y of [15.3, 16.6]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(260, .25, .25), iron); rail.position.set(0, y, -38.6); scene.add(rail); }
+    for (let x = -126; x <= 126; x += 6) { const post = new THREE.Mesh(new THREE.BoxGeometry(.25, 2.8, .25), iron); post.position.set(x, 15.2, -38.6); scene.add(post); }
+    for (const x of [-9.5, 9.5, -40, 40, -70, 70, -100, 100]) { const pil = new THREE.Mesh(new THREE.BoxGeometry(1.4, 13.2, 1.4), iron); pil.position.set(x, 6.6, -42); scene.add(pil); }
+    const lamps = new THREE.Mesh(new THREE.BoxGeometry(260, .12, .12), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .55, .2).multiplyScalar(2), toneMapped: false })); lamps.position.set(0, 13.05, -38.45); scene.add(lamps);
   }
   function drawTicker() {
     const c = tickCv.getContext('2d'); c.fillStyle = '#060309'; c.fillRect(0, 0, 4096, 128);
-    c.font = '600 64px "Chakra Petch", sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#ffb000'; c.shadowColor = '#ffb000'; c.shadowBlur = 12;
+    c.font = '700 70px "Big Shoulders Display", sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#ffa53a'; c.shadowColor = '#ff8a2a'; c.shadowBlur = 12;
     let txt = INFO.ticker || 'HİBE RADARI  ◆  YAKLAŞAN SON TARİHLER  ◆  '; let x = 20;
     while (x < 4096) { c.fillText(txt, x, 66); x += c.measureText(txt).width + 60; }
     tickT.needsUpdate = true;
@@ -522,7 +534,7 @@ export async function createCity(canvas, opts = {}) {
     vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){vec4 c=texture2D(tDiffuse,vUv);
       if(any(isnan(c))||any(isinf(c)))c=vec4(0.,0.,0.,1.);gl_FragColor=clamp(c,0.,32.);}` }));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), mobile ? .55 : .7, .5, .32);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), mobile ? .5 : .62, .5, .34);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
