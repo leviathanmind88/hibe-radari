@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 4 * * *"        # her gün 07:00 (Türkiye)
   workflow_dispatch:             # Actions sekmesinden "Run workflow" ile elle
+    inputs:
+      test_push:
+        description: "Yalnızca deneme bildirimi gönder (e-posta gitmez)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["docs/**", "collector/**", ".github/workflows/collect.yml"]
@@ -34,12 +39,17 @@ jobs:
         env:
           SUPABASE_URL: https://mflnnubafrqiiwyrazom.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          SEND_DIGEST: ${{ github.event_name != 'push' }}
+          SEND_DIGEST: ${{ github.event_name != 'push' && inputs.test_push != true }}
+          PUSH_TEST: ${{ inputs.test_push == true }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
           DIGEST_USER_ID: 48a75145-e9e7-463f-865e-4fc83bbae5a1
-        # sistem Python'u: cfcu.gov.tr, setup-python derlemeleriyle TLS el sıkışmasını reddediyor
-        run: /usr/bin/python3 collector/collect.py
+        # sistem Python'u: cfcu.gov.tr, setup-python derlemeleriyle TLS el sıkışmasını reddediyor.
+        # Bildirim şifrelemesi için tek bağımlılık: cryptography (sabit sürüm)
+        run: |
+          /usr/bin/python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet --disable-pip-version-check "cryptography==50.0.1"
+          /tmp/venv/bin/python collector/collect.py
 
   deploy:
     needs: collect

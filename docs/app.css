@@ -73,7 +73,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box
 @media(max-width:900px){#lastRun,#saveState{display:none}}
 @media(max-width:760px){
   .top-in{padding:0 12px;gap:10px}.top .brand small{display:none}
-  .nav{position:fixed;left:0;right:0;bottom:0;height:58px;background:#fff;border-top:1px solid var(--line);justify-content:space-around;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+  .nav{position:fixed;left:0;right:0;bottom:0;height:calc(58px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);justify-content:space-around;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
   .nav a{flex-direction:column;justify-content:center;gap:0;font-size:12px;border-bottom:0;border-top:2px solid transparent;padding:0 6px}
   .nav a.on{border-top-color:var(--pri)}
   .wrap{padding-bottom:80px!important}
@@ -268,3 +268,5 @@ footer.ft{max-width:1360px;margin:0 auto;padding:0 20px 30px;color:var(--mute);f
 .note{background:#fffaeb;border:1px solid #fedf89;color:#7a2e0e;border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 12px}
 .kcol h2{font-size:13px}
 .apptbl tbody tr:focus-visible,.tbl tbody tr:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
+ol.steps{margin:6px 0 10px 20px;padding:0;line-height:1.7}
+@media(max-width:760px){#pushCard{order:-1}}

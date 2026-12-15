@@ -1150,6 +1150,12 @@ def main() -> int:
     runs = meta.get("runs", [])
     runs.append({"at": NOW_S, "stats": stats, "errors": errors})
     meta = {"lastRun": NOW_S, "stats": stats, "errors": errors, "runs": runs[-30:]}
+    if SB_ON:
+        try:   # tarayıcının bildirim aboneliği için açık anahtar (gizli değil)
+            import webpush
+            meta["vapidPublic"] = webpush.vapid_public(SB_KEY)
+        except Exception as e:  # noqa: BLE001
+            say(f"bildirim: anahtar üretilemedi ({type(e).__name__}: {e})")
     json.dump(meta, open(OUT_META, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     say(json.dumps(stats, ensure_ascii=False))
     if SB_ON:
@@ -1164,6 +1170,12 @@ def main() -> int:
                 digest.send(items, sb_req, TODAY, say)
             except Exception as e:  # noqa: BLE001
                 say(f"e-posta: HATA {type(e).__name__}: {str(e)[:200]}")
+        push_test = os.environ.get("PUSH_TEST") == "true"
+        if os.environ.get("SEND_DIGEST") == "true" or push_test:
+            try:
+                digest.push(items, sb_req, TODAY, say, test=push_test)
+            except Exception as e:  # noqa: BLE001
+                say(f"bildirim: HATA {type(e).__name__}: {str(e)[:200]}")
     return 1 if "eu" in errors and "abilan" in errors else 0
 
 

@@ -47,7 +47,7 @@ def relevant(it: dict, today_s: str, blocked: set) -> bool:
         return False
     if (it.get("verdict") or {}).get("v") == "hayir":
         return False
-    return (it.get("org") or it.get("programme")) not in blocked
+    return not ({it.get("org") or it.get("source") or it.get("programme"), it.get("org") or it.get("programme")} & blocked)
 
 
 def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, str, str]:
@@ -155,3 +155,50 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"Resend {e.code}: {e.read()[:300]!r}")
     say("e-posta: Resend ile gönderildi — " + subject)
+
+
+def push(items: list, sb_req, today: dt.date, say, test: bool = False) -> None:
+    """Telefon / tarayıcı bildirimi: yalnızca bugün eklenen uygun çağrı SAYISI (ad ya da not içeriği yok)."""
+    seed = os.environ.get("SUPABASE_SECRET_KEY", "")
+    if not seed:
+        return
+    import webpush  # cryptography gerektirir
+    key = webpush.vapid_key(seed)
+    today_s = today.isoformat()
+    _, b = sb_req("GET", "prefs?select=user_id,data")
+    for row in json.loads(b or b"[]"):
+        prefs = row.get("data") or {}
+        subs = prefs.get("pushSubs") or []
+        if not subs:
+            continue
+        q = "eq." + urllib.parse.quote(row["user_id"])
+        blocked = set(prefs.get("blocked") or [])
+        _, tb = sb_req("GET", f"tracks?select=call_id,decision,stage&user_id={q}")
+        tracked = {t["call_id"] for t in json.loads(tb or b"[]") if t.get("decision") or t.get("stage")}
+        n = sum(1 for it in items if it.get("firstSeen") == today_s and relevant(it, today_s, blocked) and it["id"] not in tracked)
+        if test:
+            data = {"title": "AB Hibe Projeleri", "body": "Deneme bildirimi: bildirimler çalışıyor", "url": "./#/ayarlar", "tag": "deneme"}
+        elif n:
+            data = {"title": "AB Hibe Projeleri", "body": f"Bugün {n} yeni uygun çağrı eklendi", "url": "./#/",
+                    "badge": n, "tag": "yeni-" + today_s}
+        else:
+            say("bildirim: bugün yeni uygun çağrı yok, gönderilmedi")
+            continue
+        keep, ok = [], 0
+        for s_ in subs:
+            try:
+                code = webpush.send(s_, data, key)
+            except Exception as e:  # noqa: BLE001
+                code = -1
+                say(f"bildirim: {s_.get('device', '?')} HATA {type(e).__name__}: {str(e)[:120]}")
+            if code in (404, 410):
+                say(f"bildirim: {s_.get('device', '?')} aboneliği artık geçersiz, silindi")
+                continue
+            if code not in (200, 201, 202):
+                say(f"bildirim: {s_.get('device', '?')} yanıt {code}")
+            ok += code in (200, 201, 202)
+            keep.append(s_)
+        if len(keep) != len(subs):
+            prefs["pushSubs"] = keep
+            sb_req("PATCH", f"prefs?user_id={q}", json.dumps({"data": prefs}).encode(), {"Prefer": "return=minimal"})
+        say(f"bildirim: {ok}/{len(subs)} cihaza gönderildi" + ("" if test else f" ({n} yeni çağrı)"))
