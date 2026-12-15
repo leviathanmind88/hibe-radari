@@ -846,7 +846,7 @@ def dedupe_posts(eu_items: list, posts: list, tracked: set) -> list:
             members.setdefault(k["id"], []).append(it)
             groups.setdefault(k["id"], []).append({"src": it.get("src"), "org": it.get("org") or it.get("source") or "",
                                                    "url": it.get("url"), "title": it["title"]})
-            say(f"tekrar: {it['id']} → {k['id']} ({why})")
+            say(f"tekrar: {it['id']} → {k['id']} ({why}) | {it['title'][:70]} ≈ {k['title'][:70]}")
             continue
         it.pop("dupOf", None)
         kept.append(it)
