@@ -770,6 +770,92 @@ def official_item(e: dict, seen: dict) -> dict | None:
     return it
 
 
+# Aynı çağrı birden çok yerde duyurulabiliyor (İZKA'nın kendi sitesi + ab-ilan, ab-ilan'da iki ayrı ilan…).
+# Başlıktaki ayırt edici kelimeler (Türkçe ekler için ilk 5 harf), kurum ve son tarih birlikte karşılaştırılır.
+CALL_STOP = ("izmir kalkınma ajansı ajans izka yılı mali destek program programı hibe çağrı çağrısı teklif proje "
+             "projesi başvuru ilan edildi açıldı başladı yayımlandı yayınlandı için ile olan kapsamında duyuru "
+             "the and for call calls grant scheme proposals under türkiye avrupa birliği son gün tarih uzatıldı "
+             "bekliyor fırsat yeni dönem").split()
+STOP_STEMS = {w[:4] for w in CALL_STOP}
+
+
+def call_words(t: str) -> set:
+    """Başlığın ayırt edici kelimeleri; Türkçe ekler yüzünden ilk 4 harf karşılaştırılır (korunması / koruma → koru)."""
+    out = set()
+    for w in re.findall(r"[0-9a-zçğıöşüâîû]+", trl(t)):
+        if w.isdigit():
+            if len(w) == 4:
+                out.add(w)   # yıl: "2025 Yılı …" ile "2026 Yılı …" ayrı çağrılar
+            continue
+        if len(w) >= 3 and w[:4] not in STOP_STEMS:
+            out.add(w[:4])
+    return out
+
+
+def norm_url(u: str) -> str:
+    u = re.sub(r"^https?://(www\.)?", "", (u or "").strip().lower())
+    return re.sub(r"[?#].*$", "", u).rstrip("/")
+
+
+def same_call(a: dict, b: dict) -> str:
+    """Aynı çağrıysa nedenini döndürür, değilse ''."""
+    ua = {norm_url(a.get("url")), norm_url(a.get("official"))} - {""}
+    ub = {norm_url(b.get("url")), norm_url(b.get("official"))} - {""}
+    if ua & ub:
+        return "aynı bağlantı"
+    wa, wb = call_words(a.get("rawTitle") or a["title"]), call_words(b.get("rawTitle") or b["title"])
+    inter = len(wa & wb)
+    if not inter:
+        return ""
+    jac = inter / len(wa | wb)
+    cont = inter / min(len(wa), len(wb))
+    org_a, org_b = a.get("org") or a.get("source"), b.get("org") or b.get("source")
+    same_org = bool(org_a) and org_a == org_b
+    same_dl = bool(a.get("deadline")) and a.get("deadline") == b.get("deadline")
+    if inter >= 2 and jac >= 0.6:
+        return f"başlık benzer ({jac:.2f})"
+    if inter >= 2 and cont >= 0.75 and (same_dl or (same_org and min(len(wa), len(wb)) >= 3)):
+        return f"başlık içeriyor ({cont:.2f}), " + ("aynı kurum" if same_org else "aynı son tarih")
+    if same_org and same_dl and cont >= 0.5:
+        return "aynı kurum ve son tarih"
+    return ""
+
+
+def dedupe_posts(eu_items: list, posts: list, tracked: set) -> list:
+    """Öncelik: takip edilen > kurumun kendi sitesi > ab-ilan; aynı öncelikte en yeni ilan kalır.
+    Elenen ilanın bağlantısı kalan kaydın 'alsoAt' alanına eklenir."""
+    eu_codes = {(it.get("code") or "").lower(): it["id"] for it in eu_items if it.get("code")}
+    rank = {"resmi": 0, "abilan": 1}
+    kept: list = []
+    groups: dict = {}
+    members: dict = {}
+    for it in sorted(posts, key=lambda x: (x["id"] not in tracked, rank.get(x.get("src"), 2),
+                                           -int(re.sub(r"\D", "", x.get("start") or "") or 0))):
+        it.pop("alsoAt", None)
+        m = re.search(r"topic-details/([a-z0-9\-_.]+)", (it.get("official") or "").lower())
+        if m and m.group(1) in eu_codes and it["id"] not in tracked:
+            it["dupOf"] = eu_codes[m.group(1)]
+            say(f"tekrar: {it['id']} → {it['dupOf']} (AB portalındaki konu)")
+            continue
+        # kalan kayıtla ya da ona bağlanmış bir tekrarla eşleşiyorsa aynı kümeye girer
+        hit_ = next(((k, why) for k in kept for m in [k] + members.get(k["id"], [])
+                     for why in [same_call(m, it)] if why), None)
+        if hit_ and it["id"] not in tracked:
+            k, why = hit_
+            it["dupOf"] = k["id"]
+            members.setdefault(k["id"], []).append(it)
+            groups.setdefault(k["id"], []).append({"src": it.get("src"), "org": it.get("org") or it.get("source") or "",
+                                                   "url": it.get("url"), "title": it["title"]})
+            say(f"tekrar: {it['id']} → {k['id']} ({why})")
+            continue
+        it.pop("dupOf", None)
+        kept.append(it)
+    for k in kept:
+        if k["id"] in groups:
+            k["alsoAt"] = groups[k["id"]]
+    return kept
+
+
 OFFICIAL_SOURCES = (("izka", src_izka), ("abgov", src_abgov), ("cfcu", src_cfcu), ("nextmed", src_nextmed))
 
 
@@ -1030,13 +1116,16 @@ def main() -> int:
         it.setdefault("rawTitle", it["title"])
         it["title"] = clean_title(it["rawTitle"])
     resmi = list(store.get("resmi", {}).values())
-    # aynı çağrı hem ab-ilan'da hem kurumun kendi sitesinde varsa kurumunki kalır
-    rnorm = [set(re.findall(r"\w{4,}", trl(r["title"]))) for r in resmi]
-    def dup_of_official(it: dict) -> bool:
-        w = set(re.findall(r"\w{4,}", trl(it["title"])))
-        return bool(w) and any(len(w & r) / max(1, len(w | r)) >= 0.6 for r in rnorm)
-    abil = [it for it in abil if not dup_of_official(it)]
-    items = list(store.get("eu", {}).values()) + abil + resmi
+    tracked: set = set()
+    if SB_ON:   # kullanıcıların takip ettiği / not aldığı kayıtlar tekrar ayıklamasında asla gizlenmez
+        try:
+            _, b = sb_req("GET", "tracks?select=call_id")
+            tracked = {r["call_id"] for r in json.loads(b or b"[]")}
+        except Exception as e:  # noqa: BLE001
+            say(f"tekrar: takip listesi okunamadı ({e})")
+    posts = dedupe_posts(list(store.get("eu", {}).values()), resmi + abil, tracked)
+    stats["tekrar_ayiklanan"] = len(resmi) + len(abil) - len(posts)
+    items = list(store.get("eu", {}).values()) + posts
     try:
         t = time.time()
         ps = partners.update(store, items, OUT_PARTNERS, lambda u: http(u, tries=2), say, TODAY_S)

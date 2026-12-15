@@ -458,7 +458,7 @@ function summaryHtml(a) {
   </div>
   ${(a.brief || []).length ? `<div class="box"><h4>Kısa bilgi</h4><ul>${a.brief.map(l => { const k = l.indexOf(':'); return k > 0 && k < 22 ? `<li><b>${esc(l.slice(0, k))}:</b>${esc(l.slice(k + 1))}</li>` : `<li>${esc(l)}</li>`; }).join('')}</ul></div>` : ''}
   ${a.summary ? `<div class="box"><h4>Çağrı metninden</h4><p>${esc(a.summary)}</p></div>` : ''}
-  <div class="links">${okUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${a.src === 'eu' ? 'AB portalında aç ↗' : a.src === 'resmi' ? 'Kurumun sayfasında aç ↗' : 'İlanı aç ↗'}</a>` : ''}${okUrl(a.official) ? `<a class="btn" href="${esc(a.official)}" target="_blank" rel="noopener noreferrer">Resmi kaynak ↗</a>` : ''}
+  <div class="links">${okUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${a.src === 'eu' ? 'AB portalında aç ↗' : a.src === 'resmi' ? 'Kurumun sayfasında aç ↗' : 'İlanı aç ↗'}</a>` : ''}${okUrl(a.official) ? `<a class="btn" href="${esc(a.official)}" target="_blank" rel="noopener noreferrer">Resmi kaynak ↗</a>` : ''}${(a.alsoAt || []).filter(x => okUrl(x.url)).map(x => `<a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="Aynı çağrının başka yerdeki duyurusu; listede tek kayıt olarak gösteriliyor">Aynı çağrı · ${esc(x.src === 'abilan' ? 'ab-ilan' : (x.org || 'diğer duyuru'))} ↗</a>`).join('')}
     <button class="btn ghost" data-block="${esc(blkKey(a))}">Bu kaynağı hiç gösterme</button></div>`;
 }
 function editorHtml(a) {
