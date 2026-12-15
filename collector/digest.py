@@ -57,7 +57,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
     by_id = {it["id"]: it for it in items}
     tracked = {t["call_id"] for t in tracks if t.get("decision") or t.get("stage")}
     new = [it for it in items if it.get("firstSeen") == today_s and relevant(it, today_s, blocked) and it["id"] not in tracked]
-    new.sort(key=lambda it: ({"aday": 0, "ortak": 1}.get(verdict(it, today), 2), it.get("deadline") or "9999"))
+    new.sort(key=lambda it: it.get("deadline") or "9999")
     soon, due = [], []
     for t in tracks:
         if not t.get("stage") or t.get("decision") == "gec" or t.get("stage") == "sonuc":
@@ -84,7 +84,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
         parts.append(f"{len(soon)} yaklaşan son tarih")
     if due:
         parts.append(f"{len(due)} iç tarih")
-    subject = f"Hibe Radarı · {fmt(today_s)}: " + (", ".join(parts) if parts else "yeni bir şey yok")
+    subject = f"AB Hibe Projeleri · {fmt(today_s)}: " + (", ".join(parts) if parts else "yeni bir şey yok")
 
     e = html.escape
     def section(title: str, rows: list[str], empty: str) -> str:
@@ -101,7 +101,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
         return f'<span style="display:inline-block;background:{b};color:{c};font-size:12px;font-weight:600;border-radius:10px;padding:1px 8px">{e(t)}</span>'
 
     new_rows = [row(f'<a href="{e(it.get("url") or SITE)}" style="color:#101828;text-decoration:none">{e(it["title"])}</a>',
-                    f'{e(it.get("org") or it.get("programme") or "")} · {badge(verdict(it, today))}',
+                    f'{e(it.get("org") or it.get("programme") or "")}',
                     f'{e(fmt(it.get("deadline")))}<br><span style="color:#667085">{e(left(days(it.get("deadline"), today)))}</span>')
                 for it in new[:15]]
     if len(new) > 15:
@@ -112,7 +112,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
     html_body = f"""<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Segoe UI,Arial,sans-serif">
 <div style="max-width:620px;margin:0 auto;padding:24px 16px">
 <div style="background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:22px 24px">
-<div style="font-size:13px;color:#667085">Hibe Radarı · İzmir Büyükşehir Belediyesi</div>
+<div style="font-size:13px;color:#667085">AB Hibe Projeleri · İzmir Büyükşehir Belediyesi</div>
 <h1 style="font-size:20px;margin:4px 0 2px;color:#101828">Günaydın, {e(fmt(today_s))} özeti</h1>
 <p style="margin:0;color:#667085;font-size:14px">Karar bekleyen uygun çağrı: <b style="color:#101828">{open_n}</b></p>
 {section("Yeni gelen uygun çağrılar", new_rows, "Dünden beri yeni uygun çağrı yok.")}
@@ -124,7 +124,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
 </div></body></html>"""
 
     txt = [subject, "", f"Karar bekleyen uygun çağrı: {open_n}", "", "YENİ GELEN UYGUN ÇAĞRILAR"]
-    txt += [f"- {it['title']} ({VERD[verdict(it, today)][0]}, son tarih {fmt(it.get('deadline'))})" for it in new[:15]] or ["- yok"]
+    txt += [f"- {it['title']} (son tarih {fmt(it.get('deadline'))})" for it in new[:15]] or ["- yok"]
     txt += ["", "TAKİBİNİZDE 14 GÜN İÇİNDE KAPANANLAR"] + ([f"- {fmt(d)} ({left(n)}): {t} [{st}]" for d, t, st, n in soon] or ["- yok"])
     txt += ["", "ÖNÜMÜZDEKİ 7 GÜNDEKİ İÇ TARİHLER"] + ([f"- {fmt(d)} ({left(n)}): {note} — {t}" for d, t, note, n in due] or ["- yok"])
     txt += ["", "Paneli aç: " + SITE]
@@ -145,7 +145,7 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     subject, html_body, txt = build(items, tracks, prefs, today)
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = f"Hibe Radarı <{user}>"
+    msg["From"] = f"AB Hibe Projeleri <{user}>"
     msg["To"] = os.environ.get("DIGEST_TO") or user
     msg.set_content(txt)
     msg.add_alternative(html_body, subtype="html")

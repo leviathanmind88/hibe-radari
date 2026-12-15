@@ -1,4 +1,4 @@
-// Hibe Radarı – kontrol paneli. Derleme: sh app-src/build.sh → docs/js/app.js
+// AB Hibe Projeleri – kontrol paneli. Derleme: sh app-src/build.sh → docs/js/app.js
 import { createClient } from '@supabase/supabase-js';
 
 const SB_URL = 'https://mflnnubafrqiiwyrazom.supabase.co';
@@ -198,7 +198,6 @@ function renderHead() {
 }
 
 // ---------------------------------------------------------------- ortak parçalar
-const vBadge = it => { const v = VERD[verdictOf(it).v]; return `<span class="badge v-${v.c}">${esc(v.t)}</span>`; };
 const dlCell = s => { const n = days(s); const cls = n == null ? '' : n <= 7 ? 'red' : n <= 21 ? 'amber' : ''; return `<span class="dl ${cls}"><b>${esc(fmtS(s))}</b><small>${esc(left(n))}</small></span>`; };
 const progDot = it => `<i class="dot" style="background:${colOf(it)}"></i>`;
 const decTag = id => { const t = T(id); if (!t) return ''; if (t.decision === 'gec') return '<span class="tag gray">Geçildi</span>'; if (t.stage) return `<span class="tag blue">${esc(STAGE_T[t.stage] || t.stage)}</span>`; return ''; };
@@ -211,7 +210,7 @@ function renderPano() {
   const trk = [...TRACKS.values()].filter(t => t.stage && t.decision !== 'gec');
   const active = trk.filter(t => t.stage !== 'sonuc');
   const soonTr = active.filter(t => { const it = ITEMS.find(i => i.id === t.call_id); const dl = it ? it.deadline : t.snapshot.deadline; const n = days(dl); return n != null && n >= 0 && n <= 14; });
-  const aday = pend.filter(it => verdictOf(it).v === 'aday');
+  const soonPend = pend.filter(it => { const n = days(it.deadline); return n != null && n >= 0 && n <= 30; });
   // yaklaşan tarihler: takip + iç tarihler
   const ev = [];
   for (const t of active) {
@@ -224,11 +223,11 @@ function renderPano() {
   const byStage = STAGES.map(([k, l]) => [k, l, active.filter(t => t.stage === k).length]).filter(x => x[0] !== 'sonuc');
   $('#main').innerHTML = `
   ${importBanner}
-  <div class="phead"><div><h1>Pano</h1><p class="muted">${PREFS.prof === 'ibb' ? 'İzmir Büyükşehir Belediyesi profili' : 'Tüm kurumlar'} · ${esc(fmt(TODAY_S))}</p></div>
+  <div class="phead"><div><h1>Ana sayfa</h1><p class="muted">${PREFS.prof === 'ibb' ? 'İzmir Büyükşehir Belediyesi profili' : 'Tüm kurumlar'} · ${esc(fmt(TODAY_S))}</p></div>
     <div class="row">${news.length ? `<button class="btn" id="seenAll">Yenileri görüldü say</button>` : ''}<a class="btn pri" href="#/cagrilar">Çağrılara git</a></div></div>
   <div class="kpis">
     <a class="kpi" href="#/cagrilar"><span>Karar bekleyen uygun çağrı</span><b>${pend.length}</b><small>${news.length ? news.length + ' tanesi yeni' : 'yeni çağrı yok'}</small></a>
-    <a class="kpi" href="#/cagrilar"><span>Başvuru sahibi önerilen</span><b>${aday.length}</b><small>karar bekleyenler içinde</small></a>
+    <a class="kpi" href="#/cagrilar"><span>30 gün içinde kapanan uygun çağrı</span><b>${soonPend.length}</b><small>karar bekleyenler içinde</small></a>
     <a class="kpi" href="#/takip"><span>Takibimde</span><b>${active.length}</b><small>${byStage.filter(x => x[2]).map(x => x[2] + ' ' + x[1].toLocaleLowerCase('tr')).join(' · ') || 'henüz yok'}</small></a>
     <a class="kpi ${soonTr.length ? 'warn' : ''}" href="#/takvim"><span>14 gün içinde kapanan (takibimde)</span><b>${soonTr.length}</b><small>${soonTr.length ? 'takvimde görün' : 'acil tarih yok'}</small></a>
   </div>
@@ -236,8 +235,8 @@ function renderPano() {
     <section class="card"><div class="card-h"><h2>Yaklaşan tarihler</h2><a href="#/takvim">Takvim →</a></div>
       ${ev.length ? `<ul class="list">${ev.slice(0, 8).map(e => `<li data-open="${esc(e.id)}"><span class="dl ${days(e.d) <= 7 ? 'red' : ''}"><b>${esc(fmtS(e.d))}</b><small>${esc(left(days(e.d)))}</small></span><div><b>${esc(e.title)}</b><small>${esc(e.k)}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Takibinizde yaklaşan tarih yok. Bir çağrıda “Başvuru sahibi” ya da “Ortak” dediğinizde burada görünür.</p>'}
     </section>
-    <section class="card"><div class="card-h"><h2>${news.length ? 'Yeni gelen çağrılar' : 'Başvuru sahibi önerilenler'}</h2><a href="#/cagrilar">Tümü →</a></div>
-      ${(news.length ? news : aday).length ? `<ul class="list">${(news.length ? news : aday).slice().sort((a, b) => VRANK[verdictOf(a).v] - VRANK[verdictOf(b).v] || String(a.deadline || '9').localeCompare(b.deadline || '9')).slice(0, 8).map(it => `<li data-open="${esc(it.id)}">${dlCell(it.deadline)}<div><b>${progDot(it)}${esc(it.title)}</b><small>${esc(it.org || it.programme)} · ${vBadge(it)}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Şu an öne çıkan çağrı yok.</p>'}
+    <section class="card"><div class="card-h"><h2>${news.length ? 'Yeni gelen çağrılar' : 'Son tarihi yaklaşan uygun çağrılar'}</h2><a href="#/cagrilar">Tümü →</a></div>
+      ${(news.length ? news : soonPend).length ? `<ul class="list">${(news.length ? news : soonPend).slice().sort((a, b) => String(a.deadline || '9').localeCompare(b.deadline || '9')).slice(0, 8).map(it => `<li data-open="${esc(it.id)}">${dlCell(it.deadline)}<div><b>${progDot(it)}${esc(it.title)}</b><small>${esc(it.org || it.programme)}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Şu an öne çıkan çağrı yok.</p>'}
     </section>
   </div>`;
   $$('#main [data-open]').forEach(li => li.onclick = () => openDrawer(li.dataset.open));
@@ -259,7 +258,6 @@ function callItems() {
     if (FILTER.src && it.src !== FILTER.src) return false;
     if (FILTER.prog && it.programme !== FILTER.prog) return false;
     if (!FILTER.soon && it.status === 'forthcoming') return false;
-    if (FILTER.lead && verdictOf(it).v !== 'aday') return false;
     return matchQ(it, q);
   });
 }
@@ -286,7 +284,7 @@ function buildRows(items) {
     r.c = colOf(a);
   }
   const cmpDl = (a, b) => String(a.deadline || '9999').localeCompare(b.deadline || '9999') || a.title.localeCompare(b.title, 'tr');
-  rows.sort(FILTER.sort === 'new' ? (a, b) => String(b.firstSeen).localeCompare(a.firstSeen) || cmpDl(a, b) : FILTER.sort === 'oneri' ? (a, b) => VRANK[a.v] - VRANK[b.v] || cmpDl(a, b) : cmpDl);
+  rows.sort(FILTER.sort === 'new' ? (a, b) => String(b.firstSeen).localeCompare(a.firstSeen) || cmpDl(a, b) : cmpDl);
   return rows;
 }
 let ROWS = [];
@@ -301,8 +299,7 @@ function renderCalls() {
     <input type="search" id="fq" placeholder="Ara: başlık, kod, program…" value="${esc(FILTER.q)}" aria-label="Ara">
     <select id="fsrc" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="eu" ${FILTER.src === 'eu' ? 'selected' : ''}>AB fon portalı</option><option value="abilan" ${FILTER.src === 'abilan' ? 'selected' : ''}>Türkiye ilanları</option></select>
     <select id="fprog" aria-label="Program"><option value="">Tüm programlar</option>${progs.map(p => `<option ${FILTER.prog === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
-    <select id="fsort" aria-label="Sıralama"><option value="dl">Son tarihe göre</option><option value="oneri" ${FILTER.sort === 'oneri' ? 'selected' : ''}>Öneriye göre</option><option value="new" ${FILTER.sort === 'new' ? 'selected' : ''}>Yeni eklenen önce</option></select>
-    <label class="chk"><input type="checkbox" id="flead" ${FILTER.lead ? 'checked' : ''}> Yalnızca “başvuru sahibi olun”</label>
+    <select id="fsort" aria-label="Sıralama"><option value="dl">Son tarihe göre</option><option value="new" ${FILTER.sort === 'new' ? 'selected' : ''}>Yeni eklenen önce</option></select>
     <label class="chk"><input type="checkbox" id="fgroup" ${FILTER.group ? 'checked' : ''}> Konuları çağrıda topla</label>
     <label class="chk"><input type="checkbox" id="fsoon" ${FILTER.soon ? 'checked' : ''}> Henüz açılmayanlar</label>
   </div>
@@ -312,7 +309,6 @@ function renderCalls() {
   $('#fsrc').onchange = e => { FILTER.src = e.target.value; re(); };
   $('#fprog').onchange = e => { FILTER.prog = e.target.value; re(); };
   $('#fsort').onchange = e => { FILTER.sort = e.target.value; re(); };
-  $('#flead').onchange = e => { FILTER.lead = e.target.checked; re(); };
   $('#fgroup').onchange = e => { FILTER.group = e.target.checked; re(); };
   $('#fsoon').onchange = e => { FILTER.soon = e.target.checked; re(); };
   $$('.seg button').forEach(b => b.onclick = () => { CALLMODE = b.dataset.mode; renderCalls(); });
@@ -324,10 +320,9 @@ function renderCallsBody() {
   const el = $('#callsBody');
   if (!ROWS.length) { el.innerHTML = `<div class="empty">${CALLSET === 'bekleyen' ? 'Karar bekleyen çağrı kalmadı. 🎉' : 'Bu görünümde çağrı yok.'}</div>`; return; }
   el.innerHTML = CALLMODE === 'zaman' ? timelineHtml(ROWS) : `
-    <div class="card tablewrap"><table class="tbl"><thead><tr><th>Çağrı</th><th>Öneri</th><th>Son tarih</th><th class="hide-s">Bütçe</th><th class="acts-h">Karar</th></tr></thead><tbody>
+    <div class="card tablewrap"><table class="tbl"><thead><tr><th>Çağrı</th><th>Son tarih</th><th class="hide-s">Bütçe</th><th class="acts-h">Karar</th></tr></thead><tbody>
     ${ROWS.map(r => { const a = r.items[0]; const single = r.type === 'i'; return `<tr data-row="${esc(r.id)}" tabindex="0">
       <td class="t"><b>${progDot(a)}${r.isNew ? '<span class="tag new">yeni</span>' : ''}${esc(r.title)}</b><small>${esc(r.sub)}${single ? ' ' + decTag(a.id) : ''}</small></td>
-      <td><span class="badge v-${VERD[r.v].c}">${esc(VERD[r.v].t)}</span></td>
       <td>${r.soon ? `<span class="dl"><b>${esc(fmtS(r.start))}</b><small>açılış</small></span>` : dlCell(r.deadline)}</td>
       <td class="hide-s small">${single ? esc(a.budget || '—') : '—'}</td>
       <td class="acts">${single ? decButtons(a.id, true) : `<span class="small muted">${r.items.length} konu</span>`}</td></tr>`; }).join('')}
@@ -375,7 +370,7 @@ function timelineHtml(rows) {
     ${rows.map(r => { const s = pd(r.start) || TODAY, e = pd(r.deadline); let bar = '';
       if (e) { const sp = Math.max(0, Math.min(97, pct(s))), ep = Math.min(100, pct(e) + .3), w = Math.max(.5, ep - sp), n = days(r.deadline);
         bar = `<span class="tl-bar${r.soon ? ' soon' : ''}${n != null && n <= 7 ? ' urgent' : ''}" style="--c:${r.c};left:${sp.toFixed(2)}%;width:${w.toFixed(2)}%"></span><span class="tl-txt" style="left:calc(${Math.min(ep, 88).toFixed(2)}% + 6px)">${esc(r.soon ? 'açılış ' + fmtS(r.start) : left(n))}</span>`; }
-      return `<div class="tl-row" data-row="${esc(r.id)}" tabindex="0"><div class="tl-lab"><b>${r.v === 'aday' ? '<span class="tag green">aday</span>' : ''}${r.isNew ? '<span class="tag new">yeni</span>' : ''}${esc(r.title)}</b><small>${esc(r.sub)}</small></div><div class="tl-track"><span class="tl-today" style="left:${tp}%"></span>${bar}</div></div>`; }).join('')}</div>`;
+      return `<div class="tl-row" data-row="${esc(r.id)}" tabindex="0"><div class="tl-lab"><b>${r.isNew ? '<span class="tag new">yeni</span>' : ''}${esc(r.title)}</b><small>${esc(r.sub)}</small></div><div class="tl-track"><span class="tl-today" style="left:${tp}%"></span>${bar}</div></div>`; }).join('')}</div>`;
 }
 
 // ---------------------------------------------------------------- DETAY ÇEKMECESİ
@@ -394,7 +389,7 @@ function renderDrawer() {
   const r = SEL && findRow(SEL); const d = $('#drawer');
   if (!r) { d.innerHTML = '<div class="empty">Çağrı bulunamadı.</div>'; return; }
   const single = r.type !== 'g', a = r.items[0], id = single ? (a ? a.id : r.id) : r.id;
-  const tabs = single ? [['ozet', 'Özet'], ['editor', 'Editör yorumu'], ['ortak', 'Ortaklar'], ['takip', 'Takip ve notlar']] : [['ozet', 'Konular']];
+  const tabs = single ? [['ozet', 'Özet'], ['editor', 'Değerlendirme ipuçları'], ['ortak', 'Ortaklar'], ['takip', 'Takip ve notlar']] : [['ozet', 'Konular']];
   if (!tabs.some(t => t[0] === DTAB)) DTAB = tabs[0][0];
   const n = days(r.deadline);
   d.innerHTML = `
@@ -448,14 +443,13 @@ function summaryHtml(a) {
     <button class="btn ghost" data-block="${esc(blkKey(a))}">Bu kaynağı hiç gösterme</button></div>`;
 }
 function editorHtml(a) {
-  const vd = verdictOf(a), V = VERD[vd.v];
-  return `<div class="box ed ${V.c}"><div class="ed-v"><span class="badge v-${V.c} lg">${esc(V.t)}</span>${vd.role ? `<span class="small"><b>Önerilen rol:</b> ${esc(vd.role)}</span>` : ''}</div>
-    <ul>${(vd.why || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
-    <p class="muted small">Yapay zekâ kullanılmadan, anahtar kelime ve kurallarla üretilir. Son kararı çağrı belgesini okuyarak verin.</p></div>`;
+  const why = (verdictOf(a).why || []).filter(w => !/^Sonuç/.test(w));
+  return `<div class="box"><h4>Çağrı metninden çıkan ipuçları</h4>${why.length ? `<ul>${why.map(w => `<li>${esc(w.replace(/^[+−-]\d+\s*/, ''))}</li>`).join('')}</ul>` : '<p class="muted">Bu çağrı için ipucu çıkarılamadı.</p>'}
+    <p class="muted small">Anahtar kelime ve kurallarla otomatik çıkarılır; bir öneri değildir. Başvuru sahibi mi ortak mı olacağınıza çağrı belgesini okuyarak siz karar verin.</p></div>`;
 }
 function topicsHtml(its) {
   return `<table class="tbl"><thead><tr><th>Konu</th><th>Son tarih</th><th>Karar</th></tr></thead><tbody>${its.slice().sort((x, y) => String(x.deadline).localeCompare(y.deadline)).map(t => `<tr>
-    <td class="t"><button class="linkish" data-sub="${esc(t.id)}"><b>${esc(t.title)}</b></button><small>${esc(t.code)} · <span class="badge v-${VERD[verdictOf(t).v].c}">${esc(VERD[verdictOf(t).v].t)}</span> ${decTag(t.id)}</small></td>
+    <td class="t"><button class="linkish" data-sub="${esc(t.id)}"><b>${esc(t.title)}</b></button><small>${esc(t.code)} ${decTag(t.id)}</small></td>
     <td>${dlCell(t.deadline)}</td><td class="acts">${decButtons(t.id, true)}</td></tr>`).join('')}</tbody></table>`;
 }
 function newApp(id, decision) {
@@ -601,7 +595,6 @@ function calEvents() {
     if (dl) ev.push({ d: dl, title, id: t.call_id, k: 'dl' });
     if (t.data && t.data.due) ev.push({ d: t.data.due, title: (t.data.dueNote ? t.data.dueNote + ' — ' : '') + title, id: t.call_id, k: 'due' });
   }
-  if (PREFS.calAday) for (const it of relevant()) if (!T(it.id) && verdictOf(it).v === 'aday' && it.deadline) ev.push({ d: it.deadline, title: it.title, id: it.id, k: 'aday' });
   return ev;
 }
 function renderCal() {
@@ -612,15 +605,14 @@ function renderCal() {
     cells += `<div class="cday${ds === TODAY_S ? ' today' : ''}"><span class="cnum">${d}</span>${E.slice(0, 4).map(e => `<button class="cev ${e.k}" data-open="${esc(e.id)}" title="${esc(e.title)}">${esc(e.title)}</button>`).join('')}${E.length > 4 ? `<small>+${E.length - 4}</small>` : ''}</div>`; }
   const upcoming = ev.filter(e => e.d >= TODAY_S).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 12);
   $('#main').innerHTML = `<div class="phead"><div><h1>Takvim</h1><p class="muted">Takibinizdeki çağrıların son başvuru tarihleri ve iç tarihleriniz.</p></div>
-    <div class="row"><label class="chk"><input type="checkbox" id="calAday" ${PREFS.calAday ? 'checked' : ''}> “Başvuru sahibi olun” önerilenleri de göster</label><button class="btn" id="icsAll">Outlook / Google takvime aktar (.ics)</button></div></div>
+    <div class="row"><button class="btn" id="icsAll">Outlook / Google takvime aktar (.ics)</button></div></div>
   <div class="grid-cal"><section class="card cal">
     <div class="cal-h"><button class="icon" id="pm" aria-label="Önceki ay">‹</button><h2>${AY[m.getMonth()]} ${m.getFullYear()}</h2><button class="icon" id="nm" aria-label="Sonraki ay">›</button></div>
     <div class="cgrid">${GUN.map(g => `<div class="cdow">${g}</div>`).join('')}${cells}</div>
-    <div class="legend"><span><i class="lg dl"></i>Son başvuru</span><span><i class="lg due"></i>İç tarih</span>${PREFS.calAday ? '<span><i class="lg aday"></i>Önerilen (takipte değil)</span>' : ''}</div></section>
+    <div class="legend"><span><i class="lg dl"></i>Son başvuru</span><span><i class="lg due"></i>İç tarih</span></div></section>
   <section class="card"><div class="card-h"><h2>Yaklaşanlar</h2></div>${upcoming.length ? `<ul class="list">${upcoming.map(e => `<li data-open="${esc(e.id)}"><span class="dl ${days(e.d) <= 7 ? 'red' : ''}"><b>${esc(fmtS(e.d))}</b><small>${esc(left(days(e.d)))}</small></span><div><b>${esc(e.title)}</b><small>${e.k === 'due' ? 'İç tarih' : e.k === 'aday' ? 'Önerilen çağrı' : 'Son başvuru'}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Yaklaşan tarih yok.</p>'}</section></div>`;
   $('#pm').onclick = () => { CALMONTH = new Date(m.getFullYear(), m.getMonth() - 1, 1); renderCal(); };
   $('#nm').onclick = () => { CALMONTH = new Date(m.getFullYear(), m.getMonth() + 1, 1); renderCal(); };
-  $('#calAday').onchange = e => { PREFS.calAday = e.target.checked; savePrefs(); renderCal(); };
   $$('#main [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
   $('#icsAll').onclick = downloadIcs;
 }
@@ -629,12 +621,12 @@ function downloadIcs() {
   if (!ev.length) { toast('Aktarılacak tarih yok', true); return; }
   const icsEsc = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hibe Radari//TR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Hibe Radarı'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hibe Radari//TR', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:AB Hibe Projeleri'];
   for (const e of ev) {
     const d = e.d.replace(/-/g, ''), nd = ymd(new Date(pd(e.d).getTime() + 864e5)).replace(/-/g, '');
     const it = ITEMS.find(i => i.id === e.id);
     lines.push('BEGIN:VEVENT', `UID:${icsEsc(e.k + '-' + e.id)}@hibe-radari`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${nd}`,
-      `SUMMARY:${icsEsc((e.k === 'due' ? 'İç tarih: ' : 'Son başvuru: ') + e.title)}`, it && okUrl(it.url) ? `URL:${it.url}` : '', 'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:Hibe Radarı hatırlatma', 'END:VALARM', 'END:VEVENT');
+      `SUMMARY:${icsEsc((e.k === 'due' ? 'İç tarih: ' : 'Son başvuru: ') + e.title)}`, it && okUrl(it.url) ? `URL:${it.url}` : '', 'BEGIN:VALARM', 'TRIGGER:-P3D', 'ACTION:DISPLAY', 'DESCRIPTION:AB Hibe Projeleri hatırlatma', 'END:VALARM', 'END:VEVENT');
   }
   lines.push('END:VCALENDAR');
   const blob = new Blob([lines.filter(Boolean).join('\r\n')], { type: 'text/calendar' });

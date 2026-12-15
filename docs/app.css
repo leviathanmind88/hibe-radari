@@ -25,7 +25,7 @@ body[data-state=loading] .boot{display:flex}
 .auth{min-height:100vh;align-items:center;justify-content:center;padding:20px}
 .auth .box{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 28px;box-shadow:0 12px 40px rgba(16,24,40,.08)}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
-.mark{width:34px;height:34px;border-radius:9px;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.mark{height:40px;width:auto;aspect-ratio:96/44;border-radius:9px;flex:none;display:block}
 .brand b{font-size:16px;font-weight:650}.brand small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
 .auth h1{font-size:22px;margin:22px 0 4px}
 .auth p{margin:0 0 18px;color:var(--mute)}
