@@ -19,12 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: write      # zamanlamayı açık tutmak için
-      contents: write     # veriyi depoya yazmak için
+      contents: read
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,17 +33,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable" || true
-      - name: Çağrıları topla
+      - name: Çağrıları topla (veriler Supabase'e yazılır, depoya değil)
+        env:
+          SUPABASE_URL: https://mflnnubafrqiiwyrazom.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python collector/collect.py
-      - name: Veriyi kaydet
-        run: |
-          git config user.name "hibe-radari-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data state
-          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
-          git commit -m "Veri güncellemesi $(date -u +%Y-%m-%d)"
-          git pull --rebase -X theirs origin main
-          git push origin HEAD:main
 
   deploy:
     needs: collect

@@ -42,6 +42,40 @@ TODAY = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()  # Türkiye s
 TODAY_S = TODAY.isoformat()
 NOW_S = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+# Supabase: veriler ve durum artık herkese açık depoda değil, girişli veritabanında
+SB_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SB_KEY = os.environ.get("SUPABASE_SECRET_KEY", "")
+SB_ON = bool(SB_URL and SB_KEY)
+
+
+def sb_req(method: str, path: str, body: bytes | None = None, extra: dict | None = None):
+    h = {"apikey": SB_KEY, "Content-Type": "application/json", "Accept": "application/json"}
+    h.update(extra or {})
+    req = urllib.request.Request(SB_URL + "/rest/v1/" + path, data=body, headers=h, method=method)
+    for k in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or k == 3:
+                raise RuntimeError(f"Supabase {method} {path}: {e.code} {e.read()[:300]!r}")
+        except Exception:  # noqa: BLE001
+            if k == 3:
+                raise
+        time.sleep(3 * (k + 1))
+
+
+def sb_get(key: str):
+    _, b = sb_req("GET", "docs?select=data&key=eq." + urllib.parse.quote(key))
+    rows = json.loads(b or b"[]")
+    return rows[0]["data"] if rows else None
+
+
+def sb_put(key: str, obj) -> None:
+    body = json.dumps({"key": key, "data": obj, "updated_at": NOW_S}, ensure_ascii=False, separators=(",", ":")).encode()
+    sb_req("POST", "docs?on_conflict=key", body, {"Prefer": "resolution=merge-duplicates,return=minimal"})
+
+
 SEDIA = "https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber={p}"
 TOPIC_JSON = "https://ec.europa.eu/info/funding-tenders/opportunities/data/topicDetails/{id}.json"
 TOPIC_URL = "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/{id}"
@@ -664,6 +698,12 @@ def refresh_abilan_profiles(ab: dict) -> int:
 def main() -> int:
     os.makedirs(os.path.dirname(STORE), exist_ok=True)
     os.makedirs(os.path.dirname(OUT_CALLS), exist_ok=True)
+    if SB_ON:   # önceki durumu veritabanından al (yoksa depodaki eski dosyalarla başla)
+        for key, path in (("store", STORE), ("meta", OUT_META), ("partners", OUT_PARTNERS)):
+            d = sb_get(key)
+            if d is not None:
+                json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+                say(f"supabase: {key} alındı")
     store = json.load(open(STORE, encoding="utf-8")) if os.path.exists(STORE) else {}
     stats: dict = {}
     errors: dict = {}
@@ -717,6 +757,13 @@ def main() -> int:
     meta = {"lastRun": NOW_S, "stats": stats, "errors": errors, "runs": runs[-30:]}
     json.dump(meta, open(OUT_META, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     say(json.dumps(stats, ensure_ascii=False))
+    if SB_ON:
+        sb_put("store", store)
+        sb_put("calls", {"generated": NOW_S, "items": items})
+        sb_put("meta", meta)
+        if os.path.exists(OUT_PARTNERS):
+            sb_put("partners", json.load(open(OUT_PARTNERS, encoding="utf-8")))
+        say("supabase: veriler yazıldı")
     return 1 if "eu" in errors and "abilan" in errors else 0
 
 
