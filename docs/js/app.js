@@ -1,4 +1,5 @@
 // Hibe Radarı – uygulama (veri, filtreler, zaman çizelgesi, dükkânlar, fener)
+if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('çerçeve içinde açılamaz'); }
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
