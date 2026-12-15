@@ -1,6 +1,6 @@
 """Sabah e-postası: bugün eklenen uygun çağrılar, takipte yaklaşan tarihler, iç tarihler.
 
-Resend ile gönderilir (RESEND_API_KEY, DIGEST_TO depo sırları). Resend ayarlı değilse geçici olarak Gmail.
+Resend ile gönderilir (RESEND_API_KEY, DIGEST_TO depo sırları).
 Notların içeriği e-postaya konmaz; yalnızca başlık ve tarih.
 """
 from __future__ import annotations
@@ -9,12 +9,9 @@ import datetime as dt
 import html
 import json
 import os
-import smtplib
-import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
-from email.message import EmailMessage
 
 SITE = "https://leviathanmind88.github.io/hibe-radari/"
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -137,10 +134,9 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
 
 def send(items: list, sb_req, today: dt.date, say) -> None:
     key = os.environ.get("RESEND_API_KEY", "")
-    guser, gpw = os.environ.get("GMAIL_USER", ""), os.environ.get("GMAIL_APP_PASSWORD", "")
-    to = os.environ.get("DIGEST_TO", "") or guser
+    to = os.environ.get("DIGEST_TO", "")
     uid = os.environ.get("DIGEST_USER_ID", "")
-    if not (uid and to and (key or (guser and gpw))):
+    if not (uid and to and key):
         say("e-posta: ayarlı değil, atlandı")
         return
     q = "eq." + urllib.parse.quote(uid)
@@ -150,24 +146,12 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     rows = json.loads(b or b"[]")
     prefs = rows[0]["data"] if rows else {}
     subject, html_body, txt = build(items, tracks, prefs, today)
-    if key:
-        body = json.dumps({"from": "AB Hibe Projeleri <onboarding@resend.dev>", "to": [to], "subject": subject, "html": html_body, "text": txt}).encode()
-        req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
-                                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "ab-hibe-projeleri/1.0"})
-        try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                r.read()
-        except urllib.error.HTTPError as e:
-            raise RuntimeError(f"Resend {e.code}: {e.read()[:300]!r}")
-        say("e-posta: Resend ile gönderildi — " + subject)
-        return
-    msg = EmailMessage()
-    msg["Subject"] = subject
-    msg["From"] = f"AB Hibe Projeleri <{guser}>"
-    msg["To"] = to
-    msg.set_content(txt)
-    msg.add_alternative(html_body, subtype="html")
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=60) as s:
-        s.login(guser, gpw.replace(" ", ""))
-        s.send_message(msg)
-    say("e-posta: Gmail ile gönderildi — " + subject)
+    body = json.dumps({"from": "AB Hibe Projeleri <onboarding@resend.dev>", "to": [to], "subject": subject, "html": html_body, "text": txt}).encode()
+    req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "ab-hibe-projeleri/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Resend {e.code}: {e.read()[:300]!r}")
+    say("e-posta: Resend ile gönderildi — " + subject)
