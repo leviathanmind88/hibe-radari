@@ -1,3 +1,6 @@
+city-src/node_modules
+app-src/node_modules
+docs/data/
+state/
 __pycache__/
 *.pyc
-city-src/node_modules
