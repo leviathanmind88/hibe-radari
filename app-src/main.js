@@ -26,7 +26,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const toast = (t, bad) => { const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2800); };
 
 // ---------------------------------------------------------------- sabitler
-const COL = { HORIZON: '#12805c', ERC: '#12805c', ERASMUS: '#6a8f00', ESC: '#c2620a', DIGITAL: '#0b6bcb', CASCADE: '#667085', KA: '#c4320a', ABILAN: '#b54708' };
+const COL = { HORIZON: '#12805c', ERC: '#12805c', ERASMUS: '#6a8f00', ESC: '#c2620a', DIGITAL: '#0b6bcb', CASCADE: '#667085', KA: '#c4320a', ABILAN: '#b54708', IZKA: '#c4320a', ABGOV: '#1d4ed8', CFCU: '#344054', NEXTMED: '#0e7490', EUROPEAID: '#1d4ed8' };
 const colOf = it => COL[it.prog] || (it.tr === 'hayir' ? '#98a2b3' : '#6941c6');
 const TRL = { evet: 'Türkiye katılıyor', kismen: 'Türkiye kısmen katılıyor', kontrol: 'Türkiye uygunluğunu kontrol edin', hayir: 'Türkiye katılmıyor' };
 const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir', 'ok'], kontrol: ['Uygunluğu kontrol edin', 'warn'], hayir: ['İBB için uygun değil', 'no'] };
@@ -112,7 +112,7 @@ function savePrefs() {
     if (error) toast('Ayarlar kaydedilemedi: ' + error.message, true);
   }, 400);
 }
-function snapshotOf(it) { return it ? { title: it.title, deadline: it.deadline, url: it.url, programme: it.org || it.programme, code: it.code, prog: it.prog } : {}; }
+function snapshotOf(it) { return it ? { title: it.title, deadline: it.deadline, url: it.url, programme: srcName(it), code: it.code, prog: it.prog } : {}; }
 const pending = new Map();
 function saveTrack(id, patch, immediate) {
   const cur = TRACKS.get(id) || { call_id: id, user_id: USER.id, decision: null, stage: null, dept: null, note: null, data: {}, snapshot: {} };
@@ -140,7 +140,8 @@ function verdictOf(it) {
   if (v.v === 'aday' && n != null && n < 21) return { ...v, v: 'ortak', why: [...v.why.filter(w => !w.startsWith('Sonuç')), `Sonuç: puan başvuru sahipliğine yetiyor ama son tarihe ${n} gün var; koordinatörlük hazırlığına süre yetmez → ortak olun.`], role: v.role || 'Uygulayıcı / pilot alan ortağı' };
   return v;
 }
-const blkKey = it => it.org || it.programme;
+const srcName = it => it.org || it.source || it.programme;   // ilanı yayımlayan kurum
+const blkKey = srcName;
 function profileOk(it) {
   if (PREFS.prof !== 'ibb') return true;
   return it.regionOk !== false && it.fit !== 'hayir' && verdictOf(it).v !== 'hayir' && it.tr !== 'hayir' && it.kind !== 'cascade' && !it.prize;
@@ -148,7 +149,7 @@ function profileOk(it) {
 const isOpen = it => !it.deadline || it.deadline >= TODAY_S;
 const NEW_FROM = ymd(new Date(TODAY.getTime() - 6 * 864e5));   // yeni = son 7 günde radara giren
 const isNew = it => String(it.firstSeen || '') >= NEW_FROM;
-const blocked = it => (PREFS.blocked || []).includes(blkKey(it));
+const blocked = it => { const b = PREFS.blocked || []; return b.includes(srcName(it)) || b.includes(it.org || it.programme); };
 function matchQ(it, q) {
   if (!q) return true;
   const h = [it.title, it.code, it.call, it.callTitle, it.programme, it.org, it.region, (it.tags || []).join(' '), it.summary].join(' ').toLocaleLowerCase('tr');
@@ -250,7 +251,7 @@ function renderPano() {
       ${ev.length ? `<ul class="list">${ev.slice(0, 8).map(e => `<li data-open="${esc(e.id)}"><span class="dl ${days(e.d) <= 7 ? 'red' : ''}"><b>${esc(fmtS(e.d))}</b><small>${esc(left(days(e.d)))}</small></span><div><b>${esc(e.title)}</b><small>${esc(e.k)}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Takibinizde yaklaşan tarih yok. Bir çağrıda “Başvuru sahibi” ya da “Ortak” dediğinizde burada görünür.</p>'}
     </section>
     <section class="card"><div class="card-h"><h2>${news.length ? 'Son 7 günde eklenen çağrılar' : 'Son tarihi yaklaşan uygun çağrılar'}</h2><a href="#/cagrilar">Tümü →</a></div>
-      ${(news.length ? news : soonPend).length ? `<ul class="list">${(news.length ? news : soonPend).slice().sort((a, b) => String(a.deadline || '9').localeCompare(b.deadline || '9')).slice(0, 8).map(it => `<li data-open="${esc(it.id)}">${dlCell(it.deadline)}<div><b>${progDot(it)}${esc(it.title)}</b><small>${esc(it.org || it.programme)}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Şu an öne çıkan çağrı yok.</p>'}
+      ${(news.length ? news : soonPend).length ? `<ul class="list">${(news.length ? news : soonPend).slice().sort((a, b) => String(a.deadline || '9').localeCompare(b.deadline || '9')).slice(0, 8).map(it => `<li data-open="${esc(it.id)}">${dlCell(it.deadline)}<div><b>${progDot(it)}${esc(it.title)}</b><small>${esc(srcName(it))}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Şu an öne çıkan çağrı yok.</p>'}
     </section>
   </div>`;
   $$('#main [data-open]').forEach(li => li.onclick = () => openDrawer(li.dataset.open));
@@ -270,7 +271,7 @@ function callItems() {
     if (CALLSET === 'bekleyen' && t && (t.decision || t.stage)) return false;
     if (CALLSET === 'gecilen' && !(t && t.decision === 'gec')) return false;
     if (FILTER.src && it.src !== FILTER.src) return false;
-    if (FILTER.prog && it.programme !== FILTER.prog) return false;
+    if (FILTER.prog && srcName(it) !== FILTER.prog && it.programme !== FILTER.prog) return false;
     if (!FILTER.soon && it.status === 'forthcoming') return false;
     return matchQ(it, q);
   });
@@ -288,7 +289,7 @@ function buildRows(items) {
     if (r.type === 'g' && its.length === 1) { r.type = 'i'; r.id = its[0].id; }
     const a = its[0];
     r.title = r.type === 'g' ? (a.callTitle || a.call) : a.title;
-    r.sub = r.type === 'g' ? `${a.programme} · ${a.call} · ${its.length} konu` : [a.org || a.programme, a.code].filter(Boolean).join(' · ');
+    r.sub = r.type === 'g' ? `${a.programme} · ${a.call} · ${its.length} konu` : [srcName(a), a.code].filter(Boolean).join(' · ');
     r.start = its.map(i => i.start).filter(Boolean).sort()[0] || null;
     r.deadline = its.map(i => i.deadline).filter(Boolean).sort()[0] || null;
     r.soon = its.every(i => i.status === 'forthcoming');
@@ -303,7 +304,7 @@ function buildRows(items) {
 }
 let ROWS = [];
 function renderCalls() {
-  const progs = [...new Set(ITEMS.map(i => i.programme).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const progs = [...new Set(ITEMS.map(i => i.src === 'eu' ? i.programme : srcName(i)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
   const cnt = k => { const keep = CALLSET; CALLSET = k; const n = callItems().length; CALLSET = keep; return n; };
   $('#main').innerHTML = `
   <div class="phead"><div><h1>Çağrılar</h1><p class="muted">${PREFS.prof === 'ibb' ? 'Yalnızca İBB’nin başvurabileceği ya da ortak olabileceği çağrılar' : 'Tüm açık çağrılar'}</p></div>
@@ -311,7 +312,7 @@ function renderCalls() {
   <div class="tabs">${[['bekleyen', 'Karar bekleyen'], ['gecilen', 'Geçilenler'], ['tum', 'Tümü'], ...(PREFS.prof === 'ibb' ? [['elenen', 'Elenenler']] : [])].map(([k, l]) => `<button data-set="${k}" class="${CALLSET === k ? 'on' : ''}">${l} <span>${cnt(k)}</span></button>`).join('')}</div>
   <div class="filters card">
     <input type="search" id="fq" placeholder="Ara: başlık, kod, program…" value="${esc(FILTER.q)}" aria-label="Ara">
-    <select id="fsrc" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="eu" ${FILTER.src === 'eu' ? 'selected' : ''}>AB fon portalı</option><option value="abilan" ${FILTER.src === 'abilan' ? 'selected' : ''}>Türkiye ilanları</option></select>
+    <select id="fsrc" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="eu" ${FILTER.src === 'eu' ? 'selected' : ''}>AB fon portalı</option><option value="resmi" ${FILTER.src === 'resmi' ? 'selected' : ''}>Kurum siteleri (İZKA, AB Başkanlığı, CFCU)</option><option value="abilan" ${FILTER.src === 'abilan' ? 'selected' : ''}>Türkiye ilan derleyicisi (ab-ilan)</option></select>
     <select id="fprog" aria-label="Program"><option value="">Tüm programlar</option>${progs.map(p => `<option ${FILTER.prog === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
     <select id="fsort" aria-label="Sıralama"><option value="dl">Son tarihe göre</option><option value="new" ${FILTER.sort === 'new' ? 'selected' : ''}>Yeni eklenen önce</option></select>
     <label class="chk"><input type="checkbox" id="fgroup" ${FILTER.group ? 'checked' : ''}> Konuları çağrıda topla</label>
@@ -445,7 +446,7 @@ function stepper(id) {
 function summaryHtml(a) {
   const fit = FIT[a.fit || 'kontrol'] || FIT.kontrol;
   return `
-  <div class="pills"><span class="pill ${fit[1]}">${fit[0]}</span><span class="pill">${esc(a.org || a.programme)}</span>${a.code ? `<span class="pill">${esc(a.code)}</span>` : ''}${a.region ? `<span class="pill">Bölge: ${esc(a.region)}</span>` : ''}<span class="pill ${a.tr === 'evet' ? '' : 'warn'}">${esc(TRL[a.tr] || '')}</span>${(a.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>
+  <div class="pills"><span class="pill ${fit[1]}">${fit[0]}</span><span class="pill">${esc(srcName(a))}</span>${a.code ? `<span class="pill">${esc(a.code)}</span>` : ''}${a.region ? `<span class="pill">Bölge: ${esc(a.region)}</span>` : ''}<span class="pill ${a.tr === 'evet' ? '' : 'warn'}">${esc(TRL[a.tr] || '')}</span>${(a.tags || []).map(t => `<span class="pill">${esc(t)}</span>`).join('')}</div>
   ${a.fitWhy ? `<p class="muted small">${esc(a.fitWhy)}</p>` : ''}
   <div class="facts">
     <div><span>Son başvuru</span><b>${esc(fmt(a.deadline))}</b>${a.deadlines && a.deadlines.length > 1 ? `<small>Diğer: ${a.deadlines.slice(1).map(fmt).map(esc).join(', ')}</small>` : ''}</div>
@@ -457,7 +458,7 @@ function summaryHtml(a) {
   </div>
   ${(a.brief || []).length ? `<div class="box"><h4>Kısa bilgi</h4><ul>${a.brief.map(l => { const k = l.indexOf(':'); return k > 0 && k < 22 ? `<li><b>${esc(l.slice(0, k))}:</b>${esc(l.slice(k + 1))}</li>` : `<li>${esc(l)}</li>`; }).join('')}</ul></div>` : ''}
   ${a.summary ? `<div class="box"><h4>Çağrı metninden</h4><p>${esc(a.summary)}</p></div>` : ''}
-  <div class="links">${okUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${a.src === 'eu' ? 'AB portalında aç ↗' : 'İlanı aç ↗'}</a>` : ''}${okUrl(a.official) ? `<a class="btn" href="${esc(a.official)}" target="_blank" rel="noopener noreferrer">Resmi kaynak ↗</a>` : ''}
+  <div class="links">${okUrl(a.url) ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${a.src === 'eu' ? 'AB portalında aç ↗' : a.src === 'resmi' ? 'Kurumun sayfasında aç ↗' : 'İlanı aç ↗'}</a>` : ''}${okUrl(a.official) ? `<a class="btn" href="${esc(a.official)}" target="_blank" rel="noopener noreferrer">Resmi kaynak ↗</a>` : ''}
     <button class="btn ghost" data-block="${esc(blkKey(a))}">Bu kaynağı hiç gösterme</button></div>`;
 }
 function editorHtml(a) {
@@ -561,7 +562,7 @@ async function partnersFor(a) {
 // ---------------------------------------------------------------- TAKİBİM
 function renderTrack() {
   const all = [...TRACKS.values()].filter(t => t.stage && t.decision !== 'gec');
-  const info = t => { const it = ITEMS.find(i => i.id === t.call_id); return { it, title: it ? it.title : t.snapshot.title || t.call_id, dl: it ? it.deadline : t.snapshot.deadline, sub: it ? [it.org || it.programme, it.code].filter(Boolean).join(' · ') : [t.snapshot.programme, t.snapshot.code].filter(Boolean).join(' · ') }; };
+  const info = t => { const it = ITEMS.find(i => i.id === t.call_id); return { it, title: it ? it.title : t.snapshot.title || t.call_id, dl: it ? it.deadline : t.snapshot.deadline, sub: it ? [srcName(it), it.code].filter(Boolean).join(' · ') : [t.snapshot.programme, t.snapshot.code].filter(Boolean).join(' · ') }; };
   const col = (k, l) => { const L = all.filter(t => t.stage === k).sort((a, b) => String(info(a).dl || '9').localeCompare(info(b).dl || '9'));
     return `<section class="kcol"><h2>${l} <span>${L.length}</span></h2>${L.map(t => { const f = info(t), n = days(f.dl), ck = CHECK.filter(([k]) => ((t.data || {}).check || {})[k]).length;
       return `<button class="kcard" data-open="${esc(t.call_id)}"><span class="tag ${t.decision === 'basvur' ? 'green' : 'amber'}">${esc(DEC[t.decision] || 'Takipte')}</span><b>${esc(f.title)}</b><small>${esc(f.sub)}</small>

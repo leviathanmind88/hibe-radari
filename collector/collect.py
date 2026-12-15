@@ -20,6 +20,8 @@ import html
 import json
 import os
 import re
+import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -154,18 +156,51 @@ def say(msg: str) -> None:
 
 # ---------------------------------------------------------------- HTTP
 
-def http(url: str, data: bytes | None = None, ctype: str | None = None, tries: int = 3) -> bytes:
-    h = {"User-Agent": UA, "Accept": "application/json"}
+_SSL: dict[str, ssl.SSLContext] = {}
+
+
+def aia_context(host: str) -> ssl.SSLContext:
+    """Bazı kamu siteleri (cfcu.gov.tr gibi) ara sertifikayı göndermiyor; tarayıcılar bunu sertifikadaki
+    AIA adresinden tamamlar. Burada da aynısı yapılır. Doğrulama kapanmaz: kısmi zincir kapalı olduğundan
+    indirilen ara sertifika sistemdeki bir köke zincirlenmek zorunda."""
+    if host not in _SSL:
+        pem = ssl.get_server_certificate((host, 443), timeout=30)
+        out = subprocess.run(["openssl", "x509", "-noout", "-ext", "authorityInfoAccess"],
+                             input=pem.encode(), capture_output=True, timeout=30).stdout.decode()
+        m = re.search(r"CA Issuers - URI:(\S+)", out)
+        if not m:
+            raise ssl.SSLError(f"{host}: AIA adresi yok")
+        raw = urllib.request.urlopen(urllib.request.Request(m.group(1), headers={"User-Agent": UA}), timeout=30).read()
+        inter = raw.decode() if b"-----BEGIN" in raw else ssl.DER_cert_to_PEM_cert(raw)
+        c = ssl.create_default_context()
+        c.verify_flags &= ~getattr(ssl, "VERIFY_X509_PARTIAL_CHAIN", 0)
+        c.load_verify_locations(cadata=inter)
+        _SSL[host] = c
+    return _SSL[host]
+
+
+def http(url: str, data: bytes | None = None, ctype: str | None = None, tries: int = 3, accept: str = "application/json") -> bytes:
+    h = {"User-Agent": UA, "Accept": accept}
     if ctype:
         h["Content-Type"] = ctype
+    host = urllib.parse.urlparse(url).hostname or ""
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=60,
+                                        context=_SSL.get(host)) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (404, 400):
+            if e.code in (404, 400, 403):
                 raise
             err = e
+        except urllib.error.URLError as e:
+            err = e
+            if isinstance(e.reason, ssl.SSLCertVerificationError) and host not in _SSL:
+                try:
+                    aia_context(host)
+                    continue
+                except Exception as e2:  # noqa: BLE001
+                    err = e2
         except Exception as e:  # noqa: BLE001
             err = e
         time.sleep(2 + 3 * i)
@@ -279,7 +314,7 @@ def collect_eu(store: dict, stats: dict) -> None:
     details_budget = 600  # tek çalıştırmada en fazla bu kadar yeni konu için ayrıntı çek
     ed_budget = 700       # editör sürümü değişince yeniden işlenecek eski kayıt sayısı
 
-    for types, kind in ((["1"], "topic"), (["8"], "cascade")):
+    for types, kind in ((["1"], "topic"), (["8"], "cascade"), (["2"], "external")):
         results = sedia_search(types)
         stats[f"eu_{kind}_raw"] = len(results)
         for r in results:
@@ -291,6 +326,28 @@ def collect_eu(store: dict, stats: dict) -> None:
             deadlines = sorted({d[:10] for d in md.get("deadlineDate") or [] if d[:10] >= TODAY_S})
             if not deadlines:
                 continue  # süresi geçmiş ama "açık" görünen kayıtlar
+            if kind == "external":   # EuropeAid (AB dış yardımı): yalnızca Türkiye'ye yönelik çağrılar
+                suffix = ident.rsplit("/", 1)[-1].upper()
+                scope = title + (" " + json.dumps(md, ensure_ascii=False) if suffix == "MULTI" else "")
+                if not (suffix == "TR" or re.search(r"t[üu]rk(iye|ey)|turkiye", scope, re.I)):
+                    continue
+                key = "ea:" + ident
+                alive.add(key)
+                item = eu.get(key) or {
+                    "id": key, "src": "eu", "kind": "external", "title": title, "code": ident, "call": "",
+                    "programme": "AB dış yardımı (EuropeAid)", "prog": "EUROPEAID", "tr": "evet", "prize": False,
+                    "tags": ["Türkiye'ye özel"], "summary": plain(first(md, "description", "") or "", 900), "budget": "",
+                    "partnerSearch": False, "firstSeen": seen.get(key, TODAY_S), "deadlineModel": "", "start": None,
+                    "action": plain(first(md, "contractType", "") or "", 80),
+                    "url": first(md, "url", "") or r.get("url", "")}
+                item.update({"deadline": deadlines[0], "deadlines": deadlines, "status": "open"})
+                apply_editor_eu(item, item["summary"])
+                floor_verdict(item, "AB'nin Türkiye'ye özel çağrısı")
+                if key not in eu:
+                    new += 1
+                eu[key] = item
+                seen.setdefault(key, TODAY_S)
+                continue
             if kind == "topic" and eu_individual(ident, title):
                 excluded += 1
                 continue
@@ -521,6 +578,232 @@ def collect_abilan(store: dict, stats: dict) -> None:
 
 
 
+# ---------------------------------------------------------------- resmi kurum siteleri
+# İlanı yayımlayan kurumun kendi sitesi: İZKA (WordPress API), AB Başkanlığı duyuruları, CFCU duyuruları,
+# Interreg NEXT MED çağrı sayfası. Her çalıştırmada yalnızca yeni duyurular okunur.
+IZKA_API = "https://izka.org.tr/wp-json/wp/v2/posts"
+ABGOV = "https://www.ab.gov.tr/"
+CFCU = "https://www.cfcu.gov.tr"
+NEXTMED = "https://www.interregnextmed.eu/"
+
+PROG_TITLE = re.compile(r"destek program|hibe|teklif çağrı|mali destek|teknik destek|sogep|fizibilite|"
+                        r"grant scheme|grant programme|call for proposals|call for project", re.I)
+NOT_CALL = re.compile(r"sonuç|bilgilendirme|toplantı|değerlendirici|webinar|tamamland|ödül|tören|imza|burs|uzman|"
+                      r"personel|sınav|sıkça sorulan|finansman anlaşma|danışma|results?\b|ceremony|meeting|info ?day|"
+                      r"recruitment|exam|scholarship|contract notice|tender|licen[cs]e|amendment|closed", re.I)
+FIRM_ONLY = re.compile(r"işletme|girişim(ci|ler)|kobi|yatırım|hamle|enhancer|accelerate|üretimde yeşil", re.I)
+EN_PUBLIC = re.compile(r"municipalit|local authorit|local government|local administration|public bod|public authorit|"
+                       r"public institution|regional authorit", re.I)
+
+
+def trl(t: str) -> str:
+    """Türkçe küçük harf (I→ı, İ→i); uzunluk korunur."""
+    return t.replace("I", "ı").replace("İ", "i").lower()
+
+
+def hit(rx: re.Pattern, t: str) -> bool:
+    return bool(rx.search(t) or rx.search(trl(t)))
+
+
+TITLE_NEWS = re.compile(
+    r"(\s+için)?\s*[-–:|,]?\s*(başvuru(lar)?(ı)?\s+(açıldı|başladı|başlıyor|devam ediyor|sürüyor|alınıyor)|"
+    r"ilan edildi|yayımlandı|yayınlandı|açıldı|başladı|sizi bekliyor|bekliyor|duyurusu)\s*[!.]*\s*$")
+
+
+def clean_title(t: str) -> str:
+    """Haber kalıbını başlıktan atar: '… Programı Başvuruları Başladı!' → '… Programı'."""
+    t = re.sub(r"\s+", " ", t).strip().strip('"“”')
+    if t.count('"') % 2:
+        t = t.replace('"', "")
+    for _ in range(2):
+        m = TITLE_NEWS.search(trl(t))
+        if not m or m.start() < 12:
+            break
+        t = t[:m.start()].rstrip(" -–:|,")
+    return t
+
+
+def html_text(h: str) -> str:
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+
+
+def page_links(h: str, rx: str) -> list[tuple[str, str]]:
+    out = []
+    for a, t in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+        m = re.search(rx, a)
+        t = html_text(t)
+        if m and t:
+            out.append((a, t))
+    return list(dict.fromkeys(out))
+
+
+def src_izka(known: set) -> list[dict]:
+    since = (TODAY - dt.timedelta(days=150)).isoformat() + "T00:00:00"
+    qs = urllib.parse.urlencode({"after": since, "per_page": 100, "orderby": "date", "order": "desc",
+                                 "_fields": "id,date,link,title,content"})
+    out = []
+    for p in json.loads(http(f"{IZKA_API}?{qs}")):
+        title = plain(p["title"]["rendered"])
+        if not hit(PROG_TITLE, title) or hit(NOT_CALL, title):
+            continue
+        out.append({"key": f"izka:{p['id']}", "org": "İzmir KA (İZKA)", "prog": "IZKA", "title": title,
+                    "url": p["link"], "date": p["date"][:10], "text": plain(p["content"]["rendered"]),
+                    "official": official_link(p["content"]["rendered"]), "lang": "tr"})
+    return out
+
+
+def src_abgov(known: set) -> list[dict]:
+    out = []
+    h = http(ABGOV + "duyurular_42.html", accept="text/html").decode("utf-8", "ignore")
+    for a, title in page_links(h, r"_(\d+)\.html$"):
+        pid = re.search(r"_(\d+)\.html$", a).group(1)
+        key = f"abgov:{pid}"
+        if key in known or not hit(PROG_TITLE, title) or hit(NOT_CALL, title):
+            continue
+        url = urllib.parse.urljoin(ABGOV, a)
+        try:
+            ph = http(url, accept="text/html").decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            continue
+        i = ph.find('id="printBody"')
+        body = ph[i: i + 20000] if i >= 0 else ""
+        for end in ("<!--/CONTENT", "<!-- /CONTENT", 'id="footer"', 'class="footer'):
+            j = body.find(end)
+            if j > 0:
+                body = body[:j]
+        m = re.search(r"Güncelleme:\s*(\d{2})/(\d{2})/(\d{4})", ph)
+        date = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else TODAY_S
+        out.append({"key": key, "org": "AB Başkanlığı", "prog": "ABGOV", "title": title, "url": url, "date": date,
+                    "text": html_text(body), "official": official_link(body), "lang": "tr"})
+        time.sleep(0.3)
+    return out
+
+
+def src_cfcu(known: set) -> list[dict]:
+    out = []
+    for page in ("/announcements", "/announcements?page=1"):
+        h = http(CFCU + page, accept="text/html").decode("utf-8", "ignore")
+        for a, title in page_links(h, r"^/announcement/(\d+)$"):
+            key = "cfcu:" + a.rsplit("/", 1)[1]
+            if key in known or not hit(PROG_TITLE, title) or hit(NOT_CALL, title):
+                continue
+            try:
+                ph = http(CFCU + a, accept="text/html").decode("utf-8", "ignore")
+            except Exception:  # noqa: BLE001
+                continue
+            i = ph.find("field-name-body")
+            body = ph[i: i + 20000] if i >= 0 else ph
+            m = re.search(r"(\d{2})[./](\d{2})[./](\d{4})", html_text(ph[:i] if i > 0 else ""))
+            date = f"{m.group(3)}-{m.group(2)}-{m.group(1)}" if m else TODAY_S
+            out.append({"key": key, "org": "CFCU (Merkezi Finans ve İhale Birimi)", "prog": "CFCU", "title": title,
+                        "url": CFCU + a, "date": date if date <= TODAY_S else TODAY_S, "text": html_text(body),
+                        "official": "", "lang": "en"})
+            time.sleep(0.3)
+    return out
+
+
+def src_nextmed(known: set) -> list[dict]:
+    """İzmir, Interreg NEXT MED programının uygun bölgesinde. Menüde 'CLOSED' yazmayan çağrı sayfası açılırsa alınır."""
+    out = []
+    h = http(NEXTMED, accept="text/html").decode("utf-8", "ignore")
+    for a, title in page_links(h, r"/apply-for-funding/[^/]+/?$"):
+        if re.search(r"closed", title, re.I):
+            continue
+        key = "nextmed:" + a.rstrip("/").rsplit("/", 1)[1]
+        try:
+            text = html_text(http(a, accept="text/html").decode("utf-8", "ignore"))
+        except Exception:  # noqa: BLE001
+            continue
+        k = text.find(title[:30])
+        out.append({"key": key, "org": "Interreg NEXT MED", "prog": "NEXTMED", "title": "Interreg NEXT MED – " + title,
+                    "url": a, "date": TODAY_S, "text": text[k if k > 0 else 0:][:8000], "official": "", "lang": "en",
+                    "fit": ("evet", "Program kamu kurumlarına ve yerel yönetimlere açık; İzmir uygun bölgede")})
+    return out
+
+
+def floor_verdict(item: dict, label: str) -> None:
+    """Uygunluğu belirsiz (kontrol) resmi çağrılar metin puanı yüzünden gizlenmesin; ortak olarak gösterilir."""
+    v = item.get("verdict") or {}
+    if item.get("fit") != "hayir" and item.get("regionOk") is not False and v.get("v") == "hayir":
+        why = [w for w in v.get("why", []) if not w.startswith("Sonuç")]
+        item["verdict"] = {"v": "ortak", "score": v.get("score", 0), "role": "Ortak / paydaş kurum",
+                           "why": why + [f"Sonuç: {label}; uygunluğu rehberden kontrol edip karar verin."]}
+
+
+def official_item(e: dict, seen: dict) -> dict | None:
+    title, text = e["title"], e["text"]
+    prof = abilan_profile(title, text, set())
+    if e["prog"] == "IZKA":
+        prof.update({"org": e["org"], "region": "İzmir", "regionOk": True})
+        if prof["fit"] == "hayir" and prof["fitWhy"].startswith("İlanda belediye ya da kamu kurumu ne"):
+            prof["fit"], prof["fitWhy"] = "kontrol", "İZKA çağrısı: başvuru sahiplerini rehberden kontrol edin"
+    if e["lang"] == "en":
+        pub = EN_PUBLIC.search(text)
+        prof.update({"tags": ["Kamu / yerel yönetim"] if pub else [], "region": prof.get("region") or "Türkiye",
+                     "regionOk": True, "fit": "evet" if pub else "kontrol",
+                     "fitWhy": "Duyuru kamu kurumlarını / yerel yönetimleri anıyor" if pub
+                     else "Duyuruda başvuru sahipleri yazmıyor; rehberi kontrol edin"})
+    if e.get("fit"):
+        prof["fit"], prof["fitWhy"] = e["fit"]
+    if hit(FIRM_ONLY, title) and not re.search(r"belediye|kamu kurum|yerel yönetim|municipal|local authorit", text, re.I):
+        prof["fit"], prof["fitWhy"] = "hayir", "Başlığa göre işletmelere / girişimcilere yönelik program"
+    deadline = find_deadline(text)
+    if deadline and deadline < TODAY_S:
+        return None
+    if not deadline and e["date"] < (TODAY - dt.timedelta(days=60)).isoformat():
+        return None
+    money = [m.group(1).strip() for m in MONEY_RE.finditer(text)][:2]
+    it = {
+        "id": e["key"], "src": "resmi", "kind": "post", "title": clean_title(title), "rawTitle": title, "code": "",
+        "call": "", "programme": e["org"], "prog": e["prog"], "start": e["date"], "deadline": deadline,
+        "deadlines": [deadline] if deadline else [], "deadlineModel": "", "status": "open", "action": "",
+        "url": e["url"], "official": e.get("official") or "", "tr": "evet", "prize": False,
+        "tags": prof["tags"] + ([] if deadline else ["Tarih belirsiz"]), "summary": text[:900],
+        "budget": " / ".join(dict.fromkeys(money)), "partnerSearch": False, "firstSeen": seen.get(e["key"], TODAY_S),
+        "region": prof["region"], "regionOk": prof["regionOk"], "org": e["org"],
+        "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
+    }
+    it["source"] = editor.source_name(it)
+    it["brief"], it["verdict"] = editor.ab(it, text)
+    floor_verdict(it, f"{e['org']} tarafından duyurulan çağrı")
+    return it
+
+
+OFFICIAL_SOURCES = (("izka", src_izka), ("abgov", src_abgov), ("cfcu", src_cfcu), ("nextmed", src_nextmed))
+
+
+def collect_official(store: dict, stats: dict, errors: dict) -> None:
+    off = store.setdefault("resmi", {})
+    seen = store.setdefault("seen", {})
+    for name, fn in OFFICIAL_SOURCES:
+        known = {k for k in seen if k.startswith(name + ":")}
+        try:
+            t = time.time()
+            got = fn(known)
+            new = 0
+            for e in got:
+                if e["key"] in known and e["key"] not in off and name != "izka":
+                    continue
+                it = official_item(e, seen)
+                seen.setdefault(e["key"], TODAY_S)
+                if it:
+                    if e["key"] not in off:
+                        new += 1
+                    off[e["key"]] = it
+            stats[f"{name}_new"] = new
+            say(f"{name}: tamam ({time.time() - t:.0f} sn, {len(got)} çağrı duyurusu, {new} yeni)")
+        except Exception as e:  # noqa: BLE001
+            errors[name] = f"{type(e).__name__}: {e}"[:300]
+            say(f"{name}: HATA {errors[name]}")
+    for key, it in list(off.items()):
+        if it["deadline"] and it["deadline"] < TODAY_S:
+            del off[key]
+        elif not it["deadline"] and (it.get("start") or TODAY_S) < (TODAY - dt.timedelta(days=60)).isoformat():
+            del off[key]
+    stats["resmi_open"] = len(off)
+
+
 # ---------------------------------------------------------------- İBB uygunluğu
 # 26 kalkınma ajansı: (eşleşme deseni, ad, bölge). Sadece İZKA İzmir'i kapsar.
 AGENCIES = [
@@ -648,6 +931,10 @@ def eu_fit(it: dict) -> tuple[str, str]:
         return "hayir", "Bu konu Komisyon tarafından iptal edildi"
     if it.get("kind") == "cascade":
         return "kontrol", "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin"
+    if it.get("kind") == "external":
+        if re.search(r"twinning", it.get("title", "") + " " + (it.get("action") or ""), re.I):
+            return "hayir", "Eşleştirme (Twinning): AB üye devletlerinin kamu idareleri başvurur"
+        return "kontrol", "AB'nin Türkiye'ye özel teklif çağrısı; uygun başvuru sahiplerini rehberden kontrol edin"
     if "EIC" in code and "ACCELERATOR" in code:
         return "hayir", "Tek bir KOBİ'nin başvurduğu destek"
     if code.startswith("ERASMUS-JMO"):
@@ -717,6 +1004,7 @@ def main() -> int:
             errors[name] = f"{type(e).__name__}: {e}"[:300]
             say(f"{name}: HATA {errors[name]}")
 
+    collect_official(store, stats, errors)
     for it in store.get("eu", {}).values():
         it["fit"], it["fitWhy"] = eu_fit(it)
         it.setdefault("region", "")
@@ -738,7 +1026,17 @@ def main() -> int:
             if off:
                 seen_off[off] = it
     abil = [it for it in store.get("abilan", {}).values() if not it.get("dupOf")]
-    items = list(store.get("eu", {}).values()) + abil
+    for it in abil:   # haber kalıbını başlıktan at ("… Başvuruları Başladı!")
+        it.setdefault("rawTitle", it["title"])
+        it["title"] = clean_title(it["rawTitle"])
+    resmi = list(store.get("resmi", {}).values())
+    # aynı çağrı hem ab-ilan'da hem kurumun kendi sitesinde varsa kurumunki kalır
+    rnorm = [set(re.findall(r"\w{4,}", trl(r["title"]))) for r in resmi]
+    def dup_of_official(it: dict) -> bool:
+        w = set(re.findall(r"\w{4,}", trl(it["title"])))
+        return bool(w) and any(len(w & r) / max(1, len(w | r)) >= 0.6 for r in rnorm)
+    abil = [it for it in abil if not dup_of_official(it)]
+    items = list(store.get("eu", {}).values()) + abil + resmi
     try:
         t = time.time()
         ps = partners.update(store, items, OUT_PARTNERS, lambda u: http(u, tries=2), say, TODAY_S)
