@@ -230,6 +230,7 @@ const decTag = id => { const t = T(id); if (!t) return ''; if (t.decision === 'g
 
 // ---------------------------------------------------------------- PANO
 function renderPano() {
+  setTimeout(renderPushNudge, 0);
   const rel = relevant();
   const pend = rel.filter(it => !T(it.id) || (!T(it.id).decision && !T(it.id).stage));
   const news = pend.filter(isNew);
@@ -248,7 +249,7 @@ function renderPano() {
   const importBanner = oldLocal() && !PREFS.imported ? `<div class="banner"><div><b>Bu tarayıcıda eski kayıtlarınız var.</b> ${oldLocalSummary()} — tek tıkla hesabınıza aktarabilirsiniz.</div><div class="row"><button class="btn pri" id="doImport">İçe aktar</button><button class="btn" id="skipImport">Gerek yok</button></div></div>` : '';
   const byStage = STAGES.map(([k, l]) => [k, l, active.filter(t => t.stage === k).length]).filter(x => x[0] !== 'sonuc');
   $('#main').innerHTML = `
-  ${importBanner}
+  ${importBanner}<div id="pushNudge"></div>
   <div class="phead"><div><h1>Ana sayfa</h1><p class="muted">${PREFS.prof === 'ibb' ? 'Belediye profiline göre süzülmüş çağrılar' : 'Tüm açık çağrılar'} · ${esc(fmt(TODAY_S))}</p></div>
     <div class="row"><a class="btn pri" href="#/cagrilar">Çağrılara git</a></div></div>
   <div class="kpis">
@@ -708,6 +709,16 @@ const b64uBytes = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') 
 const sameKey = (sub, key) => { try { const a = new Uint8Array(sub.options.applicationServerKey), b = b64uBytes(key); return a.length === b.length && a.every((x, i) => x === b[i]); } catch (_) { return true; } };
 const deviceName = () => { const u = navigator.userAgent; return (/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || isIOS ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Cihaz') + (/Edg\//.test(u) ? ' · Edge' : /Chrome\//.test(u) && !/iPhone|iPad/.test(u) ? ' · Chrome' : /Firefox\//.test(u) ? ' · Firefox' : ''); };
 
+// Telefonda uygulama olarak açıldıysa ve bildirim kapalıysa Ana sayfanın üstünde tek dokunuşla açma
+async function renderPushNudge() {
+  const el = $('#pushNudge'); if (!el) return;
+  if (!pushSupported() || !(isStandalone() || isIOS) || Notification.permission === 'denied' || !(META && META.vapidPublic)) { el.innerHTML = ''; return; }
+  let sub = null;
+  try { sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); } catch (_) { /* yok */ }
+  if (sub && Notification.permission === 'granted' && sameKey(sub, META.vapidPublic)) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="banner"><div><b>Telefon bildirimleri kapalı.</b> Yeni uygun çağrı çıktığında sabah bildirim almak için açın.</div><button class="btn pri" id="pushOn">Bildirimleri aç</button></div>';
+  $('#pushOn').onclick = async () => { await enablePush(); renderPushNudge(); };
+}
 async function renderPushBox() {
   const box = $('#pushBox'); if (!box) return;
   const key = META && META.vapidPublic;
