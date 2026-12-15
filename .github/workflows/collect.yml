@@ -37,6 +37,10 @@ jobs:
         env:
           SUPABASE_URL: https://mflnnubafrqiiwyrazom.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SEND_DIGEST: ${{ github.event_name != 'push' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_USER_ID: 48a75145-e9e7-463f-865e-4fc83bbae5a1
         run: python collector/collect.py
 
   deploy:

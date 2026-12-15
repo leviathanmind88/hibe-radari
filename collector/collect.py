@@ -30,6 +30,7 @@ import uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import partners  # noqa: E402
 import editor  # noqa: E402
+import digest  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.path.join(ROOT, "state", "store.json")
@@ -764,6 +765,11 @@ def main() -> int:
         if os.path.exists(OUT_PARTNERS):
             sb_put("partners", json.load(open(OUT_PARTNERS, encoding="utf-8")))
         say("supabase: veriler yazıldı")
+        if os.environ.get("SEND_DIGEST") == "true":
+            try:
+                digest.send(items, sb_req, TODAY, say)
+            except Exception as e:  # noqa: BLE001
+                say(f"e-posta: HATA {type(e).__name__}: {str(e)[:200]}")
     return 1 if "eu" in errors and "abilan" in errors else 0
 
 
