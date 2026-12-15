@@ -1,0 +1,22 @@
+name: Supabase kontrol (geçici)
+on: workflow_dispatch
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      U: https://mflnnubafrqiiwyrazom.supabase.co
+      PK: sb_publishable_MmddnQH4xlFoiqVL-0j5jA_J-JSJh3j
+      SK: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Kontroller
+        run: |
+          echo "gizli anahtar uzunluğu: ${#SK}  önek: ${SK:0:10}"
+          for t in docs tracks prefs; do
+            echo "== dışarıdan okuma ($t):"; curl -s -o /tmp/o -w "%{http_code} " "$U/rest/v1/$t?select=*&limit=1" -H "apikey: $PK"; head -c 160 /tmp/o; echo
+          done
+          echo "== dışarıdan kayıt denemesi:"; curl -s -o /tmp/o -w "%{http_code} " -X POST "$U/auth/v1/signup" -H "apikey: $PK" -H "Content-Type: application/json" -d '{"email":"kayit-testi-hr@example.com","password":"Xx-deneme-998877"}'; head -c 200 /tmp/o; echo
+          echo "== gizli anahtarla yazma:"; curl -s -o /tmp/o -w "%{http_code} " -X POST "$U/rest/v1/docs" -H "apikey: $SK" -H "Content-Type: application/json" -H "Prefer: resolution=merge-duplicates" -d '{"key":"healthcheck","data":{"ok":true}}'; head -c 200 /tmp/o; echo
+          echo "== gizli anahtarla okuma:"; curl -s -o /tmp/o -w "%{http_code} " "$U/rest/v1/docs?key=eq.healthcheck&select=key" -H "apikey: $SK"; head -c 200 /tmp/o; echo
+          echo "== dışarıdan yazma denemesi:"; curl -s -o /tmp/o -w "%{http_code} " -X POST "$U/rest/v1/docs" -H "apikey: $PK" -H "Content-Type: application/json" -d '{"key":"saldiri","data":{}}'; head -c 200 /tmp/o; echo
+          echo "== temizlik:"; curl -s -o /dev/null -w "%{http_code}\n" -X DELETE "$U/rest/v1/docs?key=eq.healthcheck" -H "apikey: $SK"
