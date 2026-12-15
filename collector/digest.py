@@ -1,6 +1,6 @@
-"""Sabah e-postası: yeni uygun çağrılar, takipte yaklaşan tarihler, iç tarihler.
+"""Sabah e-postası: bugün eklenen uygun çağrılar, takipte yaklaşan tarihler, iç tarihler.
 
-Gmail uygulama şifresiyle gönderilir (GMAIL_USER, GMAIL_APP_PASSWORD depo sırları).
+Resend ile gönderilir (RESEND_API_KEY, DIGEST_TO depo sırları). Resend ayarlı değilse geçici olarak Gmail.
 Notların içeriği e-postaya konmaz; yalnızca başlık ve tarih.
 """
 from __future__ import annotations
@@ -11,7 +11,9 @@ import json
 import os
 import smtplib
 import ssl
+import urllib.error
 import urllib.parse
+import urllib.request
 from email.message import EmailMessage
 
 SITE = "https://leviathanmind88.github.io/hibe-radari/"
@@ -80,6 +82,8 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
     parts = []
     if new:
         parts.append(f"{len(new)} yeni çağrı")
+    week_from = (today - dt.timedelta(days=6)).isoformat()
+    week_n = sum(1 for it in items if (it.get("firstSeen") or "") >= week_from and relevant(it, today_s, blocked) and it["id"] not in tracked)
     if soon:
         parts.append(f"{len(soon)} yaklaşan son tarih")
     if due:
@@ -112,18 +116,18 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
     html_body = f"""<!doctype html><html><body style="margin:0;background:#f5f6f8;font-family:Segoe UI,Arial,sans-serif">
 <div style="max-width:620px;margin:0 auto;padding:24px 16px">
 <div style="background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:22px 24px">
-<div style="font-size:13px;color:#667085">AB Hibe Projeleri · İzmir Büyükşehir Belediyesi</div>
+<div style="font-size:13px;color:#667085">AB Hibe Projeleri</div>
 <h1 style="font-size:20px;margin:4px 0 2px;color:#101828">Günaydın, {e(fmt(today_s))} özeti</h1>
-<p style="margin:0;color:#667085;font-size:14px">Karar bekleyen uygun çağrı: <b style="color:#101828">{open_n}</b></p>
-{section("Yeni gelen uygun çağrılar", new_rows, "Dünden beri yeni uygun çağrı yok.")}
+<p style="margin:0;color:#667085;font-size:14px">Karar bekleyen uygun çağrı: <b style="color:#101828">{open_n}</b> · son 7 günde eklenen: <b style="color:#101828">{week_n}</b></p>
+{section("Bugün eklenen uygun çağrılar", new_rows, "Bugün yeni uygun çağrı eklenmedi.")}
 {section("Takibinizde 14 gün içinde kapananlar", soon_rows, "Takibinizde yakın son tarih yok.")}
 {section("Önümüzdeki 7 gündeki iç tarihleriniz", due_rows, "Yaklaşan iç tarih yok.")}
 <p style="margin:24px 0 0"><a href="{SITE}" style="display:inline-block;background:#0b5cad;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:8px">Paneli aç</a></p>
 </div>
-<p style="font-size:12px;color:#98a2b3;text-align:center;margin-top:14px">Bu e-posta her sabahki otomatik taramadan sonra gönderilir. Notlarınızın içeriği e-postaya eklenmez.</p>
+<p style="font-size:12px;color:#98a2b3;text-align:center;margin-top:14px">Bu e-posta her sabahki otomatik taramadan sonra gönderilir. “Yeni” sitede de aynı anlama gelir: son 7 günde eklenen. Notlarınızın içeriği e-postaya eklenmez.</p>
 </div></body></html>"""
 
-    txt = [subject, "", f"Karar bekleyen uygun çağrı: {open_n}", "", "YENİ GELEN UYGUN ÇAĞRILAR"]
+    txt = [subject, "", f"Karar bekleyen uygun çağrı: {open_n} · son 7 günde eklenen: {week_n}", "", "BUGÜN EKLENEN UYGUN ÇAĞRILAR"]
     txt += [f"- {it['title']} (son tarih {fmt(it.get('deadline'))})" for it in new[:15]] or ["- yok"]
     txt += ["", "TAKİBİNİZDE 14 GÜN İÇİNDE KAPANANLAR"] + ([f"- {fmt(d)} ({left(n)}): {t} [{st}]" for d, t, st, n in soon] or ["- yok"])
     txt += ["", "ÖNÜMÜZDEKİ 7 GÜNDEKİ İÇ TARİHLER"] + ([f"- {fmt(d)} ({left(n)}): {note} — {t}" for d, t, note, n in due] or ["- yok"])
@@ -132,8 +136,11 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
 
 
 def send(items: list, sb_req, today: dt.date, say) -> None:
-    user, pw, uid = os.environ.get("GMAIL_USER", ""), os.environ.get("GMAIL_APP_PASSWORD", ""), os.environ.get("DIGEST_USER_ID", "")
-    if not (user and pw and uid):
+    key = os.environ.get("RESEND_API_KEY", "")
+    guser, gpw = os.environ.get("GMAIL_USER", ""), os.environ.get("GMAIL_APP_PASSWORD", "")
+    to = os.environ.get("DIGEST_TO", "") or guser
+    uid = os.environ.get("DIGEST_USER_ID", "")
+    if not (uid and to and (key or (guser and gpw))):
         say("e-posta: ayarlı değil, atlandı")
         return
     q = "eq." + urllib.parse.quote(uid)
@@ -143,13 +150,24 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     rows = json.loads(b or b"[]")
     prefs = rows[0]["data"] if rows else {}
     subject, html_body, txt = build(items, tracks, prefs, today)
+    if key:
+        body = json.dumps({"from": "AB Hibe Projeleri <onboarding@resend.dev>", "to": [to], "subject": subject, "html": html_body, "text": txt}).encode()
+        req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
+                                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "ab-hibe-projeleri/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                r.read()
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"Resend {e.code}: {e.read()[:300]!r}")
+        say("e-posta: Resend ile gönderildi — " + subject)
+        return
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = f"AB Hibe Projeleri <{user}>"
-    msg["To"] = os.environ.get("DIGEST_TO") or user
+    msg["From"] = f"AB Hibe Projeleri <{guser}>"
+    msg["To"] = to
     msg.set_content(txt)
     msg.add_alternative(html_body, subtype="html")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=60) as s:
-        s.login(user, pw.replace(" ", ""))
+        s.login(guser, gpw.replace(" ", ""))
         s.send_message(msg)
-    say("e-posta: gönderildi — " + subject)
+    say("e-posta: Gmail ile gönderildi — " + subject)

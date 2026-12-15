@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mflnnubafrqiiwyrazom.supabase.co https://api.tech.ec.europa.eu; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://mflnnubafrqiiwyrazom.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <title>AB Hibe Projeleri</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="app.css?v=20261215e">
+<link rel="stylesheet" href="app.css?v=20261215f">
 </head>
 <body data-state="loading">
 <div class="boot"><span class="spinner"></span> Yükleniyor…</div>
@@ -46,7 +46,7 @@
 
 <div id="app">
   <header class="top"><div class="top-in">
-    <a class="brand" href="#/pano"><img class="mark" src="logo.svg" alt="Anıl Koç imzası"><div><b>AB Hibe Projeleri</b><small>İzmir Büyükşehir Belediyesi</small></div></a>
+    <a class="brand" href="#/pano"><img class="mark" src="logo.svg" alt="Anıl Koç imzası"><div><b>AB Hibe Projeleri</b><small>Kişisel çalışma paneli</small></div></a>
     <nav class="nav" aria-label="Bölümler">
       <a href="#/pano" data-v="pano">Ana sayfa</a>
       <a href="#/cagrilar" data-v="cagrilar">Çağrılar <span id="navPend"></span></a>
@@ -57,8 +57,8 @@
     <div class="top-r">
       <span id="saveState"></span>
       <span id="lastRun"></span>
-      <button class="icon" id="refresh" title="Verileri yenile ve AB portalını şimdi tara" aria-label="Güncelle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
-      <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="menuBtn"><span class="av">AK</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="icon" id="refresh" title="En son verileri yükle" aria-label="Verileri yenile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+      <div class="menu" id="menu"><button aria-haspopup="true" aria-expanded="false" id="menuBtn"><span class="av" id="av"></span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dd"><small id="who"></small><a href="#/ayarlar">Ayarlar</a><button id="out">Çıkış yap</button></div></div>
     </div>
   </div></header>
@@ -67,8 +67,8 @@
 </div>
 
 <div id="scrim"></div>
-<aside id="drawer" role="dialog" aria-modal="true" aria-label="Çağrı ayrıntısı"></aside>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="Çağrı ayrıntısı"></div>
 <div id="toast" role="status"></div>
-<script type="module" src="js/app.js?v=20261215e"></script>
+<script type="module" src="js/app.js?v=20261215f"></script>
 </body>
 </html>
