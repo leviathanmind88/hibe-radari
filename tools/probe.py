@@ -39,30 +39,26 @@ def links(h, pat):
         t = text(t)
         if re.search(pat, (a + " " + t).lower()): out.append((a[:150], t[:120]))
     return list(dict.fromkeys(out))
-print("##### CFCU")
-s, h = get("https://www.cfcu.gov.tr/")
-print(s, len(h))
-for l in links(h, r"call|çağrı|ilan|hibe|grant|announce|duyuru")[:40]: print("   ", l)
-for u in ["https://www.cfcu.gov.tr/calls-for-proposals", "https://www.cfcu.gov.tr/Grant_Schemes", "https://www.cfcu.gov.tr/tenders"]:
-    s, h = get(u); print("\n##", u, s, len(h))
-    for l in links(h, r"call|grant|scheme|deadline|tender")[:30]: print("   ", l)
-print("\n##### ab.gov.tr makale")
-s, h = get("https://www.ab.gov.tr/turkiyede-sivil-toplumun-sosyal-girisimcilik-yoluyla-desteklenmesi-projesi-hibe-teklif-cagrilari-yayimlandi_54262.html")
-print(s, len(h))
-i = h.find("SOSYAL G"); print("CLASSES near title:", re.findall(r'<(div|section|article)[^>]+(class|id)="([^"]+)"', h[max(0, i-3000):i])[-8:])
-t = text(h); j = t.find("SOSYAL G"); print("TEXT:", t[j:j+2200])
-print("\n##### IKI")
-for u in ["https://www.international-climate-initiative.com/en/find-funding/small-grants/small-grants-2026/",
-          "https://www.international-climate-initiative.com/en/find-funding/medium-grants/medium-grants-2026/"]:
-    s, h = get(u); t = text(h)
-    print("##", u, s, "Türkiye/Turkey:", bool(re.search(r"T[üu]rk(iye|ey)", t)))
-    for m in re.finditer(r"deadline|eligible countr|municipal|local (government|authorit)", t, re.I):
-        print("    …", t[max(0, m.start()-150): m.start()+250])
-        break
-    k = t.find("eligible countr"); print("   ELIG:", t[k:k+600] if k >= 0 else "-")
-print("\n##### NEXT MED")
-s, h = get("https://www.interregnextmed.eu/apply-for-funding/third-call-for-proposals/")
-t = text(h); print(s, len(t))
-for m in list(re.finditer(r"deadline|closed|open", t, re.I))[:5]: print("   …", t[max(0, m.start()-120): m.start()+200])
-s, h = get("https://www.interregnextmed.eu/")
-print("menu apply links:", links(h, r"apply-for-funding")[:20])
+
+print("##### CFCU announcements")
+for u in ["https://www.cfcu.gov.tr/announcements", "https://www.cfcu.gov.tr/announcements?page=1", "https://www.cfcu.gov.tr/grant-page"]:
+    s_, h = get(u); print("\n##", u, s_, len(h))
+    for l in links(h, r"announcement/|grant|call|scheme|proposal|hibe|çağrı")[:45]: print("   ", l)
+s_, h = get("https://www.cfcu.gov.tr/announcements")
+ids = sorted({int(x) for x in re.findall(r"/announcement/(\d+)", h)})
+print("ids", ids[:5], ids[-5:])
+# ilk "call" geçen duyurunun yapısı
+for a, t in links(h, r"call for proposal|grant|hibe|teklif"):
+    s_, hh = get("https://www.cfcu.gov.tr" + a if a.startswith("/") else a)
+    j = hh.find(t[:30]) if t else -1
+    print("\n## ARTICLE", a, t, s_)
+    print("   classes:", re.findall(r'class="([^"]*(?:field|body|content|date|node)[^"]*)"', hh)[:25])
+    tt = text(hh); k = tt.rfind(t[:25]) if t else 0
+    print("   TEXT:", tt[k:k+1500])
+    break
+print("\n##### ab.gov.tr makale yapısı")
+s_, h = get("https://www.ab.gov.tr/turkiyede-sivil-toplumun-sosyal-girisimcilik-yoluyla-desteklenmesi-projesi-hibe-teklif-cagrilari-yayimlandi_54262.html")
+pos = [m.start() for m in re.finditer("SOSYAL G", h)]
+print("positions", pos)
+k = pos[-1] if pos else 0
+print(h[k-1500:k+2500])
