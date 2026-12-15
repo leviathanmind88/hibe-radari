@@ -776,11 +776,16 @@ CALL_STOP = ("izmir kalkınma ajansı ajans izka yılı mali destek program prog
              "projesi başvuru ilan edildi açıldı başladı yayımlandı yayınlandı için ile olan kapsamında duyuru "
              "the and for call calls grant scheme proposals under türkiye avrupa birliği son gün tarih uzatıldı "
              "bekliyor fırsat yeni dönem").split()
-STOP_STEMS = {w[:4] for w in CALL_STOP}
+# kurum ve yer adları ayırt edici değil ("Doğu Anadolu KA Fizibilite" ≠ "Doğu Anadolu KA Teknik Destek")
+PLACE_WORDS = ("doğu batı kuzey güney orta kuzeydoğu anadolu karadeniz akdeniz marmara ege trakya ahiler dicle fırat "
+               "ipekyolu karacadağ mevlana serhat zafer çukurova bebka").split()
+STOP_STEMS: set = set()   # ilk kullanımda doldurulur (il adları aşağıda tanımlı)
 
 
 def call_words(t: str) -> set:
     """Başlığın ayırt edici kelimeleri; Türkçe ekler yüzünden ilk 4 harf karşılaştırılır (korunması / koruma → koru)."""
+    if not STOP_STEMS:
+        STOP_STEMS.update({w[:4] for w in CALL_STOP + PLACE_WORDS} | {trl(p_)[:4] for p_ in PROVINCES})
     out = set()
     for w in re.findall(r"[0-9a-zçğıöşüâîû]+", trl(t)):
         if w.isdigit():
@@ -803,6 +808,8 @@ def same_call(a: dict, b: dict) -> str:
     ub = {norm_url(b.get("url")), norm_url(b.get("official"))} - {""}
     if ua & ub:
         return "aynı bağlantı"
+    if a.get("org") and b.get("org") and a["org"] != b["org"]:
+        return ""   # farklı ajans / kurum: aynı adlı ama ayrı programlar
     wa, wb = call_words(a.get("rawTitle") or a["title"]), call_words(b.get("rawTitle") or b["title"])
     inter = len(wa & wb)
     if not inter:
