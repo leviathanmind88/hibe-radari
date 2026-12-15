@@ -823,52 +823,6 @@
 ]
 }
 },
-"ab:170841": {
-"action": "",
-"brief": [
-"Ne: TÜBİTAK tarafından ilan edilen destek programı.",
-"Konu: eğitim ve beceriler, su yönetimi, taşkın ve kuraklık."
-],
-"budget": "",
-"call": "",
-"code": "",
-"deadline": "2026-12-14",
-"deadlineModel": "",
-"deadlines": [
-"2026-12-14"
-],
-"firstSeen": "2026-12-07",
-"fit": "hayir",
-"fitWhy": "Kişi adına başvurulan TÜBİTAK programı (proje yürütücüsü / araştırmacı / bursiyer); kurum başvuru sahibi olamaz",
-"id": "ab:170841",
-"kind": "post",
-"official": "https://tubitak.gov.tr/tr/duyuru/4005-yenilikci-egitim-uygulamalari-destekleme-programinin-14-cagrisi-yayinlandi",
-"org": "",
-"partnerSearch": false,
-"prize": false,
-"profVer": 13,
-"prog": "ABILAN",
-"programme": "Diğer hibe",
-"region": "",
-"regionOk": true,
-"source": "TÜBİTAK",
-"src": "abilan",
-"start": "2026-11-13",
-"status": "open",
-"summary": "",
-"tags": [],
-"title": "TÜBİTAK 4005-Yenilikçi Eğitim Uygulamaları Destekleme Programı’nın 14. Çağrısı Açıldı",
-"tr": "evet",
-"url": "https://ab-ilan.com/tubitak-4005-yenilikci-egitim-uygulamalari-destekleme-programinin-14-cagrisi-acildi/",
-"verdict": {
-"role": "",
-"score": -9,
-"v": "hayir",
-"why": [
-"Kişi adına başvurulan TÜBİTAK programı (proje yürütücüsü / araştırmacı / bursiyer); kurum başvuru sahibi olamaz"
-]
-}
-},
 "ab:170852": {
 "action": "",
 "brief": [
@@ -919,52 +873,6 @@
 "+3 Başvuru sahipleri arasında belediye / kamu kurumu sayılmış.",
 "+2 Belediye görev alanıyla örtüşüyor: eğitim ve beceriler, sosyal içerme ve kırılgan gruplar, dijital dönüşüm ve akıllı şehir.",
 "Sonuç (+5 puan): belediye doğrudan başvurabilir ve konu örtüşüyor → başvuru sahibi olun."
-]
-}
-},
-"ab:170873": {
-"action": "",
-"brief": [
-"Ne: TÜBİTAK tarafından ilan edilen destek programı.",
-"Konu: eğitim ve beceriler, su yönetimi, taşkın ve kuraklık."
-],
-"budget": "",
-"call": "",
-"code": "",
-"deadline": "2026-12-14",
-"deadlineModel": "",
-"deadlines": [
-"2026-12-14"
-],
-"firstSeen": "2026-12-07",
-"fit": "hayir",
-"fitWhy": "Kişi adına başvurulan TÜBİTAK programı (proje yürütücüsü / araştırmacı / bursiyer); kurum başvuru sahibi olamaz",
-"id": "ab:170873",
-"kind": "post",
-"official": "https://tubitak.gov.tr/tr/duyuru/4004-doga-egitimi-ve-bilim-okullari-destekleme-programinin-20-donem-cagrisi-yayinlandi",
-"org": "",
-"partnerSearch": false,
-"prize": false,
-"profVer": 13,
-"prog": "ABILAN",
-"programme": "Diğer hibe",
-"region": "",
-"regionOk": true,
-"source": "TÜBİTAK",
-"src": "abilan",
-"start": "2026-11-16",
-"status": "open",
-"summary": "",
-"tags": [],
-"title": "TÜBİTAK 4004-Doğa Eğitimi ve Bilim Okulları Destekleme Programı 20. Dönem Çağrısı Başvuruları Başladı",
-"tr": "evet",
-"url": "https://ab-ilan.com/tubitak-4004-doga-egitimi-ve-bilim-okullari-destekleme-programi-20-donem-cagrisi-basvurulari-basladi/",
-"verdict": {
-"role": "",
-"score": -9,
-"v": "hayir",
-"why": [
-"Kişi adına başvurulan TÜBİTAK programı (proje yürütücüsü / araştırmacı / bursiyer); kurum başvuru sahibi olamaz"
 ]
 }
 },
@@ -2573,10 +2481,9 @@
 "budget": "",
 "call": "",
 "code": "CREA-CULT-2025-COOP-UA-1",
-"deadline": "2026-12-14",
+"deadline": "2027-03-15",
 "deadlineModel": "multiple cut-off",
 "deadlines": [
-"2026-12-14",
 "2027-03-15",
 "2027-06-14",
 "2027-10-15"
@@ -15027,7 +14934,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to the improved circularity of end-of-first-life representative EV components (e.g. power electronic converters, rotors, stators of electric motors, thermal management of battery system), and, if relevant EVCI, through accurate and standardised assessment of product data, better design strategies and potential business models. Further to this, each area has specific expected outcomes as described below. Expected outcomes area A) Circular economy for Electric Vehicle (EV) powertrains and infrastructure: Project results are expected to contribute to all the following outcomes: Minimized cradle to grave/cradle environmental impact of EV drivetrains (excluding batteries at cell level) and Electric Vehicle Charging Infrastructure (EVCI), especially electro-mechanical components and power-electronics, via design strategies for…",
 "tags": [],
 "title": "Data-driven circular economy for e-mobility ecosystem (2ZERO Partnership)",
@@ -15077,7 +14984,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Integration of the results of the demonstrations in regular operation of passenger transport operators, in long distance operations. Accelerated replication of this integration, beyond original demo partners, using specific recommendations and sharing of best practices Reliable operation of long distance zero emission buses and coaches in the EU. Improved comfort and inter-modality for long distance people mobility services. Demonstrated innovative zero emission solutions for long distance people mobility in a holistic approach taking net congestions challenges and charging solutions into account. Scope: Zero emission buses for urban and sub-urban use are successfully implemented in Europe. This has addressed the need to improve air quality, reduce noise and innovate people mobility.…",
 "tags": [],
 "title": "Demonstration of zero emission coaches and buses in long distance operations (2ZERO Partnership)",
@@ -15127,7 +15034,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Demonstrated integration potential and modularity of next level advanced high-voltage systems to benefit cost of Commercial Vehicles (CV) in particular for the Heavy-Duty Vehicles (HDV) segment. Improved energy efficiency and higher utilization potential of HDV (ensuring full operational capability for the intended usage models) via high-voltage powertrain configurations. Demonstrated benefits of high-voltage systems also for fast charging and auxiliary components. Scope: Major challenges still faced by Heavy Duty Battery Electric Vehicles (HD-BEV) are cost and fast charging. As electric vehicles become more attractive through Total Cost of Ownership (TCO), significantly higher acquisition costs remain, partly caused by the wide spectrum of usage scenarios and a relatively low number…",
 "tags": [],
 "title": "Higher Voltage, Megawatt Charging System compatible, modular powertrain for Heavy Duty Vehicles (HDV) (2ZERO Partnership)",
@@ -15177,7 +15084,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Standardised fire risk assessment for EVs’ [1] fire hazards in constrained spaces and areas such as underground/ built-in parking lots, garages, ferryboats and depots with and without charging facilities and during mono- or bidirectional charging. Innovative on-board and/or off-board affordable fire-detection, suppression, and containment measures and techniques. Standardised fire protocols and open evaluation frameworks. Enhanced public perception of fire safety across all EV categories. Scope: The overall fire safety risks associated with Electric Vehicles (EVs) are substantially lower compared to those of Internal Combustion Engine (ICE) vehicles. However, public concerns and perceptions about EV fire safety may still persist. This necessitates a thorough examination and addressing…",
 "tags": [],
 "title": "Fire prevention and mitigation for EVs in confined areas (2ZERO Partnership)",
@@ -15227,7 +15134,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to both of the following expected outcomes: Additive manufacturing including high performance polymers, composites and metals, offering significantly improved performance compared to state-of-the-art. Entire process including design / manufacturing / characterization and testing / certification. Sustainable aircraft circular design and manufacturing processes of individual high-value components towards further developing the innovation pipeline from system demonstration to deployment stage in the EU and Associated Countries. Scope: This topic focuses on: Additive design and manufacturing of aircraft and engine structural components have already transformed the industry and are expected to be the key to the EU competitiveness. Geopolitical aspects for raw materials reinforce the importance of additive manufacturing, while the…",
 "tags": [],
 "title": "Sustainable aircraft circular design and additive manufacturing, towards a climate neutral aviation",
@@ -15277,7 +15184,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project’s results are expected to contribute to the following expected outcomes: Full-scale demonstration of the combined solutions aiming to reduce ship GHG intensity and energy savings by at least 55%, compared to 2008 levels. Development of a standardized framework to verify improvements stemming from energy efficiency measures and standardized interfacing with certification of renewable energy solutions to strengthen the implementation of FuelEU Maritime. Explore and establish assessment criteria, and sea-trial procedures for the combination of solutions. Adapt digital solutions towards standardised interface layers (hardware and software) to introduce data-driven optimisation and seamless integration. Facilitate the retrofitting of existing vessels with zero emission energy sources in combination with energy efficiency measures up to 2030. Address the safety and…",
 "tags": [],
 "title": "Onboard renewable energy solutions and energy saving measures to reduce the fuel consumption of ships by at least 55% (ZEWT Partnership)",
@@ -15327,7 +15234,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all the following expected outcomes: Drafting of a R&I roadmap towards deploying nuclear power in commercial shipping, including small modular reactors (SMRs) and other advanced nuclear technologies (e.g. complementing the latest European Industrial Alliance on SMRs technology roadmap [1] ), including identification of research gaps, infrastructures and future innovation needs Mapping of relevant regulatory regimes nationally, regionally and internationally for the use of nuclear-powered shipping, including recommendations on regulatory frameworks and international cooperation. Development of scenarios for the use of the technology, including potential damage scenarios. The implications for National Energy and Climate Plans and National Air Pollution Control Programmes as well as water pollution policies required by EU…",
 "tags": [],
 "title": "Prospective evaluation of nuclear power potential for shipping (ZEWT Partnership)",
@@ -15377,7 +15284,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project outputs and results are expected to contribute to all the following expected outcomes: Demonstration of remote-control operation of vessels without crew, controlled remotely (degree three [1] ). Development of concepts for fully autonomous ship where the operating system on the vessel is able to make decisions and determine actions by itself (degree four [2] ). Strengthen market confidence in the integration of remote and automated navigation in ship types and services that may see a shortage of workforce in the next decade. Contribute to the EU Port Strategy and the EU Industrial Waterborne Strategy, as well as the EU AI Continent Action Plan [3] and the upcoming EU Apply AI Strategy. Scope: Maritime Autonomous Surface Ships (MASS) have been the focus for several projects both with EU-funding and individual countries but a major breakthrough leading to…",
 "tags": [],
 "title": "Autonomous vessels in short sea shipping and inland waterways",
@@ -15427,7 +15334,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes. Improved water resilience and good environmental and good ecological status in European waters and contribute to the achievement of the European Union's environmental targets, including the European Water Resilience Strategy and the European Ocean Pact. A comprehensive understanding of the future environmental impacts of waterborne transport on marine and other aquatic ecosystems, addressing in particular pollution sources from: i) navigation on renewable low and zero-carbon fuels; and ii) accidental spills of renewable low and zero-carbon fuels for marine waters, inland waters and ports (water and air quality). Innovative prevention, abatement and mitigation systems and strategies for reducing and eliminating the harmful impacts of waterborne transport on waters. Enhanced pollution…",
 "tags": [],
 "title": "Innovative Solutions for mitigating the environmental impact of waterborne transport in marine and aquatic Ecosystems (ZEWT Partnership)",
@@ -15477,7 +15384,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project outputs and results are expected to contribute to all the following expected outcomes: Demonstrate autonomy, of at least 150 nm (or 277.8 KM for inland navigation) using electrical storage as the only energy source, while allowing rapid in-route zero-emission replenishment. Increase the power output, providing beyond 5 MW as peak propulsion power with corresponding grid capacity. Improve systems to increase the number charging cycles combined with high-power charging to suit the operation needs of different ship types and services. Identify the operating profiles and business cases for which electric powered shipping will bring significant improvements taking into account the priorities and provisions of the Fitfor55 package, especially FuelEU Maritime, Naiades III, AFIR and RED. Develop solutions fitting different ship types and their operational profiles and…",
 "tags": [],
 "title": "Enhanced electric operation and battery durability (ZEWT Partnership)",
@@ -15528,7 +15435,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Assessment of the impact of airport operations on air quality and water bodies (including biodiversity) through air quality measurements and monitoring at different spots in and around the airports as well as through in vitro testing and/or remote sensing for water quality in airports close to water bodies Contributing to the delivery of better emission factors for emissions inventories and projections (including EMEP), especially for species and fuel mixtures for which little knowledge exists today in order to support local, regional, national and international emissions reduction plans (e.g. Noise Plans, Air Quality Roadmaps, Air Quality Plans, national Air Pollution Control Programmes, as mentioned in EU acquis) by providing real-world emission information and measuring the actual…",
 "tags": [
 "Konsorsiyum"
@@ -15582,7 +15489,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Proposals are expected to contribute to the generation of innovative battery concepts to safeguard future European competitiveness through innovative battery advanced materials and technologies contributing to green energy usage through enhanced energy storage and management capabilities. Depending on the areas listed in the scope, proposals are expected to cover all the respective bullet points: Area A: Development and validation of low-cost battery chemistries particularly suited for electric mobility supporting a reliable and flexible energy flow to meet fluctuating demand by enabling better integration of diverse energy sources: Proposals are expected to provide the state-of-the-art benchmark for the performance of Design-to-Performance lithium-ion batteries [1] and sodium-ion batteries and compare the project’s improvements of performance targets to said…",
 "tags": [
 "Konsorsiyum"
@@ -15635,7 +15542,7 @@
 "regionOk": true,
 "src": "eu",
 "start": "2026-12-15",
-"status": "forthcoming",
+"status": "open",
 "summary": "Expected Outcome: Project results are expected to contribute to all of the following expected outcomes: Airframe / cabin noise for new aircraft design; Engine noise sources and installation effects; Noise perception/annoyance and mitigation methodologies. Scope: The topic aims to deliver advanced and validated numerical and experimental aero-acoustic methodologies for the noise prediction of new ultraefficient aircraft designs, primarily for large passenger aircraft with new open fan engine architectures and ultra-high by-pass ratio architectures. The topic should reinforce fundamental understanding, fill gaps and propose new/updated technologies towards enabling open fan designs and techno bricks for significantly reduced cabin noise. Mayor emphasis is expected to be put to existing/new experimental data and procedures, multi-disciplinary design and optimisation, aerodynamics,…",
 "tags": [],
 "title": "Noise reduction breakthroughs for new ultraefficient aircraft",
@@ -20233,54 +20140,6 @@
 "−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
 "Belediye görev alanlarıyla örtüşen bir tema bulunamadı.",
 "Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
-]
-}
-},
-"eu:HORIZON-EIT-2025-KIC-IBA-EntrEduSkills": {
-"action": "",
-"brief": [
-"Ne: Kademeli fon (FSTP) kapsamında bir hibe çağrısı.",
-"Konu: eğitim ve beceriler, girişimcilik ve yenilik ekosistemi.",
-"Beklenen: kapasite geliştirme ve beceriler."
-],
-"budget": "",
-"call": "",
-"code": "HORIZON-EIT-2025-KIC-IBA-EntrEduSkills",
-"deadline": "2026-12-14",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-14"
-],
-"edVer": 3,
-"firstSeen": "2026-12-07",
-"fit": "kontrol",
-"fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
-"id": "eu:HORIZON-EIT-2025-KIC-IBA-EntrEduSkills",
-"kind": "cascade",
-"partnerSearch": false,
-"prize": false,
-"prog": "CASCADE",
-"programme": "Kademeli fon (FSTP)",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-10-14",
-"status": "open",
-"summary": "",
-"tags": [
-"Kademeli fon"
-],
-"title": "Cross-KIC EIT Entrepreneurial Education & Skills Business Plan 2026",
-"tr": "kontrol",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48939712",
-"verdict": {
-"role": "Uygulayıcı / son kullanıcı ortağı",
-"score": -1,
-"v": "ortak",
-"why": [
-"±0 Belediye görev alanıyla örtüşen tema: eğitim ve beceriler.",
-"−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
-"Sonuç (-1 puan): konu belediyeyi ilgilendiriyor ama liderlik için işaretler yetersiz → deneyimli bir koordinatörün konsorsiyumuna ortak olarak girin."
 ]
 }
 },
@@ -25626,54 +25485,6 @@
 "title": "Support for R&I policy making in the EU enlargement countries",
 "tr": "kontrol",
 "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48351428",
-"verdict": {
-"role": "",
-"score": -1,
-"v": "hayir",
-"why": [
-"−1 Kademeli fon: genellikle KOBİ ve girişimlere yönelik.",
-"Belediye görev alanlarıyla örtüşen bir tema bulunamadı.",
-"Sonuç (-1 puan): belediye için uygun bir rol görünmüyor → zaman harcamayın."
-]
-}
-},
-"eu:HORIZON-WIDERA-2025-06-ERA-01": {
-"action": "",
-"brief": [
-"Ne: Kademeli fon (FSTP) kapsamında bir hibe çağrısı.",
-"Konu: uzmanlık/teknoloji alanına özgü; belediye temalarıyla doğrudan örtüşmüyor.",
-"Beklenen: politika ve yönetişim önerileri."
-],
-"budget": "",
-"call": "",
-"code": "HORIZON-WIDERA-2025-06-ERA-01",
-"deadline": "2026-12-14",
-"deadlineModel": "single-stage",
-"deadlines": [
-"2026-12-14"
-],
-"edVer": 3,
-"firstSeen": "2026-12-07",
-"fit": "kontrol",
-"fitWhy": "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin",
-"id": "eu:HORIZON-WIDERA-2025-06-ERA-01",
-"kind": "cascade",
-"partnerSearch": false,
-"prize": false,
-"prog": "CASCADE",
-"programme": "Kademeli fon (FSTP)",
-"region": "",
-"regionOk": true,
-"src": "eu",
-"start": "2026-10-14",
-"status": "open",
-"summary": "",
-"tags": [
-"Kademeli fon"
-],
-"title": "Rolling out the ERA Policy Agenda results",
-"tr": "kontrol",
-"url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/48351491",
 "verdict": {
 "role": "",
 "score": -1,
