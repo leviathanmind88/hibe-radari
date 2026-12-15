@@ -46,7 +46,7 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 
 // ---------------------------------------------------------------- durum
 let USER = null, ITEMS = [], META = null, TRACKS = new Map(), PREFS = { prof: 'ibb', blocked: [] };
-let PUSHN = 0;   // bildirimi açık cihaz sayısı
+let PUSHSUBS = [];   // bildirimi açık cihazlar (sunucudaki liste)
 let VIEW = 'pano', SEL = null, DTAB = 'ozet', CALLMODE = 'liste', CALLSET = 'bekleyen', PARTNERS = null, CALMONTH = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
 
 // ---------------------------------------------------------------- giriş
@@ -99,7 +99,7 @@ async function loadUser() {
   if (t.error) throw t.error;
   TRACKS = new Map((t.data || []).map(r => [r.call_id, r.stage === 'iletildi' ? { ...r, stage: 'degerlendirme' } : r]));
   const { pushSubs, ...pd } = (p.data && p.data.data) || {};   // bildirim abonelikleri ayrı yönetilir
-  PREFS = { prof: 'ibb', blocked: [], ...pd }; PUSHN = (pushSubs || []).length;
+  PREFS = { prof: 'ibb', blocked: [], ...pd }; PUSHSUBS = pushSubs || [];
   for (const tr of TRACKS.values()) if (tr.note && tr.note.trim()) {   // tek seferlik: "Önceki genel not" → Değerlendirme notu
     const d = { ...(tr.data || {}) }; const sn = { ...(d.snotes || {}) };
     sn.degerlendirme = [tr.note.trim(), sn.degerlendirme].filter(Boolean).join('\n\n'); d.snotes = sn;
@@ -121,7 +121,7 @@ async function writePrefs(subsFn) {
   const subs = subsFn((server.pushSubs || []).slice());
   const { error } = await sb.from('prefs').upsert({ user_id: USER.id, data: { ...server, ...PREFS, pushSubs: subs } });
   if (error) throw error;
-  PUSHN = subs.length;
+  PUSHSUBS = subs;
 }
 function snapshotOf(it) { return it ? { title: it.title, deadline: it.deadline, url: it.url, programme: srcName(it), code: it.code, prog: it.prog } : {}; }
 const pending = new Map();
@@ -230,7 +230,6 @@ const decTag = id => { const t = T(id); if (!t) return ''; if (t.decision === 'g
 
 // ---------------------------------------------------------------- PANO
 function renderPano() {
-  setTimeout(renderPushNudge, 0);
   const rel = relevant();
   const pend = rel.filter(it => !T(it.id) || (!T(it.id).decision && !T(it.id).stage));
   const news = pend.filter(isNew);
@@ -249,7 +248,7 @@ function renderPano() {
   const importBanner = oldLocal() && !PREFS.imported ? `<div class="banner"><div><b>Bu tarayıcıda eski kayıtlarınız var.</b> ${oldLocalSummary()} — tek tıkla hesabınıza aktarabilirsiniz.</div><div class="row"><button class="btn pri" id="doImport">İçe aktar</button><button class="btn" id="skipImport">Gerek yok</button></div></div>` : '';
   const byStage = STAGES.map(([k, l]) => [k, l, active.filter(t => t.stage === k).length]).filter(x => x[0] !== 'sonuc');
   $('#main').innerHTML = `
-  ${importBanner}<div id="pushNudge"></div>
+  ${importBanner}
   <div class="phead"><div><h1>Ana sayfa</h1><p class="muted">${PREFS.prof === 'ibb' ? 'Belediye profiline göre süzülmüş çağrılar' : 'Tüm açık çağrılar'} · ${esc(fmt(TODAY_S))}</p></div>
     <div class="row"><a class="btn pri" href="#/cagrilar">Çağrılara git</a></div></div>
   <div class="kpis">
@@ -709,39 +708,48 @@ const b64uBytes = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') 
 const sameKey = (sub, key) => { try { const a = new Uint8Array(sub.options.applicationServerKey), b = b64uBytes(key); return a.length === b.length && a.every((x, i) => x === b[i]); } catch (_) { return true; } };
 const deviceName = () => { const u = navigator.userAgent; return (/iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || isIOS ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac/.test(u) ? 'Mac' : 'Cihaz') + (/Edg\//.test(u) ? ' · Edge' : /Chrome\//.test(u) && !/iPhone|iPad/.test(u) ? ' · Chrome' : /Firefox\//.test(u) ? ' · Firefox' : ''); };
 
-// Telefonda uygulama olarak açıldıysa ve bildirim kapalıysa Ana sayfanın üstünde tek dokunuşla açma
-async function renderPushNudge() {
-  const el = $('#pushNudge'); if (!el) return;
-  if (!pushSupported() || !(isStandalone() || isIOS) || Notification.permission === 'denied' || !(META && META.vapidPublic)) { el.innerHTML = ''; return; }
-  let sub = null;
-  try { sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); } catch (_) { /* yok */ }
-  if (sub && Notification.permission === 'granted' && sameKey(sub, META.vapidPublic)) { el.innerHTML = ''; return; }
-  el.innerHTML = '<div class="banner"><div><b>Telefon bildirimleri kapalı.</b> Yeni uygun çağrı çıktığında sabah bildirim almak için açın.</div><button class="btn pri" id="pushOn">Bildirimleri aç</button></div>';
-  $('#pushOn').onclick = async () => { await enablePush(); renderPushNudge(); };
-}
 async function renderPushBox() {
   const box = $('#pushBox'); if (!box) return;
   const key = META && META.vapidPublic;
-  const devs = PUSHN ? `<p class="muted small">Bildirimi açık cihaz sayısı: ${PUSHN}</p>` : '';
+  try {   // sayıyı her açılışta sunucudan tazele (toplayıcı geçersiz abonelikleri siliyor)
+    const { data } = await sb.from('prefs').select('data').maybeSingle();
+    PUSHSUBS = (data && data.data && data.data.pushSubs) || [];
+  } catch (_) { /* eldeki liste kalır */ }
+  let sub = null;
+  if (pushSupported()) { try { sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); } catch (_) { /* yok */ } }
+  const on = !!(sub && Notification.permission === 'granted' && (!key || sameKey(sub, key)));
+  // bu cihazda abonelik var ama sunucu listesinde yoksa (başka cihazdan silinmiş / ezilmiş) geri ekle
+  if (on && !PUSHSUBS.some(x => x.endpoint === sub.endpoint)) {
+    const j = sub.toJSON();
+    try { await writePrefs(list => [...list.filter(x => x.endpoint !== j.endpoint), { endpoint: j.endpoint, keys: j.keys, vapid: key, device: deviceName(), at: new Date().toISOString() }]); } catch (_) { /* sonra */ }
+  }
+  const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  const list = PUSHSUBS.length
+    ? `<h3 class="sub">Bildirim açık cihazlar (${PUSHSUBS.length})</h3><ul class="list plain">${PUSHSUBS.map(x => { const me = sub && x.endpoint === sub.endpoint;
+        return `<li><span>${esc(x.device || 'Cihaz')}${x.at ? ` · ${esc(when(x.at))}` : ''} ${me ? '<span class="pill ok">bu cihaz</span>' : ''}</span>${me ? '' : `<button class="btn sm" data-unsub="${esc(x.endpoint)}">Kaldır</button>`}</li>`; }).join('')}</ul>
+       <p class="muted small">Uygulamayı ana ekrandan silip yeniden eklediyseniz eski kayıt burada kalabilir; “Kaldır” ile silebilirsiniz. Kullanılmayan kayıtlar ilk bildirim gönderiminde zaten kendiliğinden silinir.</p>`
+    : '';
   const about = '<p class="muted small">Her sabah 07:00 taramasında yeni uygun çağrı çıkarsa yalnızca sayısını bildiririm (çağrı adı ya da not içeriği bildirime girmez). E-posta da gelmeye devam eder.</p>';
+  let head;
   if (!pushSupported()) {
-    box.innerHTML = isIOS && !isStandalone()
+    head = isIOS && !isStandalone()
       ? `<p><b>iPhone'a uygulama olarak kurmak için:</b></p><ol class="steps"><li>Bu sayfayı <b>Safari</b>'de açın.</li><li>Alttaki <b>Paylaş</b> düğmesine (yukarı ok olan kare) dokunun.</li><li><b>Ana Ekrana Ekle</b> → <b>Ekle</b>.</li><li>Ana ekrandaki <b>AB Hibe</b> simgesinden açıp giriş yapın, sonra bu sayfaya dönün.</li></ol><p class="muted small">Bildirim iPhone'da yalnızca ana ekrandan açılan uygulamada çalışır (iOS 16.4 ve üstü).</p>`
       : '<p class="muted">Bu tarayıcı bildirimleri desteklemiyor.</p>';
-    return;
+  } else if (Notification.permission === 'denied') {
+    head = `<p>Bu cihazda bildirim izni kapalı.</p><p class="muted small">${isIOS ? 'iPhone: Ayarlar → Bildirimler → AB Hibe → Bildirimlere İzin Ver.' : 'Tarayıcı: adres çubuğundaki kilit simgesi → Bildirimler → İzin ver.'} Sonra bu sayfayı yenileyin.</p>`;
+  } else if (on) {
+    head = `<p><span class="pill ok">Bu cihazda açık</span></p>${about}<div class="row"><button class="btn" id="pushOff">Bu cihazda kapat</button></div>`;
+  } else {
+    head = `${sub ? '<p class="muted small">Bildirim anahtarı yenilendi; bu cihazda bildirimleri yeniden açın.</p>' : ''}${about}<div class="row"><button class="btn pri" id="pushOn" ${key ? '' : 'disabled'}>Bu cihazda bildirimleri aç</button></div>${key ? '' : '<p class="muted small">Bildirim anahtarı ilk taramadan sonra hazır olur.</p>'}`;
   }
-  if (Notification.permission === 'denied') {
-    box.innerHTML = `<p>Bu cihazda bildirim izni kapalı.</p><p class="muted small">${isIOS ? 'iPhone: Ayarlar → Bildirimler → AB Hibe → Bildirimlere İzin Ver.' : 'Tarayıcı: adres çubuğundaki kilit simgesi → Bildirimler → İzin ver.'} Sonra bu sayfayı yenileyin.</p>${devs}`;
-    return;
-  }
-  let sub = null;
-  try { sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription(); } catch (_) { /* yok */ }
-  const on = sub && Notification.permission === 'granted' && (!key || sameKey(sub, key));
-  box.innerHTML = (on
-    ? `<p><span class="pill ok">Bu cihazda açık</span></p>${about}<div class="row"><button class="btn" id="pushOff">Bu cihazda kapat</button></div>`
-    : `${sub ? '<p class="muted small">Bildirim anahtarı yenilendi; bu cihazda bildirimleri yeniden açın.</p>' : ''}${about}<div class="row"><button class="btn pri" id="pushOn" ${key ? '' : 'disabled'}>Bu cihazda bildirimleri aç</button></div>${key ? '' : '<p class="muted small">Bildirim anahtarı ilk taramadan sonra hazır olur.</p>'}`) + devs;
+  box.innerHTML = head + list;
   const onB = $('#pushOn'); if (onB) onB.onclick = enablePush;
   const offB = $('#pushOff'); if (offB) offB.onclick = disablePush;
+  $$('[data-unsub]').forEach(b => b.onclick = async () => {
+    const ep = b.dataset.unsub; b.disabled = true;
+    try { await writePrefs(l => l.filter(x => x.endpoint !== ep)); toast('Cihaz listeden kaldırıldı'); } catch (e) { toast('Kaldırılamadı: ' + (e.message || e), true); }
+    renderPushBox();
+  });
 }
 async function enablePush() {
   const btn = $('#pushOn'); if (btn) { btn.disabled = true; btn.textContent = 'Açılıyor…'; }

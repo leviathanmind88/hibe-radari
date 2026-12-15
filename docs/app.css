@@ -270,3 +270,4 @@ footer.ft{max-width:1360px;margin:0 auto;padding:0 20px 30px;color:var(--mute);f
 .apptbl tbody tr:focus-visible,.tbl tbody tr:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
 ol.steps{margin:6px 0 10px 20px;padding:0;line-height:1.7}
 @media(max-width:760px){#pushCard{order:-1}}
+#pushBox h3.sub{font-size:13px;margin:14px 0 4px;color:var(--ink2)}
