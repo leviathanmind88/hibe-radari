@@ -33,10 +33,15 @@ const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir',
 const VERD = { aday: { t: 'Başvuru sahibi olun', c: 'aday' }, ortak: { t: 'Ortak olun', c: 'ortak' }, hayir: { t: 'Başvurmayın', c: 'hayir' } };
 const VRANK = { aday: 0, ortak: 1, hayir: 2 };
 const DEC = { basvur: 'Başvuru sahibi', ortak: 'Ortak', gec: 'Geçildi' };
-const STAGES = [['degerlendirme', 'Değerlendiriliyor'], ['iletildi', 'Daireye iletildi'], ['hazirlik', 'Hazırlanıyor'], ['basvuruldu', 'Başvuruldu'], ['sonuc', 'Sonuçlandı']];
+const STAGES = [['degerlendirme', 'Değerlendiriliyor'], ['hazirlik', 'Hazırlanıyor'], ['basvuruldu', 'Başvuruldu'], ['sonuc', 'Sonuçlandı']];
 const STAGE_T = Object.fromEntries(STAGES);
-const CHECK = [['uygunluk', 'Uygunluk koşulları okundu'], ['daire', 'İlgili daireyle görüşüldü'], ['ortaklar', 'Ortaklar belirlendi'], ['pic', 'PIC / kayıt numarası hazır'], ['esfinans', 'Eş finansman onayı alındı'], ['taslak', 'Başvuru taslağı hazır'], ['gonderildi', 'Başvuru gönderildi']];
-const DEPTS = ['İklim ve Çevre', 'Ulaşım', 'Kültür ve Sanat', 'Sosyal Hizmetler', 'Akıllı Şehir / Dijital Dönüşüm', 'Afet ve Risk Yönetimi', 'Tarım ve Gıda', 'Su ve Kanalizasyon (İZSU)', 'Enerji', 'Ekonomi ve İstihdam', 'Gençlik ve Spor', 'Kentsel Dönüşüm / Planlama', 'Dış İlişkiler'];
+const CHECK = [['uygunluk', 'Uygunluk koşulları okundu'], ['ortaklar', 'Ortaklar belirlendi'], ['pic', 'PIC / kayıt numarası hazır'], ['esfinans', 'Eş finansman onayı alındı'], ['taslak', 'Başvuru taslağı hazır'], ['gonderildi', 'Başvuru gönderildi']];
+const DEPTS = ['İklim Değişikliği ve Temiz Enerji Şube Müdürlüğü', 'Afete Hazırlık Şube Müdürlüğü', 'Arama Kurtarma Şube Müdürlüğü', 'Afet Koordinasyon Şube Müdürlüğü', 'Park ve Bahçeler Dairesi Başkanlığı', 'Sağlık İşleri Dairesi Başkanlığı', 'Engelli Çalışmaları Şube Müdürlüğü', 'Kent Tarihi, Tanıtım ve Turizm Dairesi Başkanlığı', 'Ulaşım Dairesi Başkanlığı', 'Bilgi İşlem Dairesi Başkanlığı', 'İZSU Genel Müdürlüğü'];
+const NOTE_T = { degerlendirme: 'Değerlendirme notu', hazirlik: 'Hazırlık notu', basvuruldu: 'Başvuru notu', sonuc: 'Sonuç notu' };
+const KAZ = [['Değerlendirme sürecinde', 'blue'], ['Kazandı', 'green'], ['Kazanamadı', 'red'], ['Yedek listede', 'amber'], ['Eksik bilgi', 'yellow']];
+const KAZC = Object.fromEntries(KAZ);
+const APPF = [['cagri', 'Hibe çağrısı'], ['proje', 'Proje adı'], ['sorumlu', 'Sorumlu kişi'], ['statu', 'Başvuran statüsü'], ['butce', 'Proje bütçesi'], ['izbb', 'İZBB bütçesi'], ['esfin', 'Eş finansman miktarı'], ['birim', 'Yürütücü birim'], ['sure', 'Proje süresi'], ['baslama', 'Başlama tarihi'], ['bitis', 'Bitiş tarihi'], ['kazanma', 'Kazanma durumu'], ['tamam', 'Tamamlanma durumu']];
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const SEDIA = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search?apiKey=SEDIA&text=***&pageSize=100&pageNumber=';
 const PROG_TR = { HORIZON: 'evet', ERC: 'evet', ERASMUS: 'evet', ESC: 'evet', DIGITAL: 'evet', UCPM: 'evet', SMP: 'kismen', NDICI: 'kismen' };
 
@@ -93,7 +98,7 @@ async function loadDocs() {
 async function loadUser() {
   const [t, p] = await Promise.all([sb.from('tracks').select('*'), sb.from('prefs').select('data').maybeSingle()]);
   if (t.error) throw t.error;
-  TRACKS = new Map((t.data || []).map(r => [r.call_id, r]));
+  TRACKS = new Map((t.data || []).map(r => [r.call_id, r.stage === 'iletildi' ? { ...r, stage: 'degerlendirme' } : r]));
   PREFS = { prof: 'ibb', lastSeen: null, blocked: [], ...((p.data && p.data.data) || {}) };
 }
 let prefsT;
@@ -109,7 +114,7 @@ const pending = new Map();
 function saveTrack(id, patch, immediate) {
   const cur = TRACKS.get(id) || { call_id: id, user_id: USER.id, decision: null, stage: null, dept: null, note: null, data: {}, snapshot: {} };
   const it = ITEMS.find(i => i.id === id);
-  const next = { ...cur, ...patch, user_id: USER.id, call_id: id, snapshot: it ? snapshotOf(it) : cur.snapshot };
+  const next = { ...cur, ...patch, user_id: USER.id, call_id: id, snapshot: it ? snapshotOf(it) : (patch.snapshot || cur.snapshot) };
   TRACKS.set(id, next);
   setSaving('Kaydediliyor…');
   clearTimeout(pending.get(id));
@@ -168,7 +173,7 @@ async function start() {
 }
 
 // ---------------------------------------------------------------- yönlendirme
-const VIEWS = ['pano', 'cagrilar', 'takip', 'takvim', 'ayarlar'];
+const VIEWS = ['pano', 'cagrilar', 'takip', 'basvurular', 'takvim', 'ayarlar'];
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('?')[0];
   VIEW = VIEWS.includes(h) ? h : 'pano';
@@ -180,7 +185,7 @@ function route() {
 addEventListener('hashchange', () => { if (USER) route(); });
 function render() {
   if (!USER) return;
-  ({ pano: renderPano, cagrilar: renderCalls, takip: renderTrack, takvim: renderCal, ayarlar: renderSettings })[VIEW]();
+  ({ pano: renderPano, cagrilar: renderCalls, takip: renderTrack, basvurular: renderApps, takvim: renderCal, ayarlar: renderSettings })[VIEW]();
   renderHead();
 }
 function renderHead() {
@@ -382,7 +387,7 @@ function findRow(id) {
   return null;
 }
 function openDrawer(id) { SEL = id; DTAB = 'ozet'; renderDrawer(); $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); document.body.classList.add('noscroll'); setTimeout(() => $('#dClose').focus(), 30); }
-function closeDrawer(silent) { SEL = null; $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.classList.remove('noscroll'); }
+function closeDrawer(silent) { const was = !!SEL; SEL = null; $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.classList.remove('noscroll'); if (was && !silent) { const y = scrollY; render(); scrollTo(0, y); } }
 $('#scrim').onclick = () => closeDrawer();
 addEventListener('keydown', e => { if (e.key === 'Escape' && SEL) closeDrawer(); });
 function renderDrawer() {
@@ -398,13 +403,18 @@ function renderDrawer() {
     <button class="icon" id="dClose" aria-label="Kapat">✕</button>
   </div>
   ${single && a ? `<div class="d-dec">${decButtons(id)}<span class="d-left ${n != null && n <= 7 ? 'red' : ''}">${r.soon ? 'Açılış ' + esc(fmt(r.start)) : esc(left(n)) + ' · ' + esc(fmt(r.deadline))}</span></div>${stepper(id)}` : ''}
-  ${r.type === 'gone' ? `<div class="d-dec">${decButtons(id)}<span class="d-left">Bu çağrı artık listede yok (kapandı)</span></div>${stepper(id)}` : ''}
+  ${r.type === 'gone' ? `<div class="d-dec">${id.startsWith('elle:') ? '' : decButtons(id)}<span class="d-left">${id.startsWith('elle:') ? 'Elle eklenen başvuru' : 'Bu çağrı artık listede yok (kapandı)'}</span></div>${stepper(id)}` : ''}
   <div class="d-tabs">${(r.type === 'gone' ? [['takip', 'Takip ve notlar']] : tabs).map(([k, l]) => `<button data-tab="${k}" class="${DTAB === k || r.type === 'gone' ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="d-body" id="dBody"></div>`;
   $('#dClose').onclick = () => closeDrawer();
   $$('#drawer [data-tab]').forEach(b => b.onclick = () => { DTAB = b.dataset.tab; renderDrawer(); });
   bindDec(d);
-  d.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { const t = T(id); saveTrack(id, { stage: b.dataset.stage, decision: (t && t.decision && t.decision !== 'gec') ? t.decision : (t && t.decision) || 'ortak' }, true); refreshAfterChange(); });
+  d.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => {
+    const t = T(id), st = b.dataset.stage, patch = { stage: st, decision: (t && t.decision && t.decision !== 'gec') ? t.decision : 'ortak' };
+    if ((st === 'basvuruldu' || st === 'sonuc') && !((t && t.data && t.data.apps) || []).length) patch.data = { ...((t && t.data) || {}), apps: [newApp(id, patch.decision)] };
+    saveTrack(id, patch, true); DTAB = 'takip'; refreshAfterChange();
+  });
+  const un = d.querySelector('[data-untrack]'); if (un) un.onclick = () => { saveTrack(id, { decision: null, stage: null }, true); toast('Takipten çıkarıldı; notlarınız ve başvuru bilgileriniz duruyor'); refreshAfterChange(); };
   const body = $('#dBody');
   if (r.type === 'gone') { body.innerHTML = trackHtml(id); bindTrack(id); return; }
   if (!single) { body.innerHTML = topicsHtml(r.items); body.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => openDrawer(b.dataset.sub)); bindDec(body); return; }
@@ -417,7 +427,7 @@ function renderDrawer() {
 function stepper(id) {
   const t = T(id); if (!t || !t.stage || t.decision === 'gec') return '';
   const idx = STAGES.findIndex(s => s[0] === t.stage);
-  return `<div class="stepper">${STAGES.map(([k, l], i) => `<button data-stage="${k}" class="${i < idx ? 'done' : i === idx ? 'cur' : ''}">${i < idx ? '✓ ' : ''}${l}</button>`).join('')}</div>`;
+  return `<div class="stepwrap"><div class="stepper">${STAGES.map(([k, l], i) => `<button data-stage="${k}" class="${i < idx ? 'done' : i === idx ? 'cur' : ''}" title="Bu aşamaya geç">${i < idx ? '✓ ' : ''}${l}</button>`).join('')}</div><button class="btn sm ghost" data-untrack title="Çağrıyı takipten çıkar">Takipten çıkar</button></div>`;
 }
 function summaryHtml(a) {
   const fit = FIT[a.fit || 'kontrol'] || FIT.kontrol;
@@ -448,29 +458,72 @@ function topicsHtml(its) {
     <td class="t"><button class="linkish" data-sub="${esc(t.id)}"><b>${esc(t.title)}</b></button><small>${esc(t.code)} · <span class="badge v-${VERD[verdictOf(t).v].c}">${esc(VERD[verdictOf(t).v].t)}</span> ${decTag(t.id)}</small></td>
     <td>${dlCell(t.deadline)}</td><td class="acts">${decButtons(t.id, true)}</td></tr>`).join('')}</tbody></table>`;
 }
+function newApp(id, decision) {
+  const it = ITEMS.find(i => i.id === id), t = T(id);
+  return { id: rid(), cagri: it ? (it.code || it.title) : ((t && t.snapshot && (t.snapshot.code || t.snapshot.title)) || ''), proje: '', sorumlu: '', statu: decision === 'basvur' ? 'Başvuru sahibi' : 'Ortak',
+    butce: '', izbb: '', esfin: '', birim: (t && t.dept) || '', sure: '', baslama: '', bitis: '', kazanma: 'Değerlendirme sürecinde', tamam: '' };
+}
+const UNDO = new Map();
+function appHtml(a, i) {
+  const inp = (f, l, extra = '') => `<label>${l}<input data-app="${i}" data-f="${f}" value="${esc(a[f] || '')}" ${extra}></label>`;
+  return `<div class="appcard"><div class="appcard-h"><b>${esc(a.proje || 'Başvuru ' + (i + 1))}</b><span class="kz ${KAZC[a.kazanma] || 'blue'}">${esc(a.kazanma || '')}</span><button class="btn sm ghost" data-delapp="${i}">Sil</button></div>
+    <div class="appgrid">
+      ${inp('cagri', 'Hibe çağrısı')}${inp('proje', 'Proje adı / kısaltması')}${inp('sorumlu', 'Sorumlu kişi')}
+      <label>Başvuran statüsü<select data-app="${i}" data-f="statu">${['Başvuru sahibi', 'Ortak'].map(x => `<option ${a.statu === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      ${inp('butce', 'Proje bütçesi', 'placeholder="ör. 4.000.000 €"')}${inp('izbb', 'İZBB bütçesi')}${inp('esfin', 'Eş finansman miktarı', 'placeholder="ör. YOK ya da %10"')}
+      ${inp('birim', 'Yürütücü birim', 'list="depts"')}${inp('sure', 'Proje süresi', 'placeholder="ör. 36 ay"')}${inp('baslama', 'Başlama tarihi', 'placeholder="ör. 01.04.2027 ya da Netleşmedi"')}${inp('bitis', 'Bitiş tarihi')}
+      <label>Kazanma durumu<select data-app="${i}" data-f="kazanma">${KAZ.map(([x]) => `<option ${a.kazanma === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      ${inp('tamam', 'Tamamlanma durumu')}
+    </div></div>`;
+}
 function trackHtml(id) {
-  const t = T(id) || { data: {} }, dt = t.data || {};
+  const t = T(id) || { data: {} }, dt = t.data || {}, sn = dt.snotes || {}, cur = t.stage || 'degerlendirme', apps = dt.apps || [];
+  const showApps = apps.length || t.stage === 'basvuruldu' || t.stage === 'sonuc';
+  const noteBox = (k, open) => {
+    const v = sn[k] || '';
+    return `<details class="nbox" ${open ? 'open' : ''}><summary><b>${NOTE_T[k]}</b>${k === cur ? '<span class="tag blue">şu anki aşama</span>' : ''}<small>${v ? esc(v.slice(0, 70)) + (v.length > 70 ? '…' : '') : 'boş'}</small></summary>
+      <textarea rows="4" data-note="${k}" placeholder="${esc(NOTE_T[k])}…">${esc(v)}</textarea>
+      <div class="row"><button class="btn sm" data-undo="${k}">Geri al</button><button class="btn sm ghost" data-clear="${k}">Notu sil</button></div></details>`;
+  };
   return `
   <div class="form">
-    <label>Sorumlu daire<input list="depts" id="tDept" value="${esc(t.dept || '')}" placeholder="Seçin ya da yazın"></label>
-    <datalist id="depts">${DEPTS.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-    <div class="two"><label>İç tarih<input type="date" id="tDue" value="${esc(dt.due || '')}"></label><label>Bu tarihte ne olacak?<input id="tDueNote" value="${esc(dt.dueNote || '')}" placeholder="Ör. daireye taslak gönder"></label></div>
+    ${showApps ? `<section class="apps"><div class="apps-h"><h3>Başvuru bilgileri</h3><button class="btn sm" data-addapp>+ Başvuru ekle</button></div>${apps.map(appHtml).join('') || '<p class="muted small">Henüz başvuru bilgisi yok.</p>'}<datalist id="depts">${DEPTS.map(x => `<option value="${esc(x)}">`).join('')}</datalist></section>` : ''}
+    <div class="notes"><h3>Notlar</h3>${STAGES.map(([k]) => noteBox(k, k === cur || !!sn[k])).join('')}
+      ${t.note ? `<details class="nbox"><summary><b>Önceki genel not</b><small>${esc(t.note.slice(0, 70))}</small></summary><textarea rows="4" id="tNote">${esc(t.note)}</textarea></details>` : ''}</div>
+    <div class="two"><label>İç tarih<input type="date" id="tDue" value="${esc(dt.due || '')}"></label><label>Bu tarihte ne olacak?<input id="tDueNote" value="${esc(dt.dueNote || '')}" placeholder="Ör. taslağı ortaklara gönder"></label></div>
     <label>Olası ortaklar<textarea id="tPartners" rows="3" placeholder="Kurum adları, ülke, iletişim durumu…">${esc(dt.partners || '')}</textarea></label>
     <fieldset class="checks"><legend>Kontrol listesi</legend>${CHECK.map(([k, l]) => `<label class="chk"><input type="checkbox" data-ck="${k}" ${dt.check && dt.check[k] ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</fieldset>
-    ${t.stage === 'sonuc' ? `<label>Sonuç<select id="tResult"><option value="">Seçin</option>${['Kabul edildi', 'Yedek listede', 'Reddedildi', 'Başvurulmadı'].map(x => `<option ${dt.result === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>` : ''}
-    <label>Notlar<textarea id="tNote" rows="6" placeholder="Görüşmeler, fikirler, yapılacaklar…">${esc(t.note || '')}</textarea></label>
+    ${!showApps ? '<p class="muted small">Aşamayı “Başvuruldu” yaptığınızda burada başvuru bilgileri formu açılır.</p>' : ''}
     <p class="muted small">Yazdıklarınız otomatik kaydedilir ve tüm cihazlarınızda görünür.</p>
   </div>`;
 }
 function bindTrack(id) {
   const data = () => ({ ...((T(id) || {}).data || {}) });
-  $('#tDept').oninput = e => saveTrack(id, { dept: e.target.value.trim() || null });
+  const body = $('#dBody');
+  const setNote = (k, v) => { const d = data(); d.snotes = { ...(d.snotes || {}), [k]: v }; saveTrack(id, { data: d }); };
+  body.querySelectorAll('[data-note]').forEach(ta => { ta.onfocus = () => UNDO.set(id + '|' + ta.dataset.note, ta.value); ta.oninput = () => { setNote(ta.dataset.note, ta.value); const sm = ta.closest('details').querySelector('summary small'); sm.textContent = ta.value ? ta.value.slice(0, 70) + (ta.value.length > 70 ? '…' : '') : 'boş'; }; });
+  body.querySelectorAll('[data-undo]').forEach(b => b.onclick = () => { const k = b.dataset.undo, key = id + '|' + k, ta = body.querySelector(`[data-note="${k}"]`), prev = UNDO.get(key) || '';
+    if (prev === ta.value) { toast('Geri alınacak değişiklik yok'); return; }
+    UNDO.set(key, ta.value); ta.value = prev; setNote(k, prev); toast('Geri alındı (tekrar basarsanız ileri alır)'); });
+  body.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => { const k = b.dataset.clear, ta = body.querySelector(`[data-note="${k}"]`); if (!ta.value) return; UNDO.set(id + '|' + k, ta.value); ta.value = ''; setNote(k, ''); toast('Not silindi — “Geri al” ile geri getirebilirsiniz'); });
+  const tn = $('#tNote'); if (tn) tn.oninput = e => saveTrack(id, { note: e.target.value });
   $('#tDue').onchange = e => { const d = data(); d.due = e.target.value || null; saveTrack(id, { data: d }); };
   $('#tDueNote').oninput = e => { const d = data(); d.dueNote = e.target.value; saveTrack(id, { data: d }); };
   $('#tPartners').oninput = e => { const d = data(); d.partners = e.target.value; saveTrack(id, { data: d }); };
-  $('#tNote').oninput = e => saveTrack(id, { note: e.target.value });
-  const res = $('#tResult'); if (res) res.onchange = e => { const d = data(); d.result = e.target.value; saveTrack(id, { data: d }); };
-  $$('#dBody [data-ck]').forEach(c => c.onchange = () => { const d = data(); d.check = { ...(d.check || {}), [c.dataset.ck]: c.checked }; saveTrack(id, { data: d }); });
+  body.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { const d = data(); d.check = { ...(d.check || {}), [c.dataset.ck]: c.checked }; saveTrack(id, { data: d }); });
+  body.querySelectorAll('[data-app]').forEach(el => {
+    const h = () => { const d = data(); const apps = [...(d.apps || [])]; const i = +el.dataset.app; apps[i] = { ...apps[i], [el.dataset.f]: el.value }; d.apps = apps;
+      const patch = { data: d }; if (id.startsWith('elle:') && el.dataset.f === 'cagri' && i === 0) patch.snapshot = { ...((T(id) || {}).snapshot || {}), title: el.value || 'Elle eklenen başvuru' };
+      saveTrack(id, patch);
+      if (el.dataset.f === 'kazanma') { const k = el.closest('.appcard').querySelector('.kz'); k.textContent = el.value; k.className = 'kz ' + (KAZC[el.value] || 'blue'); }
+      if (el.dataset.f === 'proje') el.closest('.appcard').querySelector('.appcard-h b').textContent = el.value || 'Başvuru ' + (i + 1); };
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', h);
+  });
+  const add = body.querySelector('[data-addapp]'); if (add) add.onclick = () => { const d = data(); d.apps = [...(d.apps || []), newApp(id, (T(id) || {}).decision)]; saveTrack(id, { data: d }, true); renderDrawer(); };
+  body.querySelectorAll('[data-delapp]').forEach(b => b.onclick = () => {
+    if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Emin misiniz? Sil'; b.classList.add('danger'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = 'Sil'; b.classList.remove('danger'); } }, 4000); return; }
+    const d = data(); d.apps = (d.apps || []).filter((_, i) => i !== +b.dataset.delapp); saveTrack(id, { data: d }, true); toast('Başvuru bilgisi silindi'); renderDrawer();
+  });
 }
 
 // ortaklar (CORDIS)
@@ -498,12 +551,45 @@ function renderTrack() {
   const col = (k, l) => { const L = all.filter(t => t.stage === k).sort((a, b) => String(info(a).dl || '9').localeCompare(info(b).dl || '9'));
     return `<section class="kcol"><h3>${l} <span>${L.length}</span></h3>${L.map(t => { const f = info(t), n = days(f.dl), ck = Object.values((t.data || {}).check || {}).filter(Boolean).length;
       return `<button class="kcard" data-open="${esc(t.call_id)}"><span class="tag ${t.decision === 'basvur' ? 'green' : 'amber'}">${esc(DEC[t.decision] || 'Takipte')}</span><b>${esc(f.title)}</b><small>${esc(f.sub)}</small>
-        <span class="kmeta"><span class="${n != null && n <= 7 && n >= 0 ? 'red' : ''}">${f.dl ? esc(fmtS(f.dl)) + ' · ' + esc(left(n)) : 'tarih yok'}</span>${t.dept ? `<span>${esc(t.dept)}</span>` : ''}<span>✓ ${ck}/${CHECK.length}</span></span></button>`; }).join('') || '<p class="empty-s">—</p>'}</section>`; };
+        <span class="kmeta"><span class="${n != null && n <= 7 && n >= 0 ? 'red' : ''}">${f.dl ? esc(fmtS(f.dl)) + ' · ' + esc(left(n)) : 'tarih yok'}</span>${((t.data || {}).apps || []).length ? `<span>${t.data.apps.length} başvuru</span>` : ''}<span>✓ ${ck}/${CHECK.length}</span></span></button>`; }).join('') || '<p class="empty-s">—</p>'}</section>`; };
   $('#main').innerHTML = `<div class="phead"><div><h1>Takibim</h1><p class="muted">Karar verdiğiniz çağrılar. Aşamayı çağrının içindeki aşama çubuğundan değiştirin.</p></div>
     <button class="btn" id="icsAll">Tarihleri takvime aktar (.ics)</button></div>
     ${all.length ? `<div class="kanban">${STAGES.map(([k, l]) => col(k, l)).join('')}</div>` : '<div class="empty">Henüz takibinizde çağrı yok. Çağrılar sayfasında bir çağrıya “Başvur” ya da “Ortak” deyin.</div>'}`;
   $$('#main [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
   $('#icsAll').onclick = downloadIcs;
+}
+
+// ---------------------------------------------------------------- BAŞVURULARIM
+const AF = { q: '', kaz: '', sor: '' };
+function allApps() {
+  const out = [];
+  for (const t of TRACKS.values()) for (const [i, a] of ((t.data || {}).apps || []).entries()) out.push({ ...a, _id: t.call_id, _i: i });
+  return out;
+}
+function renderApps() {
+  const all = allApps(), q = AF.q.trim().toLocaleLowerCase('tr');
+  const list = all.filter(a => (!AF.kaz || a.kazanma === AF.kaz) && (!AF.sor || a.sorumlu === AF.sor) && (!q || APPF.some(([f]) => String(a[f] || '').toLocaleLowerCase('tr').includes(q))));
+  const sors = [...new Set(all.map(a => a.sorumlu).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+  const cnt = k => all.filter(a => a.kazanma === k).length;
+  $('#main').innerHTML = `<div class="phead"><div><h1>Başvurularım</h1><p class="muted">Başvurulan projelerin künyesi. Bir satıra tıklayınca bilgileri düzenleyebilirsiniz.</p></div>
+    <div class="row"><button class="btn" id="copyX" ${list.length ? '' : 'disabled'}>Excel için kopyala</button><button class="btn" id="csvX" ${list.length ? '' : 'disabled'}>CSV indir</button><button class="btn pri" id="addManual">+ Elle başvuru ekle</button></div></div>
+  <div class="kzbar">${KAZ.map(([k, c]) => `<button class="kzchip ${c} ${AF.kaz === k ? 'on' : ''}" data-kz="${esc(k)}"><b>${cnt(k)}</b>${esc(k)}</button>`).join('')}</div>
+  <div class="filters card"><input type="search" id="aq" placeholder="Ara: proje, çağrı, birim…" value="${esc(AF.q)}">
+    <select id="asor"><option value="">Tüm sorumlular</option>${sors.map(x => `<option ${AF.sor === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
+    <span class="muted small">${list.length} başvuru</span></div>
+  ${list.length ? `<div class="card tablewrap xscroll"><table class="tbl apptbl"><thead><tr>${APPF.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>
+    ${list.map(a => `<tr data-open="${esc(a._id)}">${APPF.map(([f]) => f === 'kazanma' ? `<td><span class="kz ${KAZC[a.kazanma] || 'blue'}">${esc(a.kazanma || '')}</span></td>` : `<td${f === 'proje' ? ' class="t"' : ''}>${f === 'proje' ? `<b>${esc(a.proje || '—')}</b>` : esc(a[f] || '')}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>` : `<div class="empty">${all.length ? 'Bu filtreye uyan başvuru yok.' : 'Henüz başvuru bilgisi yok. Takip ettiğiniz bir çağrıyı “Başvuruldu” aşamasına aldığınızda ya da “Elle başvuru ekle” ile buraya düşer.'}</div>`}`;
+  $('#aq').oninput = e => { AF.q = e.target.value; const p = e.target.selectionStart; renderApps(); const n = $('#aq'); n.focus(); n.setSelectionRange(p, p); };
+  $('#asor').onchange = e => { AF.sor = e.target.value; renderApps(); };
+  $$('[data-kz]').forEach(b => b.onclick = () => { AF.kaz = AF.kaz === b.dataset.kz ? '' : b.dataset.kz; renderApps(); });
+  $$('#main tr[data-open]').forEach(tr => tr.onclick = () => { openDrawer(tr.dataset.open); DTAB = 'takip'; renderDrawer(); });
+  const rows = () => [APPF.map(x => x[1]), ...list.map(a => APPF.map(([f]) => String(a[f] || '').replace(/[\t\r\n]+/g, ' ')))];
+  $('#copyX').onclick = async () => { const txt = rows().map(r => r.join('\t')).join('\r\n'); try { await navigator.clipboard.writeText(txt); toast('Kopyalandı — Excel’de bir hücreye yapıştırın'); } catch (e) { toast('Kopyalanamadı; CSV indirmeyi deneyin', true); } };
+  $('#csvX').onclick = () => { const q = v => /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; const txt = '﻿' + rows().map(r => r.map(q).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = 'basvurularim-' + TODAY_S + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  $('#addManual').onclick = () => { const id = 'elle:' + rid(); TRACKS.set(id, { call_id: id, user_id: USER.id, decision: 'ortak', stage: 'basvuruldu', dept: null, note: null, data: {}, snapshot: { title: 'Elle eklenen başvuru' } });
+    const app = newApp(id, 'ortak'); app.cagri = ''; saveTrack(id, { data: { apps: [app] } }, true); openDrawer(id); DTAB = 'takip'; renderDrawer(); renderApps(); };
 }
 
 // ---------------------------------------------------------------- TAKVİM

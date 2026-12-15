@@ -17,7 +17,7 @@ from email.message import EmailMessage
 SITE = "https://leviathanmind88.github.io/hibe-radari/"
 AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 VERD = {"aday": ("Başvuru sahibi olun", "#067647", "#ecfdf3"), "ortak": ("Ortak olun", "#b54708", "#fffaeb"), "hayir": ("Başvurmayın", "#b42318", "#fef3f2")}
-STAGE = {"degerlendirme": "Değerlendiriliyor", "iletildi": "Daireye iletildi", "hazirlik": "Hazırlanıyor", "basvuruldu": "Başvuruldu", "sonuc": "Sonuçlandı"}
+STAGE = {"degerlendirme": "Değerlendiriliyor", "iletildi": "Değerlendiriliyor", "hazirlik": "Hazırlanıyor", "basvuruldu": "Başvuruldu", "sonuc": "Sonuçlandı"}
 
 
 def fmt(s: str | None) -> str:
