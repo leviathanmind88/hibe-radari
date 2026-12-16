@@ -1154,7 +1154,7 @@ def main() -> int:
     posts = dedupe_posts(list(store.get("eu", {}).values()), resmi + abil, tracked)
     stats["tekrar_ayiklanan"] = len(resmi) + len(abil) - len(posts)
     items = list(store.get("eu", {}).values()) + posts
-    stats["konu_temelli_kontrol"] = sum(1 for it in items if it.get("soft") and it.get("deadline", "9999") >= TODAY_S)
+    stats["konu_temelli_kontrol"] = sum(1 for it in items if it.get("soft") and (it.get("deadline") or "9999") >= TODAY_S)
     for it in items:
         if it.get("soft") and (it.get("deadline") or "9999") >= TODAY_S and it.get("regionOk") is not False:
             say(f"  konu temelli: {it['title'][:90]} | {it.get('fitWhy', '')[:110]}")
