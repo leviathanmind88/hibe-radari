@@ -813,7 +813,7 @@ $('#refresh').onclick = async () => {
       await reloadAll();
       const why = data && data.reason;
       if (why === 'recent') toast('Az önce bir tarama başlatılmış; bitince veriler kendiliğinden gelir. Güncel kayıt yüklendi.');
-      else if (why === 'no_token') toast('Otomatik tarama henüz kurulmadı; son kayıtlı veriler yüklendi', true);
+      else if (why === 'no_token') toast('Güncel veriler yüklendi. Kaynaklar her sabah 07:00\'de otomatik taranır.');
       else toast('Tarama başlatılamadı (' + ((error && error.message) || (data && data.reason) || '?') + '); son kayıtlı veriler yüklendi', true);
       return done();
     }
