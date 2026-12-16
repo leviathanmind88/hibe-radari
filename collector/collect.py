@@ -1027,7 +1027,7 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
             fit, why, soft = "kontrol", f"Belediye adı geçmiyor ama {sw}; başvuru sahibi koşulunu ilandan kontrol edin", True
     if org.startswith("İzmir KA") and fit == "hayir":
         fit, why = "kontrol", "İZKA çağrısı: " + why.lower() + " — rehberden kontrol edin"
-    return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why, "soft": soft}
+    return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why, "soft": soft and not org}
 
 
 def eu_fit(it: dict) -> tuple[str, str]:
@@ -1145,15 +1145,22 @@ def main() -> int:
         it["title"] = clean_title(it["rawTitle"])
     resmi = list(store.get("resmi", {}).values())
     tracked: set = set()
+    followed: set = set()
     if SB_ON:   # kullanıcıların takip ettiği / not aldığı kayıtlar tekrar ayıklamasında asla gizlenmez
         try:
-            _, b = sb_req("GET", "tracks?select=call_id")
-            tracked = {r["call_id"] for r in json.loads(b or b"[]")}
+            _, b = sb_req("GET", "tracks?select=call_id,decision,stage")
+            trows = json.loads(b or b"[]")
+            tracked = {r["call_id"] for r in trows}
+            followed = {r["call_id"] for r in trows if r.get("stage") or r.get("decision") not in (None, "", "gec")}
         except Exception as e:  # noqa: BLE001
             say(f"tekrar: takip listesi okunamadı ({e})")
     posts = dedupe_posts(list(store.get("eu", {}).values()), resmi + abil, tracked)
     stats["tekrar_ayiklanan"] = len(resmi) + len(abil) - len(posts)
     items = list(store.get("eu", {}).values()) + posts
+    wrong = [it for it in items if it["id"] in followed and (it.get("fit") == "hayir" or (it.get("verdict") or {}).get("v") == "hayir")]
+    stats["takipte_ama_gizli"] = len(wrong)
+    for it in wrong:
+        say(f"  TAKİPTE AMA GİZLİ: {it['title'][:80]} | {it.get('fitWhy', '')[:90]}")
     stats["konu_temelli_kontrol"] = sum(1 for it in items if it.get("soft") and (it.get("deadline") or "9999") >= TODAY_S)
     for it in items:
         if it.get("soft") and (it.get("deadline") or "9999") >= TODAY_S and it.get("regionOk") is not False:
