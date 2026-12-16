@@ -23,7 +23,7 @@ const fmt = s => { const d = pd(s); return d ? d.getDate() + ' ' + AY[d.getMonth
 const fmtS = s => { const d = pd(s); return d ? d.getDate() + ' ' + AYK[d.getMonth()] : '—'; };
 const left = n => n == null ? 'tarih yok' : n < 0 ? 'kapandı' : n === 0 ? 'bugün' : n === 1 ? 'yarın' : n + ' gün';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const toast = (t, bad) => { const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2800); };
+const toast = (t, bad) => { const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2800 + t.length * 45); };
 
 // ---------------------------------------------------------------- sabitler
 const COL = { HORIZON: '#12805c', ERC: '#12805c', ERASMUS: '#6a8f00', ESC: '#c2620a', DIGITAL: '#0b6bcb', CASCADE: '#667085', KA: '#c4320a', ABILAN: '#b54708', IZKA: '#c4320a', ABGOV: '#1d4ed8', CFCU: '#344054', NEXTMED: '#0e7490', EUROPEAID: '#1d4ed8' };
@@ -798,11 +798,46 @@ async function doImport() {
   toast(list.length + ' kayıt hesabınıza aktarıldı'); render();
 }
 
-// ---------------------------------------------------------------- güncelle: en son veriyi veritabanından al
+// ---------------------------------------------------------------- güncelle: kaynakları gerçekten yeniden tara
+let SCANNING = false;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function reloadAll() { await Promise.all([loadDocs(), loadUser()]); PARTNERS = null; render(); if (SEL) renderDrawer(); }
 $('#refresh').onclick = async () => {
-  const b = $('#refresh'); b.disabled = true; b.classList.add('spin');
-  try { await Promise.all([loadDocs(), loadUser()]); PARTNERS = null; toast('Güncel veriler yüklendi'); } catch (e) { toast('Veriler yenilenemedi: ' + (e.message || e), true); }
-  b.disabled = false; b.classList.remove('spin'); render(); if (SEL) renderDrawer();
+  if (SCANNING) return;
+  const b = $('#refresh'); SCANNING = true; b.disabled = true; b.classList.add('spin');
+  const done = () => { SCANNING = false; b.disabled = false; b.classList.remove('spin'); };
+  try {
+    const before = META && META.lastRun, ids0 = new Set(ITEMS.map(i => i.id));
+    const { data, error } = await sb.rpc('request_scan');
+    if (error || !data || !data.ok) {   // tarama başlatılamadı: yine de en son kayıtlı veriyi yükle
+      await reloadAll();
+      const why = data && data.reason;
+      if (why === 'recent') toast('Az önce bir tarama başlatılmış; bitince veriler kendiliğinden gelir. Güncel kayıt yüklendi.');
+      else if (why === 'no_token') toast('Otomatik tarama henüz kurulmadı; son kayıtlı veriler yüklendi', true);
+      else toast('Tarama başlatılamadı (' + ((error && error.message) || (data && data.reason) || '?') + '); son kayıtlı veriler yüklendi', true);
+      return done();
+    }
+    toast('Kaynaklar taranıyor, 3-5 dakika sürebilir. Bu sırada sayfayı kullanabilirsiniz.');
+    await wait(8000);
+    const st = await sb.rpc('scan_status');   // GitHub isteği kabul etti mi?
+    if (st.data && st.data.status && st.data.status >= 300) {
+      toast('GitHub taramayı kabul etmedi (kod ' + st.data.status + '). Erişim anahtarı geçersiz ya da süresi dolmuş olabilir.', true);
+      return done();
+    }
+    const t0 = Date.now();
+    while (Date.now() - t0 < 10 * 60 * 1000) {   // tarama bitene (meta.lastRun değişene) kadar bekle
+      await wait(15000);
+      const { data: m } = await sb.from('docs').select('data').eq('key', 'meta').maybeSingle();
+      if (m && m.data && m.data.lastRun !== before) {
+        await reloadAll();
+        const fresh = ITEMS.filter(i => !ids0.has(i.id)).length;
+        toast(fresh ? 'Tarama bitti: ' + fresh + ' yeni kayıt eklendi' : 'Tarama bitti: yeni çağrı yok, veriler güncel');
+        return done();
+      }
+    }
+    await reloadAll(); toast('Tarama beklenenden uzun sürüyor; bitince veriler yeniden yükleme ile gelir', true);
+  } catch (e) { toast('Veriler yenilenemedi: ' + (e.message || e), true); }
+  done();
 };
 
 // menü

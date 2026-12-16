@@ -50,12 +50,20 @@ def relevant(it: dict, today_s: str, blocked: set) -> bool:
     return not ({it.get("org") or it.get("source") or it.get("programme"), it.get("org") or it.get("programme")} & blocked)
 
 
-def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, str, str]:
+def is_new(it: dict, today: dt.date, notified) -> bool:
+    """Daha önce haber verilmemiş çağrı. `notified` yoksa (ilk çalışma) yalnızca bugün eklenenler."""
+    fs = it.get("firstSeen") or ""
+    if notified is None:
+        return fs == today.isoformat()
+    return it["id"] not in notified and fs >= (today - dt.timedelta(days=3)).isoformat()
+
+
+def build(items: list, tracks: list, prefs: dict, today: dt.date, notified=None) -> tuple[str, str, str]:
     today_s = today.isoformat()
     blocked = set((prefs or {}).get("blocked") or [])
     by_id = {it["id"]: it for it in items}
     tracked = {t["call_id"] for t in tracks if t.get("decision") or t.get("stage")}
-    new = [it for it in items if it.get("firstSeen") == today_s and relevant(it, today_s, blocked) and it["id"] not in tracked]
+    new = [it for it in items if is_new(it, today, notified) and relevant(it, today_s, blocked) and it["id"] not in tracked]
     new.sort(key=lambda it: it.get("deadline") or "9999")
     soon, due = [], []
     for t in tracks:
@@ -132,7 +140,7 @@ def build(items: list, tracks: list, prefs: dict, today: dt.date) -> tuple[str, 
     return subject, html_body, "\n".join(txt)
 
 
-def send(items: list, sb_req, today: dt.date, say) -> None:
+def send(items: list, sb_req, today: dt.date, say, notified=None) -> None:
     key = os.environ.get("RESEND_API_KEY", "")
     to = os.environ.get("DIGEST_TO", "")
     uid = os.environ.get("DIGEST_USER_ID", "")
@@ -145,7 +153,7 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     _, b = sb_req("GET", f"prefs?select=data&user_id={q}")
     rows = json.loads(b or b"[]")
     prefs = rows[0]["data"] if rows else {}
-    subject, html_body, txt = build(items, tracks, prefs, today)
+    subject, html_body, txt = build(items, tracks, prefs, today, notified)
     body = json.dumps({"from": "AB Hibe Projeleri <onboarding@resend.dev>", "to": [to], "subject": subject, "html": html_body, "text": txt}).encode()
     req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
                                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "ab-hibe-projeleri/1.0"})
@@ -157,7 +165,7 @@ def send(items: list, sb_req, today: dt.date, say) -> None:
     say("e-posta: Resend ile gönderildi — " + subject)
 
 
-def push(items: list, sb_req, today: dt.date, say, test: bool = False) -> None:
+def push(items: list, sb_req, today: dt.date, say, test: bool = False, notified=None) -> None:
     """Telefon / tarayıcı bildirimi: yalnızca bugün eklenen uygun çağrı SAYISI (ad ya da not içeriği yok)."""
     seed = os.environ.get("SUPABASE_SECRET_KEY", "")
     if not seed:
@@ -175,7 +183,7 @@ def push(items: list, sb_req, today: dt.date, say, test: bool = False) -> None:
         blocked = set(prefs.get("blocked") or [])
         _, tb = sb_req("GET", f"tracks?select=call_id,decision,stage&user_id={q}")
         tracked = {t["call_id"] for t in json.loads(tb or b"[]") if t.get("decision") or t.get("stage")}
-        n = sum(1 for it in items if it.get("firstSeen") == today_s and relevant(it, today_s, blocked) and it["id"] not in tracked)
+        n = sum(1 for it in items if is_new(it, today, notified) and relevant(it, today_s, blocked) and it["id"] not in tracked)
         if test:
             data = {"title": "AB Hibe Projeleri", "body": "Deneme bildirimi: bildirimler çalışıyor", "url": "./#/ayarlar", "tag": "deneme"}
         elif n:

@@ -1165,17 +1165,29 @@ def main() -> int:
         if os.path.exists(OUT_PARTNERS):
             sb_put("partners", json.load(open(OUT_PARTNERS, encoding="utf-8")))
         say("supabase: veriler yazıldı")
+        # haber verilmiş çağrılar: elle yapılan taramalarda bulunanlar ertesi sabah özetinde yine yer alır
+        notified = None
+        try:
+            nd = sb_get("bildirilen")
+            if nd and nd.get("ids") is not None:
+                notified = set(nd["ids"])
+        except Exception as e:  # noqa: BLE001
+            say(f"bildirilen okunamadı: {e}")
+        sent = False
         if os.environ.get("SEND_DIGEST") == "true":
             try:
-                digest.send(items, sb_req, TODAY, say)
+                digest.send(items, sb_req, TODAY, say, notified)
+                sent = True
             except Exception as e:  # noqa: BLE001
                 say(f"e-posta: HATA {type(e).__name__}: {str(e)[:200]}")
         push_test = os.environ.get("PUSH_TEST") == "true"
         if os.environ.get("SEND_DIGEST") == "true" or push_test:
             try:
-                digest.push(items, sb_req, TODAY, say, test=push_test)
+                digest.push(items, sb_req, TODAY, say, test=push_test, notified=notified)
             except Exception as e:  # noqa: BLE001
                 say(f"bildirim: HATA {type(e).__name__}: {str(e)[:200]}")
+        if sent:   # artık hepsine haber verildi; sonraki özet yalnızca bundan sonrakileri içerir
+            sb_put("bildirilen", {"at": NOW_S, "ids": sorted(it["id"] for it in items)})
     return 1 if "eu" in errors and "abilan" in errors else 0
 
 

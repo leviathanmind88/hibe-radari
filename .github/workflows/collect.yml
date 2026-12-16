@@ -9,6 +9,10 @@ on:
         description: "Yalnızca deneme bildirimi gönder (e-posta gitmez)"
         type: boolean
         default: false
+      manual:
+        description: "Yenile düğmesinden başlatıldı (e-posta/bildirim gitmez)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["docs/**", "collector/**", ".github/workflows/collect.yml"]
@@ -39,7 +43,7 @@ jobs:
         env:
           SUPABASE_URL: https://mflnnubafrqiiwyrazom.supabase.co
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-          SEND_DIGEST: ${{ github.event_name != 'push' && inputs.test_push != true }}
+          SEND_DIGEST: ${{ github.event_name != 'push' && inputs.test_push != true && inputs.manual != true }}
           PUSH_TEST: ${{ inputs.test_push == true }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
@@ -53,6 +57,7 @@ jobs:
 
   deploy:
     needs: collect
+    if: github.event_name == 'push'   # veriler Supabase'te; sayfa yalnızca kod değişince yeniden yayınlanır
     runs-on: ubuntu-latest
     permissions:
       pages: write
