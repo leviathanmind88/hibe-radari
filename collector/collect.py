@@ -809,6 +809,8 @@ def norm_url(u: str) -> str:
 
 def same_call(a: dict, b: dict) -> str:
     """Aynı çağrıysa nedenini döndürür, değilse ''."""
+    if a.get("prog") == "UA" or b.get("prog") == "UA":
+        return ""   # Ulusal Ajans kayıtları tek sayfayı paylaşır; her kod ayrı çağrıdır
     ua = {norm_url(a.get("url")), norm_url(a.get("official"))} - {""}
     ub = {norm_url(b.get("url")), norm_url(b.get("official"))} - {""}
     if ua & ub:
