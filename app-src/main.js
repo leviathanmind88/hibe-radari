@@ -26,7 +26,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const toast = (t, bad) => { const e = $('#toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2800 + t.length * 45); };
 
 // ---------------------------------------------------------------- sabitler
-const COL = { HORIZON: '#12805c', ERC: '#12805c', ERASMUS: '#6a8f00', ESC: '#c2620a', DIGITAL: '#0b6bcb', CASCADE: '#667085', KA: '#c4320a', ABILAN: '#b54708', IZKA: '#c4320a', ABGOV: '#1d4ed8', CFCU: '#344054', NEXTMED: '#0e7490', EUROPEAID: '#1d4ed8' };
+const COL = { HORIZON: '#12805c', ERC: '#12805c', ERASMUS: '#6a8f00', ESC: '#c2620a', DIGITAL: '#0b6bcb', CASCADE: '#667085', KA: '#c4320a', ABILAN: '#b54708', IZKA: '#c4320a', ABGOV: '#1d4ed8', CFCU: '#344054', NEXTMED: '#0e7490', EUROPEAID: '#1d4ed8', UA: '#6a8f00', ORTAKLASA: '#9a3412' };
 const colOf = it => COL[it.prog] || (it.tr === 'hayir' ? '#98a2b3' : '#6941c6');
 const TRL = { evet: 'Türkiye katılıyor', kismen: 'Türkiye kısmen katılıyor', kontrol: 'Türkiye uygunluğunu kontrol edin', hayir: 'Türkiye katılmıyor' };
 const FIT = { evet: ['İBB başvurabilir', 'ok'], ortak: ['İBB ortak olabilir', 'ok'], kontrol: ['Uygunluğu kontrol edin', 'warn'], hayir: ['İBB için uygun değil', 'no'] };

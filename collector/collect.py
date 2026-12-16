@@ -767,6 +767,8 @@ def official_item(e: dict, seen: dict) -> dict | None:
         "region": prof["region"], "regionOk": prof["regionOk"], "org": e["org"],
         "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
     }
+    if e.get("soft"):
+        it["soft"] = True
     it["source"] = editor.source_name(it)
     it["brief"], it["verdict"] = editor.ab(it, text)
     floor_verdict(it, f"{e['org']} tarafından duyurulan çağrı")
@@ -866,7 +868,99 @@ def dedupe_posts(eu_items: list, posts: list, tracked: set) -> list:
     return kept
 
 
-OFFICIAL_SOURCES = (("izka", src_izka), ("abgov", src_abgov), ("cfcu", src_cfcu), ("nextmed", src_nextmed))
+# ---------------------------------------------------------------- Türkiye Ulusal Ajansı (Erasmus+ / ESC ülke merkezli çağrılar)
+UA_CALLS = "https://www.ua.gov.tr/anasayfa/icerikler/teklif-cagrilari-ve-rehberler/"
+UA_CODE = re.compile(r"^(KA\d{3}(?:-[A-Z]{3})?|ESC\d{2}(?:-[A-Z0-9]+)?)$")
+
+
+def src_ua(known: set) -> list[dict]:
+    """Ulusal Ajans'ın yıllık tablosu: program kodu, proje türü, son başvuru tarihleri (AB portalında yoktur)."""
+    h = http(UA_CALLS, accept="text/html").decode("utf-8", "ignore")
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S | re.I)
+    t = html.unescape(re.sub(r"<[^>]+>", "\n", re.sub(r"</t[dh]>", " | ", h)))
+    toks = [x.strip() for x in re.split(r"\||\n", t) if x.strip()]
+    ym = re.search(r"(20\d\d)\s+YILI\s+ERASMUS", t)
+    year = ym.group(1) if ym else str(TODAY.year + 1)
+    out = []
+    i = 0
+    while i < len(toks):
+        code = toks[i]
+        if not UA_CODE.match(code):
+            i += 1
+            continue
+        title, dates = "", []
+        j = i + 1
+        while j < len(toks) and j < i + 6 and not UA_CODE.match(toks[j]):
+            if DATE_RE.search(toks[j]):
+                dates += [parse_date(m) for m in DATE_RE.finditer(toks[j])]
+                j += 1
+                break
+            title = (title + " " + toks[j]).strip() if not title or len(title) < 200 else title
+            j += 1
+        i = j
+        dates = sorted(d for d in dates if d)
+        up = [d for d in dates if d >= TODAY_S]
+        if not up or not title:
+            continue
+        title = re.sub(r"\(.*?\)", "", title).strip()
+        if re.match(r"KA(130|131|171)", code):   # yalnızca yükseköğretim kurumlarının hareketlilik / akreditasyonu
+            continue
+        partner = re.match(r"KA2(10|20)|KA15[2-5]|ESC(30|31|51)", code)
+        later = [d for d in up[1:]]
+        text = (f"Erasmus+ / Avrupa Dayanışma ülke merkezli çağrı {code}: {title}. Son başvuru tarihi: {fmt_tr(up[0])}. "
+                + (f"Sonraki tur: {', '.join(fmt_tr(d) for d in later)}. " if later else "")
+                + "Başvurular Türkiye Ulusal Ajansı'na yapılır; başvuru sahibi koşullarını program rehberinden kontrol edin.")
+        fit = ("evet", "Ülke merkezli Erasmus+ / Avrupa Dayanışma projesi: belediyeler başvuru sahibi ya da ortak olabilir") if partner \
+            else ("kontrol", "Akreditasyon / hareketlilik faaliyeti; kurumunuzun kapsamını program rehberinden kontrol edin")
+        out.append({"key": f"ua:{code}-{year}", "org": "Türkiye Ulusal Ajansı", "prog": "UA",
+                    "title": f"{code} · {title} ({year} çağrısı)", "url": UA_CALLS, "date": TODAY_S, "text": text,
+                    "official": UA_CALLS, "lang": "tr", "fit": fit, "soft": not partner})
+    return out
+
+
+def fmt_tr(d: str) -> str:
+    y, m, dd = d.split("-")
+    names = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+    return f"{int(dd)} {names[int(m) - 1]} {y}"
+
+
+# ---------------------------------------------------------------- Ortaklaşa (İKSV: kültür, belediye + STK ortaklığı)
+ORTAK = "https://ortaklasa.iksv.org"
+
+
+def src_ortaklasa(known: set) -> list[dict]:
+    out = []
+    home = http(ORTAK + "/en/", accept="text/html").decode("utf-8", "ignore")
+    pages = [a for a, _ in page_links(home, r"/en/(eu-turkiye-cultural-partnership-call|sub-grant-programme-20(2[7-9]|[3-9]\d)|[a-z-]*call-for-proposals[a-z-]*)/?$")]
+    pages += [ORTAK + "/en/eu-turkiye-cultural-partnership-call/", ORTAK + "/en/sub-grant-programme-2026/"]
+    for a in dict.fromkeys(urllib.parse.urljoin(ORTAK, x) for x in pages):
+        try:
+            ph = http(a, accept="text/html").decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            continue
+        t = html_text(ph)
+        tt = re.search(r"<title>(.*?)</title>", ph, re.S)
+        title = html.unescape(tt.group(1)).split("|")[0].strip() if tt else a
+        m = re.search(r"Submission deadline:?\s*(\d{1,2}\s+[A-Za-z]+\s+\d{4})", t)
+        if not m:
+            continue
+        dm = DATE_RE.search(m.group(1))
+        d = parse_date(dm) if dm else None
+        if not d or d < TODAY_S:
+            continue
+        money = re.search(r"(?:total of )?EUR\s*([\d,\.]+)", t)
+        text = (f"Ortaklaşa (İKSV, AB desteğiyle) hibe çağrısı: {title}. Son başvuru tarihi: {fmt_tr(d)}. "
+                + (f"Toplam bütçe {money.group(1)} avro. " if money else "")
+                + "Kültür-sanat alanında çalışan bir STK ile bir Türkiye belediyesinin birlikte başvurduğu ortaklık çağrısı.")
+        out.append({"key": "ortaklasa:" + re.sub(r"[^a-z0-9]+", "-", a.lower().rstrip("/").split("/")[-1]),
+                    "org": "Ortaklaşa (İKSV)", "prog": "ORTAKLASA", "title": "Ortaklaşa · " + title, "url": a, "date": TODAY_S,
+                    "text": text, "official": a, "lang": "tr",
+                    "fit": ("ortak", "Başvuruda Türkiye'den bir belediyenin katılımı şart; İBB katılımcı belediye olabilir"), "soft": False})
+    return out
+
+
+OFFICIAL_SOURCES = (("izka", src_izka), ("abgov", src_abgov), ("cfcu", src_cfcu), ("nextmed", src_nextmed),
+                    ("ua", src_ua), ("ortaklasa", src_ortaklasa))
 
 
 def collect_official(store: dict, stats: dict, errors: dict) -> None:
