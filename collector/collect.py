@@ -301,6 +301,9 @@ def budget_text(b: dict) -> str:
 
 
 def apply_editor_eu(item: dict, text: str) -> None:
+    full = (text or "") or item.get("summary", "")
+    item["explicitExcl"] = bool(editor.EXPLICIT_EXCL.search(full))
+    item["scaleOk"], item["scaleWhy"] = editor.scale(item.get("title", ""), full, "en")
     item["fit"], item["fitWhy"] = eu_fit(item)
     item["brief"], item["verdict"] = editor.eu(item, text)
     item["edVer"] = editor.ED_VER
@@ -544,7 +547,7 @@ def collect_abilan(store: dict, stats: dict) -> None:
                 "tags": tags + ([] if deadline else ["Tarih belirsiz"]), "summary": "",
                 "budget": " / ".join(dict.fromkeys(money)), "partnerSearch": False, "firstSeen": TODAY_S,
                 "region": prof["region"], "regionOk": prof["regionOk"], "org": prof["org"],
-                "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER,
+                "fit": prof["fit"], "fitWhy": prof["fitWhy"], "profVer": PROF_VER, "soft": bool(prof.get("soft")),
             }
             ab[key]["tr"] = "kontrol" if 29 in cats and 35 not in cats else "evet"
             ab[key]["source"] = editor.source_name(ab[key])
@@ -955,7 +958,7 @@ def edu_only(text: str) -> bool:
 
 PARTNER_RE = re.compile(r"\bortak(lar|lık|ları)?\b|iştirakçi|konsorsiyum", re.I)
 PUBLIC_TAGS = {"Belediye", "Kamu kurumu", "Kamu / yerel yönetim"}
-PROF_VER = 13  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
+PROF_VER = 14  # kurallar değişince artırılır; ab-ilan kayıtları bir kez yeniden işlenir
 
 
 def applicant_tags(text: str) -> tuple[list[str], bool, str]:
@@ -1009,19 +1012,32 @@ def abilan_profile(title: str, text: str, cats: set) -> dict:
     if fit == "kontrol" and re.search(r"KOBİ|KOSGEB|girişimci|girişimlere|işletmelere|startup", title, re.I) \
             and not re.search(r"belediye|kamu kurum|yerel yönetim|tüzel kişi", text, re.I):
         fit, why = "hayir", "Başlığa göre işletmelere / girişimlere yönelik"
-    # Sıkı kural: belediye / kamu kurumu ne başvuru sahibi ne de ortak olarak geçmiyorsa gösterme
+    if editor.EXPLICIT_EXCL.search(text):
+        fit, why = "hayir", "İlan, belediye / kamu kurumlarının başvuramayacağını açıkça belirtiyor"
+    # Belediye adı geçmiyorsa karar konuya, ölçeğe ve paraya göre verilir (yorum katmadan)
+    soft = False
     if fit == "kontrol" and not re.search(r"Erasmus\+|Avrupa Dayanışma", title):
-        fit, why = "hayir", "İlanda belediye ya da kamu kurumu ne başvuru sahibi ne de ortak olarak geçiyor"
+        ok, sw = editor.scale(title, text, "tr")
+        amts = editor.foreign_amounts(text)
+        if not ok:
+            fit, why = "hayir", "Belediye anılmıyor ve konu kent ölçeğinde görünmüyor"
+        elif amts and max(amts) < 10000:
+            fit, why = "hayir", f"Küçük tutarlı çağrı (en çok {max(amts):,.0f}); kişisel / bireysel destek olasılığı yüksek".replace(",", ".")
+        else:
+            fit, why, soft = "kontrol", f"Belediye adı geçmiyor ama {sw}; başvuru sahibi koşulunu ilandan kontrol edin", True
     if org.startswith("İzmir KA") and fit == "hayir":
         fit, why = "kontrol", "İZKA çağrısı: " + why.lower() + " — rehberden kontrol edin"
-    return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why}
+    return {"tags": tags, "region": region, "regionOk": region_ok, "org": org, "fit": fit, "fitWhy": why, "soft": soft}
 
 
 def eu_fit(it: dict) -> tuple[str, str]:
+    it.pop("soft", None)
     code = (it.get("code") or "").upper()
     tags = set(it.get("tags") or [])
     if "CANCELLED" in code or "CANCELED" in code:
         return "hayir", "Bu konu Komisyon tarafından iptal edildi"
+    if it.get("explicitExcl"):
+        return "hayir", "Çağrı metni kamu kurumlarının / belediyelerin başvuramayacağını açıkça belirtiyor"
     if it.get("kind") == "cascade":
         return "kontrol", "Kademeli fon: çoğunlukla KOBİ ve girişimlere yönelik, koşulları kontrol edin"
     if it.get("kind") == "external":
@@ -1042,7 +1058,11 @@ def eu_fit(it: dict) -> tuple[str, str]:
         return "evet", "Çağrı metni kamu kurumlarını / yerel yönetimleri açıkça hedefliyor"
     if it.get("detailError") or not it.get("summary"):
         return "kontrol", "Çağrı ayrıntısı okunamadı; uygunluk koşullarını çağrı belgesinden kontrol edin"
-    return "hayir", "Çağrı metninde belediye, yerel yönetim ya da kamu kurumu geçmiyor"
+    if it.get("scaleOk"):
+        it["soft"] = True
+        return "kontrol", ("Belediye adı geçmiyor ama " + (it.get("scaleWhy") or "konu kent ölçeğinde")
+                           + "; başvuru sahibi koşulunu çağrı belgesinden kontrol edin")
+    return "hayir", "Çağrı metninde belediye, yerel yönetim ya da kamu kurumu geçmiyor; konu da kent ölçeğinde görünmüyor"
 
 
 def refresh_abilan_profiles(ab: dict) -> int:
@@ -1064,6 +1084,7 @@ def refresh_abilan_profiles(ab: dict) -> int:
                 dl = find_deadline(text)
                 if dl and dl >= TODAY_S:
                     it["deadline"], it["deadlines"] = dl, [dl]
+            it.pop("soft", None)
             it.update(prof)
             it["tags"] = prof["tags"] + ([] if it.get("deadline") else ["Tarih belirsiz"])
             it["profVer"] = PROF_VER
@@ -1133,6 +1154,10 @@ def main() -> int:
     posts = dedupe_posts(list(store.get("eu", {}).values()), resmi + abil, tracked)
     stats["tekrar_ayiklanan"] = len(resmi) + len(abil) - len(posts)
     items = list(store.get("eu", {}).values()) + posts
+    stats["konu_temelli_kontrol"] = sum(1 for it in items if it.get("soft") and it.get("deadline", "9999") >= TODAY_S)
+    for it in items:
+        if it.get("soft") and (it.get("deadline") or "9999") >= TODAY_S and it.get("regionOk") is not False:
+            say(f"  konu temelli: {it['title'][:90]} | {it.get('fitWhy', '')[:110]}")
     try:
         t = time.time()
         ps = partners.update(store, items, OUT_PARTNERS, lambda u: http(u, tries=2), say, TODAY_S)

@@ -47,6 +47,8 @@ def relevant(it: dict, today_s: str, blocked: set) -> bool:
         return False
     if (it.get("verdict") or {}).get("v") == "hayir":
         return False
+    if it.get("soft"):   # konu temelli, belirsiz çağrılar listede görünür ama sabah özetini / bildirim sayısını şişirmez
+        return False
     return not ({it.get("org") or it.get("source") or it.get("programme"), it.get("org") or it.get("programme")} & blocked)
 
 

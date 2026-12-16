@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-ED_VER = 3
+ED_VER = 4
 
 # ---------------------------------------------------------------- tema sözlükleri
 # (İngilizce desen, Türkçe desen, Türkçe etiket, belediye görev alanı mı)
@@ -93,6 +93,73 @@ ROLE_RULES = [
     (r"polic|governance|regulat", "Politika ve yönetişim ortağı"),
     (r"citizen|engagement|co-creation|participat", "Vatandaş katılımı ve yaygınlaştırma ortağı"),
 ]
+
+
+# ---------------------------------------------------------------- kent ölçeği (anahtar kelime + konu birleşimi)
+# Çağrı "belediye" demese de kent ölçeğindeyse (mahalle, kentsel tasarım, kritik altyapı, yerel pilot...) gösterilir.
+_NOT_URBAN = re.compile(r"(european )?neighbou?rhood (east|south|policy|instrument|enlargement)|neighbou?rhood and enlargement", re.I)
+URBAN_EN = re.compile(r"\b(urban|cit(y|ies)|neighbou?rhoods?|municipal\w*|local (authorit\w*|governments?|public|services?|action|actors?|"
+                      r"stakeholders?)|territor\w+|built environment|public (space|services?|buildings?|administration|transport)|"
+                      r"civil protection|critical infrastructure\w*|regional and local|place-based|city[- ]region\w*|towns?|housing|"
+                      r"public (health|safety)|first responders?|disaster\w*|energy communit\w*|social (inclusion|cohesion|care|services?)|"
+                      r"independent living|inclusive (cities|communities|societies))\b", re.I)
+WEAK_EN = re.compile(r"\b(communit(y|ies)|citizens?|resilien\w+|emergency|local (communit\w*|level|scale)|villages?)\b", re.I)
+INDUS_EN = re.compile(r"\b(manufactur\w+|industrial|steel|chemical\w*|materials?|batter\w+|semiconduct\w*|plant (health|pest)|crops?|farm\w*|"
+                      r"agricultur\w*|livestock|soil health|biotech\w*|genom\w*|LCA|microbiome|consumer electronics|raw materials|"
+                      r"bio-?based|bioeconomy|fisher\w+|aquaculture|forest\w*)\b", re.I)
+URBAN_TR = re.compile(r"(?<![\wçğıöşü])(kent\w*|şehir\w*|yerel|mahalle\w*|kamusal|topluluk\w*|vatandaş\w*|altyapı\w*|afet\w*|dayanıklılık|"
+                      r"kültür\w*|miras|çevre\w*|iklim\w*|atık\w*|ulaşım\w*|kapsayıcı|toplumsal|sosyal|kamu hizmet\w*|yaşam alan\w*)", re.I)
+INDUS_TR = re.compile(r"(?<![\wçğıöşü])(sanayi\w*|imalat\w*|işletme\w*|kobi\w*|girişim\w*|tarım\w*|çiftçi\w*|hayvan\w*|üretici\w*|"
+                      r"ihracat\w*|ar-ge|yatırımcı\w*)", re.I)
+EXPLICIT_EXCL = re.compile(
+    r"(belediye\w*|kamu (kurum|kuruluş|idare)\w*|yerel yönetim\w*)[^.;\n]{0,40}(başvuramaz\w*|başvuru yapamaz\w*|başvuru yapılamaz|"
+    r"uygun (değildir|değil)|kapsam dışı\w*|hariçtir|dışında tutul\w*)|(belediye\w*|kamu (kurum|kuruluş)\w*)\s+hariç|"
+    r"(public (bodies|authorit\w+|institutions|sector)|municipalit\w+|local authorit\w+|governmental)[^.;\n]{0,50}"
+    r"(are not eligible|is not eligible|not eligible|ineligible|cannot apply|may not apply|are excluded|are not allowed)", re.I)
+
+
+def scale(title: str, text: str, lang: str = "en") -> tuple[bool, str]:
+    """(kent ölçeğinde mi, gerekçe). Sıfır yapay zekâ: ağırlıklı anahtar kelime sayımı."""
+    head = (text or "")[:1200]
+    full = _NOT_URBAN.sub(" ", title + " " + head)
+    if TECH_RE.search(full) and len(TECH_RE.findall(full)) >= 2 or TECH_TR.search(full):
+        return False, ""
+    urb, ind = (URBAN_EN, INDUS_EN) if lang == "en" else (URBAN_TR, INDUS_TR)
+    t = _NOT_URBAN.sub(" ", title)
+    h = _NOT_URBAN.sub(" ", head)
+    u_t, n_t = len(urb.findall(t)), len(ind.findall(t))
+    u_s, n_s = len(urb.findall(h)), len(ind.findall(h))
+    weak = len(WEAK_EN.findall(t + " " + h)) if lang == "en" else 0
+    score = 2 * u_t + u_s + min(weak, 3) * 0.5 - 2 * n_t - n_s
+    if lang == "en":
+        ok = (u_t >= 1 or u_s >= 2) and score >= 3
+    else:
+        ok = (u_t >= 1 or u_s >= 3) and score >= 3
+    if not ok:
+        return False, ""
+    terms = [m.group(0).lower() for m in urb.finditer(t + " " + head)]
+    top = [w for w, _ in sorted(((w, terms.count(w)) for w in dict.fromkeys(terms)), key=lambda x: -x[1])[:3]]
+    return True, "kent ölçeğinde konu (" + ", ".join(top) + ")"
+
+
+_AMT = re.compile(r"(\d[\d.,]*)\s*(milyon|milyar|bin)?\s*(avro|euro|EUR|€|dolar|USD|\$)(?![a-zçğıöşü])", re.I)
+
+
+def foreign_amounts(text: str) -> list[float]:
+    out = []
+    for m in _AMT.finditer(text or ""):
+        raw = m.group(1).strip(".,")
+        # "5.000" / "5,000" binlik ayracı; "1,25" ondalık
+        if re.fullmatch(r"\d{1,3}([.,]\d{3})+", raw):
+            n = float(re.sub(r"[.,]", "", raw))
+        else:
+            try:
+                n = float(raw.replace(",", "."))
+            except ValueError:
+                continue
+        n *= {"bin": 1e3, "milyon": 1e6, "milyar": 1e9}.get((m.group(2) or "").lower(), 1)
+        out.append(n)
+    return out
 
 
 def themes(text: str, lang: str = "en") -> tuple[list[str], list[str]]:
