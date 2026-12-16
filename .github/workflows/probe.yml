@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - run: /usr/bin/python3 tools/probe.py
+      - run: /usr/bin/python3 tools/probe2.py
