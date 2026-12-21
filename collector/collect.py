@@ -961,8 +961,30 @@ def src_ortaklasa(known: set) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- ALDA (aylık seçilmiş uluslararası çağrı listesi)
+ALDA_API = "https://www.alda-europe.eu/wp-json/wp/v2/call?per_page=40&_fields=date,link,title,content"
+ALDA_LOC_OK = re.compile(r"t[üu]rk|turkey|europe|\bEU\b|european union|worldwide|all countries|global(?! gateway)|international", re.I)
+
+
+def src_alda(known: set) -> list[dict]:
+    """ALDA'nın 'Calls for proposals' listesi: yalnızca konumu Türkiye'yi / Avrupa'yı / dünyayı kapsayanlar alınır."""
+    rows = json.loads(http(ALDA_API, accept="application/json").decode("utf-8", "ignore"))
+    out = []
+    for r in rows:
+        title = html.unescape(re.sub(r"<[^>]+>", "", r["title"]["rendered"])).strip()
+        text = html_text(r["content"]["rendered"])
+        lm = re.search(r"Location:\s*(.*?)\s*(?:Objective:|$)", text)
+        loc = lm.group(1) if lm else ""
+        if not ALDA_LOC_OK.search(loc):
+            continue
+        out.append({"key": "alda:" + re.sub(r"[^a-z0-9]+", "-", r["link"].lower().rstrip("/").split("/")[-1])[:80],
+                    "org": "ALDA", "prog": "ALDA", "title": title, "url": r["link"], "date": r["date"][:10],
+                    "text": f"{title}. {text}", "official": r["link"], "lang": "en"})
+    return out
+
+
 OFFICIAL_SOURCES = (("izka", src_izka), ("abgov", src_abgov), ("cfcu", src_cfcu), ("nextmed", src_nextmed),
-                    ("ua", src_ua), ("ortaklasa", src_ortaklasa))
+                    ("ua", src_ua), ("ortaklasa", src_ortaklasa), ("alda", src_alda))
 
 
 def collect_official(store: dict, stats: dict, errors: dict) -> None:
