@@ -1,16 +1,13 @@
-import sys, re
+import sys, re, json
 sys.path.insert(0, "collector")
 import collect
-def show(u, n=1800, rx=None):
-    try:
-        b = collect.http(u, accept="text/html,application/json").decode("utf-8", "ignore")
-    except Exception as e:
-        print("ERR", u, str(e)[:100]); return
-    print("OK ", u, len(b))
-    if rx:
-        print("  LINKS", [a for a in dict.fromkeys(re.findall(r'href="([^"]+)"', b)) if re.search(rx, a, re.I)][:25])
-    print("  TEXT", collect.html_text(b)[:n])
-show("https://www.alda-europe.eu/calls-for-proposals/", 2500, r"call|grant|proposal")
-show("https://www.covenantofmayors.eu/en/calls", 2500, r"call")
-show("https://interreg-euro-med.eu/en/", 200, r"call|project|open|apply|submit")
-show("https://www.alda-europe.eu/wp-json/wp/v2/posts?search=THE:PLACE&per_page=3&_fields=date,link,title", 1200)
+def get(u):
+    try: return collect.http(u, accept="text/html,application/json").decode("utf-8","ignore")
+    except Exception as e: print("ERR", u, str(e)[:100]); return ""
+b=get("https://www.alda-europe.eu/wp-json/wp/v2/call?per_page=3&_fields=date,link,title,content")
+print("ALDA call API:", b[:1500])
+t=collect.html_text(get("https://interreg-euro-med.eu/en/get-involved/"))
+i=t.find("Calls for proposals"); print("EUROMED:", t[max(0,i-100):i+2500] if i>=0 else t[:1500])
+b=get("https://www.covenantofmayors.eu/news-and-events/opportunities.html")
+print("COM opp:", collect.html_text(b)[:1500])
+print("COM links", [a for a in dict.fromkeys(re.findall(r'href="([^"]+)"', b)) if re.search(r"opportunit|call|funding",a,re.I)][:20])
