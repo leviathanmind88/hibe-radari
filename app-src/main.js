@@ -66,15 +66,21 @@ $('#loginForm').addEventListener('submit', async e => {
 $('#forgot').addEventListener('click', async () => {
   const email = $('#lEmail').value.trim();
   if (!email) { $('#loginErr').textContent = 'Önce e-posta adresinizi yazın.'; return; }
-  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
-  $('#loginErr').textContent = error ? 'Gönderilemedi: ' + error.message : 'Şifre yenileme bağlantısı e-postanıza gönderildi.';
+  $('#loginErr').textContent = 'Gönderiliyor…';
+  const { data, error } = await sb.functions.invoke('admin', { body: { action: 'request_reset', email } });
+  if (error || (data && data.native)) {   // yönetici hesabı ya da yönetim fonksiyonu kurulu değil: e-postaya bağlantı gider   // yönetici hesabı: e-postaya bağlantı gider
+    const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    $('#loginErr').textContent = r.error ? 'Gönderilemedi: ' + r.error.message : 'Şifre yenileme bağlantısı e-postanıza gönderildi.';
+    return;
+  }
+  $('#loginErr').textContent = 'Talebiniz yöneticiye iletildi. Yeni şifre size ayrıca bildirilecek.';
 });
 $('#recForm').addEventListener('submit', async e => {
   e.preventDefault();
   const p1 = $('#rPass').value, p2 = $('#rPass2').value;
   if (p1.length < 10) { $('#recErr').textContent = 'Şifre en az 10 karakter olmalı.'; return; }
   if (p1 !== p2) { $('#recErr').textContent = 'Şifreler aynı değil.'; return; }
-  const { error } = await sb.auth.updateUser({ password: p1 });
+  const { error } = await sb.auth.updateUser({ password: p1, data: { must_change: false } });
   if (error) { $('#recErr').textContent = 'Değiştirilemedi: ' + error.message; return; }
   RECOVERY = false; toast('Şifreniz değiştirildi'); start();
 });
@@ -191,6 +197,7 @@ async function start() {
     const { data: { session } } = await sb.auth.getSession();
     if (!session) { showLogin(); return; }
     USER = session.user;
+    if (USER.user_metadata && USER.user_metadata.must_change) { RECOVERY = true; document.body.dataset.state = 'recover'; return; }   // yönetici şifre verdi: kendi şifrenizi belirleyin
     await Promise.all([loadDocs(), loadUser()]);
   } catch (e) {
     console.error(e);
@@ -199,15 +206,77 @@ async function start() {
   }
   $('#who').textContent = USER.email;
   $('#av').textContent = initials(USER.email);
+  $('#navAdmin').hidden = !isAdmin();
   document.body.dataset.state = 'app';
   route();
 }
 
+// ---------------------------------------------------------------- YÖNETİM (yalnızca yönetici)
+async function adminCall(action, extra) {
+  const { data, error } = await sb.functions.invoke('admin', { body: { action, ...extra } });
+  if (error) { let m = error.message; try { const j = await error.context.json(); if (j && j.error) m = j.error; } catch (e) { /* yoksay */ } throw new Error(m); }
+  if (data && data.error) throw new Error(data.error);
+  return data;
+}
+let ADMIN_USERS = null, ADMIN_NEWPW = {};
+async function renderAdmin() {
+  $('#main').innerHTML = `<div class="phead"><div><h1>Yönetim</h1><p class="muted">Siteye giren kişiler. Kutu rengi durumu gösterir.</p></div></div><p class="muted">Yükleniyor…</p>`;
+  try { ADMIN_USERS = (await adminCall('list')).users; }
+  catch (e) { $('#main').innerHTML = `<div class="empty">Yönetim paneli açılamadı: ${esc(e.message)}<br><small>Yönetim fonksiyonu kurulu mu? Kurulum adımlarına bakın.</small><br><button class="btn" id="retryAdm">Tekrar dene</button></div>`; $('#retryAdm').onclick = renderAdmin; return; }
+  drawAdmin();
+}
+function drawAdmin() {
+  const fd = s => s ? new Date(s).toLocaleString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'hiç girmedi';
+  const st = u => u.banned ? 'red' : u.reset ? 'blue' : 'green';
+  const lab = { red: 'Kapalı', blue: 'Şifre istedi', green: 'Girebiliyor' };
+  const nReq = ADMIN_USERS.filter(u => u.reset && !u.banned).length;
+  $('#navAdminN').textContent = nReq || '';
+  $('#main').innerHTML = `
+  <div class="phead"><div><h1>Yönetim</h1><p class="muted">Siteye giren kişiler. Kutu rengi durumu gösterir.</p></div>
+    <div class="legend"><span><i class="lg green"></i>Girebiliyor</span><span><i class="lg red"></i>Kapalı</span><span><i class="lg blue"></i>Şifre istedi</span></div></div>
+  <section class="card pad"><h2>Kişi ekle</h2>
+    <form id="admAdd" class="admadd"><input type="email" id="aEmail" placeholder="E-posta" autocomplete="off" required><input type="text" id="aPass" placeholder="İlk şifre (en az 10 karakter)" autocomplete="off" minlength="10" required><button class="btn" type="button" id="aGen">Rastgele üret</button><button class="btn pri">Ekle</button></form>
+    <p class="muted small">Kişi ilk girişte kendi şifresini belirler. Şifreyi ona siz iletirsiniz.</p><p class="small" id="aMsg"></p></section>
+  <div class="admgrid">${ADMIN_USERS.map(u => { const c = st(u); const np = ADMIN_NEWPW[u.id]; return `
+    <article class="adm ${c}" data-id="${esc(u.id)}">
+      <div class="adm-h"><b>${esc(u.email)}</b><span class="adm-st ${c}">${lab[c]}</span></div>
+      <p class="small muted">Son giriş: ${esc(fd(u.last_sign_in_at))}${u.must_change ? ' · yeni şifre bekleniyor' : ''}${u.admin ? ' · yönetici (siz)' : ''}</p>
+      ${u.reset && !u.banned ? `<p class="small"><b>${esc(fd(u.reset))}</b> tarihinde şifre istedi.</p>` : ''}
+      ${np ? `<div class="newpw"><small>Yeni şifre (bir daha gösterilmez):</small><div class="row"><code>${esc(np)}</code><button class="btn sm" data-copy="${esc(np)}">Kopyala</button></div></div>` : ''}
+      ${u.admin ? '' : `<div class="row adm-b">
+        <button class="btn sm" data-act="pw">Yeni şifre ver</button>
+        <button class="btn sm ${u.banned ? 'pri' : 'danger'}" data-act="toggle" data-active="${u.banned ? '1' : '0'}">${u.banned ? 'Aç' : 'Kapat'}</button>
+        ${u.reset ? '<button class="btn sm ghost" data-act="dismiss">Talebi kapat</button>' : ''}</div>
+      <form class="pwform" hidden><input type="text" placeholder="Şifre yazın ya da boş bırakın (rastgele üretilir)" autocomplete="off"><button class="btn sm pri">Kaydet</button></form>`}
+    </article>`; }).join('')}</div>`;
+  $('#aGen').onclick = () => { $('#aPass').value = genPw(); };
+  $('#admAdd').onsubmit = async e => { e.preventDefault(); const m = $('#aMsg'); m.textContent = 'Ekleniyor…';
+    try { await adminCall('add', { email: $('#aEmail').value, password: $('#aPass').value }); toast('Kişi eklendi'); renderAdmin(); }
+    catch (er) { m.textContent = er.message; } };
+  $$('.adm [data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Kopyalandı'); } catch (e) { toast('Kopyalanamadı, elle seçin', true); } });
+  $$('.adm').forEach(card => {
+    const id = card.dataset.id;
+    const run = async (fn, ok) => { try { await fn(); if (ok) toast(ok); renderAdmin(); } catch (er) { toast(er.message, true); } };
+    card.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      const a = b.dataset.act;
+      if (a === 'pw') { const f = card.querySelector('.pwform'); f.hidden = !f.hidden; return; }
+      if (a === 'toggle') { const on = b.dataset.active === '1'; if (!on && !confirm('Bu kişi siteye giremeyecek. Kapatılsın mı?')) return; run(() => adminCall('toggle', { id, active: on }), on ? 'Hesap açıldı' : 'Hesap kapatıldı (açık oturum en geç 1 saatte düşer)'); }
+      if (a === 'dismiss') run(() => adminCall('dismiss', { id }), 'Talep kapatıldı');
+    });
+    const f = card.querySelector('.pwform');
+    if (f) f.onsubmit = async e => { e.preventDefault(); const v = f.querySelector('input').value.trim();
+      try { const r = await adminCall('set_password', { id, password: v || undefined }); ADMIN_NEWPW = { [id]: r.password }; toast('Şifre verildi'); renderAdmin(); } catch (er) { toast(er.message, true); } };
+  });
+}
+function genPw() { const abc = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const b = crypto.getRandomValues(new Uint8Array(14)); return Array.from(b, x => abc[x % abc.length]).join(''); }
+
 // ---------------------------------------------------------------- yönlendirme
-const VIEWS = ['pano', 'cagrilar', 'takip', 'basvurular', 'takvim', 'ayarlar'];
+const ADMIN_UID = '48a75145-e9e7-463f-865e-4fc83bbae5a1';   // yalnızca arayüzde menüyü göstermek için; asıl yetki sunucuda denetlenir
+const isAdmin = () => !!USER && USER.id === ADMIN_UID;
+const VIEWS = ['pano', 'cagrilar', 'takip', 'basvurular', 'takvim', 'ayarlar', 'yonetim'];
 function route() {
   const h = location.hash.replace(/^#\/?/, '').split('?')[0];
-  VIEW = VIEWS.includes(h) ? h : 'pano';
+  VIEW = VIEWS.includes(h) && (h !== 'yonetim' || isAdmin()) ? h : 'pano';
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.v === VIEW));
   closeDrawer(true);
   render();
@@ -216,7 +285,7 @@ function route() {
 addEventListener('hashchange', () => { if (USER) route(); });
 function render() {
   if (!USER) return;
-  ({ pano: renderPano, cagrilar: renderCalls, takip: renderTrack, basvurular: renderApps, takvim: renderCal, ayarlar: renderSettings })[VIEW]();
+  ({ pano: renderPano, cagrilar: renderCalls, takip: renderTrack, basvurular: renderApps, takvim: renderCal, ayarlar: renderSettings, yonetim: renderAdmin })[VIEW]();
   renderHead();
 }
 function renderHead() {
