@@ -60,7 +60,7 @@ $('#loginForm').addEventListener('submit', async e => {
   const btn = $('#lBtn'); btn.disabled = true; btn.textContent = 'Giriş yapılıyor…'; $('#loginErr').textContent = '';
   const { error } = await sb.auth.signInWithPassword({ email: $('#lEmail').value.trim(), password: $('#lPass').value });
   btn.disabled = false; btn.textContent = 'Giriş yap';
-  if (error) { $('#loginErr').textContent = /invalid/i.test(error.message) ? 'E-posta ya da şifre hatalı.' : /rate|many/i.test(error.message) ? 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.' : 'Giriş yapılamadı: ' + error.message; return; }
+  if (error) { $('#loginErr').textContent = /invalid/i.test(error.message) ? 'E-posta ya da şifre hatalı.' : /banned/i.test(error.message) ? 'Hesabınız yönetici tarafından kapatılmış.' : /rate|many/i.test(error.message) ? 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.' : 'Giriş yapılamadı: ' + error.message; return; }
   $('#lPass').value = '';
 });
 $('#forgot').addEventListener('click', async () => {

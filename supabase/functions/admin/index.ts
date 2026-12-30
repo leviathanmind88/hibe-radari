@@ -37,7 +37,7 @@ async function mailAdmin(about: string) {
   const to = data?.user?.email;
   if (!to) return;
   const link = SITE + "#/yonetim";
-  await fetch("https://api.resend.com/emails", {
+  const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: "AB Hibe Projeleri <onboarding@resend.dev>", to: [to], subject: "Şifre yenileme talebi",
@@ -45,6 +45,7 @@ async function mailAdmin(about: string) {
       html: `<p><b>${about.replace(/[<>&]/g, "")}</b> şifre yenileme istedi.</p><p><a href="${link}">Yönetim panelini aç</a></p><p>Kişiye yeni şifreyi panelden verebilirsiniz.</p>`,
     }),
   });
+  if (!r.ok) console.error("mail gönderilemedi", r.status, await r.text());
 }
 
 Deno.serve(async (req) => {
@@ -73,7 +74,8 @@ Deno.serve(async (req) => {
     // Buradan sonrası yalnızca yönetici
     const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     const { data: who } = await sb.auth.getUser(token);
-    if (!who?.user || who.user.id !== ADMIN_UID) return out({ error: "yetki yok" }, 403);
+    if (!who?.user || who.user.id !== ADMIN_UID) { console.warn("yetkisiz yönetim isteği", action); return out({ error: "yetki yok" }, 403); }
+    if (action !== "list") console.log("yönetim işlemi:", action, String(body.id || body.email || ""));   // Supabase > Edge Functions > Logs'ta görünür
 
     if (action === "list") {
       const users = (await allUsers()).map(view).sort((a, b) => Number(!!b.reset) - Number(!!a.reset) || (a.email || "").localeCompare(b.email || ""));
