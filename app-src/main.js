@@ -88,6 +88,13 @@ $('#recForm').addEventListener('submit', async e => {
 // Şifre yenileme bağlantısıyla gelindiyse, yeni şifre belirlenmeden uygulama açılmaz
 let RECOVERY = /type=recovery/.test(location.hash + location.search);
 if (RECOVERY) document.body.dataset.state = 'recover';
+for (const id of ['#lPass', '#rPass', '#rPass2']) {   // şifre göster / gizle
+  const inp = $(id); if (!inp) continue;
+  const w = document.createElement('span'); w.className = 'pwwrap'; inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pwtog'; b.textContent = 'Göster'; b.setAttribute('aria-label', 'Şifreyi göster');
+  b.onclick = () => { const h = inp.type === 'password'; inp.type = h ? 'text' : 'password'; b.textContent = h ? 'Gizle' : 'Göster'; b.setAttribute('aria-label', h ? 'Şifreyi gizle' : 'Şifreyi göster'); };
+  w.appendChild(b);
+}
 sb.auth.onAuthStateChange((ev, session) => {
   if (ev === 'PASSWORD_RECOVERY') { RECOVERY = true; document.body.dataset.state = 'recover'; return; }
   if (RECOVERY && ev !== 'SIGNED_OUT') return;
@@ -206,7 +213,7 @@ async function start() {
   }
   $('#who').textContent = USER.email;
   $('#av').textContent = initials(USER.email);
-  $('#navAdmin').hidden = !isAdmin();
+  $('#navAdmin').hidden = !isAdmin(); $('#ddAdmin').hidden = !isAdmin();
   document.body.dataset.state = 'app';
   route();
 }
@@ -233,7 +240,7 @@ function drawAdmin() {
   $('#navAdminN').textContent = nReq || '';
   $('#main').innerHTML = `
   <div class="phead"><div><h1>Yönetim</h1><p class="muted">Siteye giren kişiler. Kutu rengi durumu gösterir.</p></div>
-    <div class="legend"><span><i class="lg green"></i>Girebiliyor</span><span><i class="lg red"></i>Kapalı</span><span><i class="lg blue"></i>Şifre istedi</span></div></div>
+    <div class="adm-legend"><span><i class="lg green"></i>Girebiliyor</span><span><i class="lg red"></i>Kapalı</span><span><i class="lg blue"></i>Şifre istedi</span></div></div>
   <section class="card pad"><h2>Kişi ekle</h2>
     <form id="admAdd" class="admadd"><input type="email" id="aEmail" placeholder="E-posta" autocomplete="off" required><input type="text" id="aPass" placeholder="İlk şifre (en az 10 karakter)" autocomplete="off" minlength="10" required><button class="btn" type="button" id="aGen">Rastgele üret</button><button class="btn pri">Ekle</button></form>
     <p class="muted small">Kişi ilk girişte kendi şifresini belirler. Şifreyi ona siz iletirsiniz.</p><p class="small" id="aMsg"></p></section>
@@ -323,7 +330,7 @@ function renderPano() {
   const byStage = STAGES.map(([k, l]) => [k, l, active.filter(t => t.stage === k).length]).filter(x => x[0] !== 'sonuc');
   $('#main').innerHTML = `
   ${importBanner}
-  <div class="phead"><div><h1>Ana sayfa</h1><p class="muted">${PREFS.prof === 'ibb' ? 'Belediye profiline göre süzülmüş çağrılar' : 'Tüm açık çağrılar'} · ${esc(fmt(TODAY_S))}</p></div>
+  <div class="phead pano-h"><div><h1>Ana sayfa</h1><p class="muted">${PREFS.prof === 'ibb' ? 'Belediye profiline göre süzülmüş çağrılar' : 'Tüm açık çağrılar'} · ${esc(fmt(TODAY_S))}</p></div>
     <div class="row"><a class="btn pri" href="#/cagrilar">Çağrılara git</a></div></div>
   <div class="kpis">
     <a class="kpi" href="#/cagrilar"><span>Karar bekleyen uygun çağrı</span><b>${pend.length}</b><small>${news.length ? news.length + ' tanesi son 7 günde eklendi' : 'son 7 günde yeni yok'}</small></a>
@@ -397,13 +404,19 @@ function renderCalls() {
   <div class="tabs">${[['bekleyen', 'Karar bekleyen'], ['gecilen', 'Geçilenler'], ['tum', 'Tümü'], ...(PREFS.prof === 'ibb' ? [['elenen', 'Elenenler']] : [])].map(([k, l]) => `<button data-set="${k}" class="${CALLSET === k ? 'on' : ''}">${l} <span>${cnt(k)}</span></button>`).join('')}</div>
   <div class="filters card">
     <input type="search" id="fq" placeholder="Ara: başlık, kod, program…" value="${esc(FILTER.q)}" aria-label="Ara">
+    <button type="button" class="btn sm ftog" id="fToggle" aria-expanded="false">Filtrele</button>
+    <div class="fmore">
     <select id="fsrc" aria-label="Kaynak"><option value="">Tüm kaynaklar</option><option value="eu" ${FILTER.src === 'eu' ? 'selected' : ''}>AB fon portalı</option><option value="resmi" ${FILTER.src === 'resmi' ? 'selected' : ''}>Kurum siteleri (İZKA, AB Başkanlığı, CFCU)</option><option value="abilan" ${FILTER.src === 'abilan' ? 'selected' : ''}>Türkiye ilan derleyicisi (ab-ilan)</option></select>
     <select id="fprog" aria-label="Program"><option value="">Tüm programlar</option>${progs.map(p => `<option ${FILTER.prog === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
     <select id="fsort" aria-label="Sıralama"><option value="dl">Son tarihe göre</option><option value="new" ${FILTER.sort === 'new' ? 'selected' : ''}>Yeni eklenen önce</option></select>
     <label class="chk"><input type="checkbox" id="fgroup" ${FILTER.group ? 'checked' : ''}> Konuları çağrıda topla</label>
     <label class="chk"><input type="checkbox" id="fsoon" ${FILTER.soon ? 'checked' : ''}> Henüz açılmayanlar</label>
+    </div>
   </div>
+  <p class="dotkey" id="dotKey"></p>
   <div id="callsBody"></div>`;
+  $('#fToggle').onclick = e => { const f = $('.filters'); const on = f.classList.toggle('open'); e.target.setAttribute('aria-expanded', on); };
+  { const kp = progs.filter(p => COL[p]); $('#dotKey').innerHTML = kp.length > 1 ? '<span>Nokta rengi programı gösterir:</span> ' + kp.map(p => `<span><i class="dot" style="background:${COL[p]}"></i>${esc(p)}</span>`).join('') : ''; $('#dotKey').hidden = kp.length < 2; }
   const re = () => renderCallsBody();
   $('#fq').oninput = e => { FILTER.q = e.target.value; re(); };
   $('#fsrc').onchange = e => { FILTER.src = e.target.value; re(); };
@@ -716,7 +729,7 @@ function renderCal() {
     <div class="cal-h"><button class="icon" id="pm" aria-label="Önceki ay">‹</button><h2>${AY[m.getMonth()]} ${m.getFullYear()}</h2><button class="icon" id="nm" aria-label="Sonraki ay">›</button></div>
     <div class="cgrid">${GUN.map(g => `<div class="cdow">${g}</div>`).join('')}${cells}</div>
     <div class="legend"><span><i class="lg dl"></i>Son başvuru</span><span><i class="lg due"></i>İç tarih</span></div></section>
-  <section class="card"><div class="card-h"><h2>Yaklaşanlar</h2></div>${upcoming.length ? `<ul class="list">${upcoming.map(e => `<li data-open="${esc(e.id)}"><span class="dl ${days(e.d) <= 7 ? 'red' : ''}"><b>${esc(fmtS(e.d))}</b><small>${esc(left(days(e.d)))}</small></span><div><b>${esc(e.title)}</b><small>${e.k === 'due' ? 'İç tarih' : e.k === 'aday' ? 'Önerilen çağrı' : 'Son başvuru'}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Yaklaşan tarih yok.</p>'}</section></div>`;
+  <section class="card"><div class="card-h"><h2>Yaklaşanlar</h2></div>${upcoming.length ? `<ul class="list">${upcoming.map(e => `<li data-open="${esc(e.id)}"><span class="dl ${days(e.d) <= 7 ? 'red' : ''}"><b>${esc(fmtS(e.d))}</b><small>${esc(left(days(e.d)))}</small></span><div><b>${esc(e.title)}</b><small>${e.k === 'due' ? 'İç tarih' : e.k === 'aday' ? 'Önerilen çağrı' : 'Son başvuru'}</small></div></li>`).join('')}</ul>` : '<p class="empty-s">Yaklaşan tarih yok. <a href="#/cagrilar">Çağrılara göz at →</a></p>'}</section></div>`;
   $('#pm').onclick = () => { CALMONTH = new Date(m.getFullYear(), m.getMonth() - 1, 1); renderCal(); };
   $('#nm').onclick = () => { CALMONTH = new Date(m.getFullYear(), m.getMonth() + 1, 1); renderCal(); };
   $$('#main [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
