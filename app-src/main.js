@@ -76,11 +76,15 @@ $('#recForm').addEventListener('submit', async e => {
   if (p1 !== p2) { $('#recErr').textContent = 'Şifreler aynı değil.'; return; }
   const { error } = await sb.auth.updateUser({ password: p1 });
   if (error) { $('#recErr').textContent = 'Değiştirilemedi: ' + error.message; return; }
-  toast('Şifreniz değiştirildi'); start();
+  RECOVERY = false; toast('Şifreniz değiştirildi'); start();
 });
 
+// Şifre yenileme bağlantısıyla gelindiyse, yeni şifre belirlenmeden uygulama açılmaz
+let RECOVERY = /type=recovery/.test(location.hash + location.search);
+if (RECOVERY) document.body.dataset.state = 'recover';
 sb.auth.onAuthStateChange((ev, session) => {
-  if (ev === 'PASSWORD_RECOVERY') { document.body.dataset.state = 'recover'; return; }
+  if (ev === 'PASSWORD_RECOVERY') { RECOVERY = true; document.body.dataset.state = 'recover'; return; }
+  if (RECOVERY && ev !== 'SIGNED_OUT') return;
   if (ev === 'SIGNED_IN' && session && !USER) { USER = session.user; setTimeout(start, 0); }
   if (ev === 'SIGNED_OUT') { USER = null; ITEMS = []; TRACKS = new Map(); showLogin(); }
 });
@@ -181,6 +185,7 @@ const relevant = () => ITEMS.filter(it => isOpen(it) && profileOk(it) && !blocke
 const initials = e => { const p = String(e || '').split('@')[0].split(/[._\-0-9]+/).filter(Boolean); return ((p[0] || '?')[0] + (p[1] ? p[1][0] : '')).toLocaleUpperCase('tr'); };
 // ---------------------------------------------------------------- başlat
 async function start() {
+  if (RECOVERY) { document.body.dataset.state = 'recover'; return; }
   document.body.dataset.state = 'loading';
   try {
     const { data: { session } } = await sb.auth.getSession();
